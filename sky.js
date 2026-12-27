@@ -31,7 +31,7 @@ function moon(at) { // { lit: 0..1, waxing }
 }
 
 const sunIcon = c => `<svg viewBox="0 0 20 20" class="ico"><path d="M2.4 14a7.6 7.6 0 0 1 15.2 0z" fill="${c}"/><path d="M0 15.4h20" stroke="#161616" stroke-width="1.1"/></svg>`;
-function moonIcon({ lit, waxing }) {
+function moonIcon({ lit, waxing }, light = "#fff") {
   const r = 7.6, k = r * Math.abs(1 - 2 * lit), s = waxing ? 1 : 0, bulge = lit > .5 ? s : 1 - s;
-  return `<svg viewBox="0 0 20 20" class="ico"><circle cx="10" cy="10" r="${r + .55}" fill="#161616"/>${lit > .004 ? `<path d="M10 ${10 - r}A${r} ${r} 0 0 ${s} 10 ${10 + r}A${k} ${r} 0 0 ${bulge} 10 ${10 - r}Z" fill="#fff"/>` : ''}</svg>`;
+  return `<svg viewBox="0 0 20 20" class="ico"><circle cx="10" cy="10" r="${r + .55}" fill="#161616"/>${lit > .004 ? `<path d="M10 ${10 - r}A${r} ${r} 0 0 ${s} 10 ${10 + r}A${k} ${r} 0 0 ${bulge} 10 ${10 - r}Z" fill="${light}"/>` : ''}</svg>`;
 }

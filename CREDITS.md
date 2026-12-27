@@ -41,6 +41,8 @@ From *Ansel Adams Photographs of National Parks and Monuments*, US National Arch
 
 `photos/nasa-earthrise.jpg`: *Earthrise*, taken by Bill Anders on Apollo 8 on December 24, 1968. Public domain. Cropped to a square.
 
+`photos/space/`: more photographs from NASA. [`photos/space.tsv`](photos/space.tsv) lists each one with its source and credit line. They are being reviewed, and only some will be used.
+
 ## Type
 
 [Saira](https://fonts.google.com/specimen/Saira), by Omnibus-Type, under the SIL Open Font License. Loaded from Google Fonts, not stored here.

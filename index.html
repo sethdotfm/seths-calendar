@@ -7,7 +7,7 @@
 <title>Picture review</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" media="print" onload="this.media='all'"
-  href="https://fonts.googleapis.com/css2?family=Saira:wght@400;600&display=swap">
+  href="https://fonts.googleapis.com/css2?family=Saira:wght@400;600;700&display=swap">
 <style>
 :root { --ink: #161616; --grey: #666; --line: #d4d4d4; --pad: 24px; }
 * { box-sizing: border-box; }
@@ -28,13 +28,20 @@ p { margin: 0 0 12px; }
 .app {
   height: 100vh; height: 100dvh; display: grid; gap: 14px;
   padding: calc(14px + env(safe-area-inset-top)) 16px calc(12px + env(safe-area-inset-bottom));
-  grid-template: "warn" auto "seasons" auto "stage" minmax(0, 1fr) "note" auto "decide" auto "tools" auto / minmax(0, 1fr);
+  grid-template: "warn" auto "seasons" auto "stage" minmax(0, 1fr) "info" auto "decide" auto "tools" auto / minmax(0, 1fr);
 }
 #warn { grid-area: warn; border: 2px solid var(--ink); padding: 8px 12px; }
 #seasons { grid-area: seasons; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 #stage, #grid { grid-area: stage; min-width: 0; min-height: 0; }
-#note { grid-area: note; min-height: 2.7em; margin: 0; color: var(--ink); }
-#decide { grid-area: decide; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+#info { grid-area: info; min-height: 2.7em; max-height: 8em; min-width: 0; overflow: auto; }
+#info > * { margin: 0; } #info { padding-bottom: 3px; }
+#stats { font-variant-numeric: tabular-nums; }
+#stats span { margin-right: 12px; white-space: nowrap; } #stats span:last-child { margin-right: 0; }
+#mine { white-space: pre-wrap; overflow-wrap: anywhere; } #mine:not(:empty)::before { content: "Your note: "; color: var(--grey); }
+#memoText { display: block; width: 100%; min-height: 110px; padding: 10px; margin-bottom: 12px; font: inherit; color: inherit; background: #fff; border: 1px solid var(--ink); border-radius: 0; resize: vertical; }
+#memo { width: min(420px, calc(100vw - 32px)); }
+.cell[data-memo]::before { content: ""; position: absolute; right: 6px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: #fff; border: 2px solid var(--ink); z-index: 1; }
+#decide { grid-area: decide; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 #tools { grid-area: tools; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; }
 
 .season { text-align: left; padding-top: 8px; position: relative; line-height: 1.3; }
@@ -52,6 +59,13 @@ p { margin: 0 0 12px; }
 #ghost { pointer-events: none; }
 #slot img, #ghost img { display: block; width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; }
 #slot .say { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; border: 1px solid var(--line); padding: 16px; }
+.framed { position: relative; overflow: hidden; width: 100%; height: 100%; }
+#slot .framed img, #ghost .framed img, .cell .framed img { position: absolute; max-width: none; height: auto; object-fit: fill; }
+.framed img, #cropper img { filter: grayscale(1) contrast(1.06); } /* real photos are printed in black and white */
+#cropper { position: relative; touch-action: none; cursor: move; overflow: hidden; }
+#cropper img { display: block; width: 100%; height: 100%; -webkit-user-drag: none; }
+#box { position: absolute; outline: 2px solid #fff; box-shadow: 0 0 0 9999px rgb(0 0 0 / .62); }
+#box::before { content: ""; position: absolute; inset: 0; background: linear-gradient(#fff6,#fff6) 33.33% 0/1px 100% no-repeat, linear-gradient(#fff6,#fff6) 66.67% 0/1px 100% no-repeat, linear-gradient(#fff6,#fff6) 0 33.33%/100% 1px no-repeat, linear-gradient(#fff6,#fff6) 0 66.67%/100% 1px no-repeat; }
 #panel { max-width: 460px; max-height: 100%; overflow: auto; padding: 4px; }
 table { border-collapse: collapse; margin: 0 0 16px; }
 th, td { text-align: left; font-weight: 400; padding: 5px 24px 5px 0; border-bottom: 1px solid var(--line); }
@@ -91,6 +105,26 @@ dt { font-weight: 600; } dd { margin: 0; }
 @media (hover: none) and (pointer: coarse) { #tools kbd, .big kbd { display: none; } .big { justify-content: center; } }
 @media (min-width: 600px) { #cells { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); } }
 
+/* What matters most is largest: the season you are in, how far along it is, and the print quality. The rest steps back. */
+.season b { font-size: 13px; color: var(--grey); }
+.season .count { font-size: 15px; } .season .count strong { font-weight: 600; }
+.season .left { font-size: 12px; }
+.season[aria-pressed="true"] b { font-size: 16px; font-weight: 700; color: var(--ink); }
+.season[aria-pressed="true"] b::before { width: 11px; height: 11px; }
+.season[aria-pressed="true"] .count strong { font-size: 26px; font-weight: 700; line-height: 1; }
+.season[aria-pressed="true"]::before, .season[aria-pressed="true"]::after { height: 6px; }
+#stats { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; }
+#stats .dpi { font-size: 22px; font-weight: 700; line-height: 1.4; } #stats .dpi small { font-size: 13px; font-weight: 400; margin-left: 4px; }
+#stats .grade { font-weight: 600; } #stats .row { font-size: 13px; } #stats .row i { font-style: normal; color: var(--grey); margin-right: 6px; }
+#stats span { margin: 0; }
+#mine { font-size: 16px; } #mine:not(:empty) { border-left: 3px solid var(--ink); padding-left: 10px; margin: 4px 0; }
+#mine:not(:empty)::before { content: "Your note"; display: block; font-size: 12px; }
+#note { font-size: 13px; color: var(--grey); }
+.big { font-size: 22px; font-weight: 700; }
+.big kbd, #tools kbd { border: 1px solid var(--line); border-radius: 3px; font-size: 12px; line-height: 1; padding: 3px 6px; min-width: 20px; text-align: center; display: inline-block; }
+.big kbd { font-size: 14px; padding: 5px 8px; }
+#tools { font-size: 13px; color: #444; }
+
 /* Wide screens: the picture gets the full height; Yes sits above No, as in the gesture. */
 @media (min-aspect-ratio: 6/5) and (min-width: 640px) {
   .app {
@@ -98,17 +132,22 @@ dt { font-weight: 600; } dd { margin: 0; }
     grid-template:
       "warn warn warn" auto
       "seasons stage decide" auto
-      "note stage decide" minmax(0, 1fr)
+      "info stage decide" minmax(0, 1fr)
       "tools stage decide" auto / 190px minmax(0, 1fr) 150px;
   }
   #warn { margin-bottom: 16px; }
   #seasons { grid-template-columns: 1fr; gap: 20px; }
-  .season .left { font-size: 15px; }
-  #note { padding-top: 28px; overflow: auto; }
+  .season { display: grid; grid-template-columns: 1fr auto; align-items: baseline; } .season .left { font-size: 13px; grid-column: 1 / -1; }
+  .season:not([aria-pressed="true"]) .left { display: none; }
+  .season[aria-pressed="true"] b { font-size: 20px; } .season[aria-pressed="true"] .count { grid-column: 1 / -1; margin-top: 4px; } .season[aria-pressed="true"] .count strong { font-size: 38px; }
+  #info { margin-top: 28px; max-height: none; display: flex; flex-direction: column; gap: 14px; } #info > :empty { display: none; }
+  #stats { display: block; } #stats span { display: block; } #stats .dpi { font-size: 34px; line-height: 1.15; } #stats .grade { margin-bottom: 8px; }
+  #stats .row { display: flex; justify-content: space-between; } #stats .row i { margin: 0; }
   #decide { grid-template-columns: 1fr; align-content: center; gap: 16px; }
   .big { min-height: 96px; }
-  #yes { order: -1; }
-  #tools { flex-direction: column; justify-content: flex-start; flex-wrap: nowrap; }
+  #yes { order: -2; }
+  #maybe { order: -1; }
+  #tools { display: grid; grid-template-columns: 1.2fr 1fr; gap: 0 10px; }
   #tools button { text-align: left; padding: 6px 0; }
   .grid-on #grid { grid-column: stage-start / decide-end; }
 }
@@ -116,10 +155,12 @@ dt { font-weight: 600; } dd { margin: 0; }
   :root { --pad: 12px; }
   .app { column-gap: 20px; grid-template-columns: 190px minmax(0, 1fr) 110px; }
   #seasons { grid-template-columns: 1fr 1fr; gap: 12px; }
-  .season .left { font-size: 13px; }
-  #note { padding-top: 8px; font-size: 13px; }
-  .big { min-height: 72px; }
-  #tools { flex-direction: row; flex-wrap: wrap; justify-content: flex-start; gap: 0 14px; }
+  .season .left { display: none; } .season[aria-pressed="true"] b { font-size: 15px; } .season[aria-pressed="true"] .count strong { font-size: 22px; } #stats .dpi { font-size: 22px; } #stats .grade { margin: 0; } #mine { font-size: 14px; }
+  #info { margin-top: 8px; font-size: 13px; gap: 6px; }
+  .big { min-height: 72px; padding: 0 10px; font-size: 17px; } .big kbd { font-size: 12px; padding: 3px 6px; }
+  #tools { display: flex; justify-content: flex-start; gap: 0 12px; font-size: 12px; }
+  #tools button { padding: 3px 0; } #tools kbd { border: 0; padding: 0; min-width: 0; margin-left: 3px; }
+  #seasons { gap: 8px 12px; } .season b, .season .count { font-size: 12px; } .season[aria-pressed="true"] .count { margin: 0; }
 }
 </style>
 </head>
@@ -130,23 +171,27 @@ dt { font-weight: 600; } dd { margin: 0; }
   <nav id="seasons" aria-label="Seasons"></nav>
   <section id="stage" aria-label="Picture">
     <div id="pic"><div id="slot"></div><div id="ghost" aria-hidden="true"></div></div>
-    <div id="panel" hidden></div>
+    <div id="cropper" hidden></div><div id="panel" hidden></div>
   </section>
   <section id="grid" aria-label="Decided pictures" tabindex="-1" hidden>
     <div id="filter">
       <button type="button" id="showYes"></button>
+      <button type="button" id="showMaybe"></button>
       <button type="button" id="showNo"></button>
     </div>
     <div id="cells"></div>
   </section>
-  <p id="note"></p>
+  <div id="info"><p id="stats" aria-label="Picture size"></p><p id="mine"></p><p id="note"></p></div>
   <div id="decide">
     <button type="button" class="big" id="no" aria-keyshortcuts="j ArrowDown">No <kbd aria-hidden="true">j</kbd></button>
+    <button type="button" class="big" id="maybe" aria-keyshortcuts="m Space">Maybe <kbd aria-hidden="true">m</kbd></button>
     <button type="button" class="big" id="yes" aria-keyshortcuts="k ArrowUp">Yes <kbd aria-hidden="true">k</kbd></button>
   </div>
   <div id="tools" role="group" aria-label="Tools">
     <button type="button" id="undo" aria-keyshortcuts="u">Undo<kbd aria-hidden="true">u</kbd></button>
     <button type="button" id="toggle" aria-keyshortcuts="g"><span id="toggleText">Grid</span><kbd aria-hidden="true">g</kbd></button>
+    <button type="button" id="crop" aria-keyshortcuts="c"><span id="cropText">Crop</span><kbd aria-hidden="true">c</kbd></button>
+    <button type="button" id="write" aria-keyshortcuts="n"><span id="writeText">Note</span><kbd aria-hidden="true">n</kbd></button>
     <button type="button" id="export">Export</button>
     <button type="button" id="import">Import</button>
     <button type="button" id="help" aria-keyshortcuts="?">Keys<kbd aria-hidden="true">?</kbd></button>
@@ -155,20 +200,30 @@ dt { font-weight: 600; } dd { margin: 0; }
   <div class="sr" id="live" role="status" aria-live="polite"></div>
 </main>
 
+<dialog id="memo" aria-labelledby="memoTitle">
+  <h2 id="memoTitle">Note for this picture</h2>
+  <textarea id="memoText" maxlength="1000" aria-label="Touch-ups or edits" placeholder="Touch-ups or edits"></textarea>
+  <button type="button" class="act" id="memoSave">Save</button><button type="button" class="act" id="memoCancel">Cancel</button>
+  <p class="touch">Enter saves, Shift + Enter starts a new line, Esc cancels. Clear the text to delete the note.</p>
+</dialog>
+
 <dialog id="keys" aria-labelledby="keysTitle">
   <h2 id="keysTitle">Keys</h2>
   <dl>
     <dt>k or up</dt><dd>Yes</dd>
+    <dt>m or space</dt><dd>Maybe</dd>
     <dt>j or down</dt><dd>No</dd>
     <dt>u</dt><dd>Undo</dd>
     <dt>1 to 4</dt><dd>Winter, spring, summer, autumn</dd>
     <dt>h and l</dt><dd>Previous and next season</dd>
-    <dt>g</dt><dd>Grid of decided pictures. Click one to change it; j and k scroll.</dd>
-    <dt>n</dt><dd>In the grid, switch between yes and no</dd>
+    <dt>g</dt><dd>Grid of decided pictures. Click one to move it: no, maybe, yes; j and k scroll.</dd>
+    <dt>f</dt><dd>In the grid, switch between yes, maybe and no</dd>
+    <dt>n</dt><dd>Write a note about touch-ups or edits, also while cropping. In the grid, it is for the picture under the pointer. Enter saves.</dd>
+    <dt>c</dt><dd>Crop a real photo. Drag or use h j k l to move the square, scroll or + and - to resize it, r for the suggested crop. Enter keeps it, Esc cancels.</dd>
     <dt>s</dt><dd>Skip a picture that will not load</dd>
     <dt>?</dt><dd>Show or hide this list</dd>
   </dl>
-  <p class="touch">On a touch screen, swipe up for yes and down for no.</p>
+  <p class="touch">On a touch screen, swipe up for yes, down for no and sideways for maybe.</p>
   <button type="button" class="act" id="closeKeys">Close</button>
 </dialog>
 
@@ -176,7 +231,8 @@ dt { font-weight: 600; } dd { margin: 0; }
 <script>
 "use strict";
 (() => {
-  const KEY = "seths-calendar-2027";
+  const KEY = "seths-calendar-2027-round2";  // round 1 stays untouched under the old name
+  const VOTES = ["yes", "maybe", "no"];
   const SEASONS = ["winter", "spring", "summer", "autumn"];
   const HUE = { winter: "#1259D6", spring: "#17944A", summer: "#F78A0C", autumn: "#C8172B" };
   const AHEAD = 8, UNDO_LIMIT = 500, MS = 120;
@@ -202,15 +258,21 @@ dt { font-weight: 600; } dd { margin: 0; }
   } catch { poolProblem = "The picture list, pool.js, is missing or damaged."; }
 
   /* ---------- decisions ---------- */
-  let decided = new Map();   // id -> "yes" | "no"; ids that are not in the pool are kept
+  let decided = new Map();   // id -> "yes" | "maybe" | "no"; ids that are not in the pool are kept
+  let crops = {};            // id -> [x, y, size], only where the suggested crop was changed
+  let notes = {};            // id -> what to touch up or edit
   let history = [];          // each step: [[id, previous decision or null], ...]
   let season = SEASONS.find(s => bySeason[s].length) || "winter";
   let storageProblem = "", unsaved = false;
 
+  const goodCrop = c => Array.isArray(c) && c.length === 3 && c.every(Number.isFinite) && c[0] >= 0 && c[1] >= 0 && c[2] > 0 && c[2] <= 1;
+  const goodNotes = o => Object.fromEntries(Object.entries(o && typeof o === "object" && !Array.isArray(o) ? o : {}).filter(([, t]) => typeof t === "string" && t.trim()));
   function read(raw) {
     const d = JSON.parse(raw);
     if (!d || d.version !== 1 || typeof d.decisions !== "object" || !d.decisions) throw new Error("format");
-    decided = new Map(Object.entries(d.decisions).filter(([, v]) => v === "yes" || v === "no"));
+    decided = new Map(Object.entries(d.decisions).filter(([, v]) => VOTES.includes(v)));
+    crops = Object.fromEntries(Object.entries(d.crops || {}).filter(([, c]) => goodCrop(c)));
+    notes = goodNotes(d.notes);
     history = Array.isArray(d.history) ? d.history.filter(h => Array.isArray(h) && h.every(Array.isArray)) : [];
     return d;
   }
@@ -229,7 +291,7 @@ dt { font-weight: 600; } dd { margin: 0; }
   }
   function save() {
     try {
-      localStorage.setItem(KEY, JSON.stringify({ version: 1, season, decisions: Object.fromEntries(decided), history }));
+      localStorage.setItem(KEY, JSON.stringify({ version: 1, season, decisions: Object.fromEntries(decided), crops, notes, history }));
       unsaved = false;
     } catch {
       unsaved = true;
@@ -243,9 +305,9 @@ dt { font-weight: 600; } dd { margin: 0; }
     save();
   }
   function tally(s) {
-    let yes = 0, no = 0;
-    for (const p of bySeason[s]) { const v = decided.get(p.id); if (v === "yes") yes++; else if (v === "no") no++; }
-    return { yes, no, left: bySeason[s].length - yes - no, need: need[s], total: bySeason[s].length };
+    let yes = 0, maybe = 0, no = 0;
+    for (const p of bySeason[s]) { const v = decided.get(p.id); if (v === "yes") yes++; else if (v === "maybe") maybe++; else if (v === "no") no++; }
+    return { yes, maybe, no, left: bySeason[s].length - yes - maybe - no, need: need[s], total: bySeason[s].length };
   }
 
   /* ---------- which picture ---------- */
@@ -272,6 +334,14 @@ dt { font-weight: 600; } dd { margin: 0; }
     img.src = p.src;
     return c;
   }
+  /* A real photo is stored whole. Its crop is [left, top, size]: fractions of the width, the height and the short side. */
+  const cropOf = p => crops[p.id] || p.crop;
+  function place(img, c) {
+    const w = img.naturalWidth, h = img.naturalHeight, s = c[2] * Math.min(w, h);
+    Object.assign(img.style, { width: `${100 * w / s}%`, left: `${-100 * c[0] * w / s}%`, top: `${-100 * c[1] * h / s}%` });
+  }
+  const framed = (p, img) => { if (!p.crop) return img; const d = el("div", { className: "framed" }, img), set = () => place(img, cropOf(p)); if (img.naturalWidth) set(); else img.addEventListener("load", set); return d; };
+
   function preload() {
     const want = queue(season, AHEAD + 1);
     for (const s of SEASONS) if (s !== season) want.push(...queue(s, 2));  // so switching season shows a picture at once
@@ -296,10 +366,10 @@ dt { font-weight: 600; } dd { margin: 0; }
     SEASONS.forEach((s, i) => {
       const t = tally(s), b = tabs[i];
       b.style.setProperty("--done", t.need ? Math.min(1, t.yes / t.need) : 0);
-      b.children[1].textContent = `${t.yes} / ${t.need}`;
+      b.children[1].replaceChildren(el("strong", { textContent: t.yes }), ` / ${t.need}` + (t.maybe ? ` + ${t.maybe}?` : ""));
       b.children[2].textContent = `${t.left} left`;
       b.setAttribute("aria-pressed", s === season);
-      b.setAttribute("aria-label", `${cap(s)}: ${t.yes} yes of ${t.need} needed, ${t.left} left to review`);
+      b.setAttribute("aria-label", `${cap(s)}: ${t.yes} yes of ${t.need} needed, ${t.maybe} maybe, ${t.left} left to review`);
     });
     const warning = [poolProblem, storageProblem].filter(Boolean).join(" ");
     if ($("warn").textContent !== warning) $("warn").textContent = warning;
@@ -308,23 +378,48 @@ dt { font-weight: 600; } dd { margin: 0; }
     $("toggleText").textContent = mode === "grid" ? "Review" : "Grid";
     $("app").classList.toggle("grid-on", mode === "grid");
     $("stage").hidden = $("decide").hidden = mode === "grid";
+    $("cropper").hidden = !cropping; $("cropText").textContent = cropping ? "Keep crop" : "Crop";
+    $("crop").setAttribute("aria-disabled", mode !== "review" || !current()?.crop);
     $("grid").hidden = mode !== "grid";
     if (mode === "review") drawStage(); else drawFilter();
+    drawInfo();
     const t = tally(season);
     $("note").textContent = note || (t.need && t.yes >= t.need && t.left
       ? `Enough for ${season}: ${t.yes} of ${t.need}. Keep going if you like.` : "");
   }
 
+  /* ---------- size in pixels, and what it means on paper ---------- */
+  const PRINT = 112 / 25.4;  // the printed picture, in inches
+  const px = (w, h) => `${Math.round(w).toLocaleString("en-US")} × ${Math.round(h).toLocaleString("en-US")} px`;
+  function sizeOf(p, c) {    // p.orig is the full-size original that gets printed, not the copy on screen
+    if (!p.crop && p.kind !== "photo") return { dpi: 600, grade: "Drawn by code", rows: [["Print", px(2646, 2646)]] };
+    if (!p.crop || !p.orig) return { grade: "Original size not recorded", rows: [] };
+    const [w, h] = p.orig, side = c[2] * Math.min(w, h), dpi = Math.floor(side / PRINT);
+    return { dpi, grade: dpi >= 600 ? "Full quality" : dpi >= 300 ? "Good, under 600" : "Soft, under 300", rows: [["Original", px(w, h)], ["Cropped", px(side, side)]] };
+  }
+  function drawInfo() {
+    const p = mode === "review" ? current() : null;
+    const z = p && sizeOf(p, cropping ? cropping.c : cropOf(p));
+    $("stats").replaceChildren(...(!z ? [] : [
+      ...(z.dpi ? [el("span", { className: "dpi" }, z.dpi.toLocaleString("en-US"), el("small", { textContent: "dpi in print" }))] : []),
+      el("span", { className: "grade", textContent: z.grade }),
+      ...z.rows.map(([k, v]) => el("span", { className: "row" }, el("i", { textContent: k }), v))]));
+    $("mine").textContent = p && notes[p.id] || "";
+    $("writeText").textContent = p && notes[p.id] ? "Edit note" : "Note";
+    $("write").setAttribute("aria-disabled", mode === "review" ? !p : false);
+  }
+
   function drawStage() {
     const p = current(), c = p && fetchPic(p);
-    $("pic").hidden = !p; $("panel").hidden = !!p;
-    const ready = !!c && c.state === "ok";
-    for (const id of ["yes", "no"]) $(id).setAttribute("aria-disabled", !ready);
+    $("pic").hidden = !p || !!cropping; $("panel").hidden = !!p;
+    const ready = !!c && c.state === "ok" && !cropping;
+    for (const id of VOTES) $(id).setAttribute("aria-disabled", !ready);
     if (!p) { shown = null; $("slot").replaceChildren(); drawPanel(); return; }
+    if (cropping) return;
     const want = p.id + c.state;
     if (shown === want && $("slot").firstChild) { preload(); return; }
     shown = want;
-    if (ready) $("slot").replaceChildren(c.img);
+    if (ready) $("slot").replaceChildren(framed(p, c.img));
     else if (c.state === "loading") $("slot").replaceChildren(el("div", { className: "say", textContent: "Loading" }));
     else {
       const skip = el("button", { type: "button", className: "act", textContent: "Skip (s)" }); skip.onclick = skipPic;
@@ -341,7 +436,7 @@ dt { font-weight: 600; } dd { margin: 0; }
     const all = SEASONS.map(tally), box = $("panel"), acts = el("div");
     const act = (text, fn) => { const b = el("button", { type: "button", className: "act", textContent: text }); b.onclick = fn; acts.append(b); };
     const short = Math.max(0, t.need - t.yes);
-    const verdict = short ? `${many(short, "picture")} missing: ${t.yes} yes of ${t.need} needed.` : `Enough: ${t.yes} yes of ${t.need} needed.`;
+    const verdict = short ? `${many(short, "picture")} missing: ${t.yes} yes of ${t.need} needed, with ${many(t.maybe, "maybe")} to choose from.` : `Enough: ${t.yes} yes of ${t.need} needed.`;
     const reviewed = byId.size > 0 && all.every(a => a.left === 0);
     box.replaceChildren();
     if (!byId.size) {
@@ -367,31 +462,34 @@ dt { font-weight: 600; } dd { margin: 0; }
       const i = SEASONS.indexOf(season), next = [1, 2, 3].map(k => SEASONS[(i + k) % 4]).find(s => bySeason[s].some(open));
       if (next) act(`Go to ${next}`, () => go(next));
     }
-    if (t.no && short) act("Look at the no's", () => { filter = "no"; setMode("grid"); });
+    if (t.maybe && short) act("Look at the maybes", () => { filter = "maybe"; setMode("grid"); });
+    else if (t.no && short) act("Look at the no's", () => { filter = "no"; setMode("grid"); });
     else if (t.yes) act("Look at the yes picks", () => { filter = "yes"; setMode("grid"); });
     box.append(acts);
   }
 
   function drawFilter() {
     const t = tally(season);
-    for (const [id, f] of [["showYes", "yes"], ["showNo", "no"]]) {
+    for (const [id, f] of [["showYes", "yes"], ["showMaybe", "maybe"], ["showNo", "no"]]) {
       $(id).textContent = `${cap(f)} ${t[f]}`;
       $(id).setAttribute("aria-pressed", filter === f);
     }
   }
+  const NEXT = { no: "maybe", maybe: "yes", yes: "no" };
   function drawGrid() {
     const list = bySeason[season].filter(p => decided.get(p.id) === filter);
     $("cells").replaceChildren(...list.map((p, i) => {
-      const b = el("button", { type: "button", className: "cell" }, el("img", { loading: "lazy", decoding: "async", alt: "", src: p.src }));
+      const b = el("button", { type: "button", className: "cell" }, framed(p, el("img", { loading: p.crop ? "eager" : "lazy", decoding: "async", alt: "", src: p.src })));
       const label = () => {
         const v = decided.get(p.id);
         b.dataset.now = v ? cap(v) : "Undecided";
-        b.classList.toggle("flipped", v !== filter);
-        b.setAttribute("aria-label", `Picture ${i + 1}: ${v || "undecided"}. Change to ${v === "yes" ? "no" : "yes"}`);
+        b.classList.toggle("flipped", v !== filter); b.dataset.id = p.id;
+        if (notes[p.id]) { b.dataset.memo = ""; b.title = notes[p.id]; } else { delete b.dataset.memo; b.title = ""; }
+        b.setAttribute("aria-label", `Picture ${i + 1}: ${v || "undecided"}${notes[p.id] ? ", has a note" : ""}. Change to ${NEXT[v] || "yes"}`);
       };
-      label();
+      label(); b.relabel = label;
       b.onclick = () => {
-        const v = decided.get(p.id) === "yes" ? "no" : "yes";
+        const v = NEXT[decided.get(p.id)] || "yes";
         note = ""; apply([[p.id, v]]); label(); render(); progress(cap(v));
       };
       return b;
@@ -429,6 +527,7 @@ dt { font-weight: 600; } dd { margin: 0; }
   }
 
   /* ---------- actions ---------- */
+  const AWAY = { yes: "-35%", maybe: "0", no: "35%" };
   function decide(v, from = 0) {
     if (mode !== "review") return;
     const p = current();
@@ -441,11 +540,12 @@ dt { font-weight: 600; } dd { margin: 0; }
     note = "";
     apply([[p.id, v]]);
     leaving?.cancel(); leaving = null;
-    $("ghost").replaceChildren(c.img);
-    slide($("ghost"), `${from}px`, v === "yes" ? "-35%" : "35%", true);
+    $("ghost").replaceChildren(framed(p, c.img));
+    slide($("ghost"), `${from}px`, AWAY[v], true);
     flash(v); render(); progress(cap(v));
   }
   function undo() {
+    if (cropping) return closeCrop(false);
     const step = history.pop();
     if (!step) { note = "Nothing to undo."; render(); tell(note); return; }
     let was;
@@ -457,15 +557,83 @@ dt { font-weight: 600; } dd { margin: 0; }
     if (mode === "grid") drawGrid();
     leaving?.cancel(); $("ghost").replaceChildren();
     render();
-    if (mode === "review" && p && !step[0][1]) slide($("slot"), was === "yes" ? "-35%" : "35%", "0", false);
+    if (mode === "review" && p && !step[0][1]) slide($("slot"), AWAY[was] || "0", "0", false);
     progress("Undone");
   }
+  /* ---------- cropping a real photo ---------- */
+  let cropping = null;  // { p, img, c: [x, y, size] }
+  function openCrop() {
+    const p = current(); if (mode !== "review") return;
+    if (!p?.crop) { note = "Only real photos can be cropped."; render(); tell(note); return; }
+    if (fetchPic(p).state !== "ok") return;
+    const img = el("img", { alt: "The whole photo", draggable: false, src: p.src });
+    cropping = { p, img, c: [...cropOf(p)], w: cache.get(p.id).img.naturalWidth, h: cache.get(p.id).img.naturalHeight };
+    note = "Drag, scroll, then Enter."; $("cropper").replaceChildren(img, el("div", { id: "box" }));
+    render(); drawCrop(); tell("Cropping. " + note);
+  }
+  function drawCrop() {
+    if (!cropping) return;
+    const { c, w, h } = cropping, short = Math.min(w, h), st = $("stage"), k = Math.min(st.clientWidth / w, st.clientHeight / h);
+    Object.assign($("cropper").style, { width: `${w * k}px`, height: `${h * k}px` });
+    c[2] = Math.min(1, Math.max(.3, c[2]));
+    c[0] = Math.min(1 - c[2] * short / w, Math.max(0, c[0])); c[1] = Math.min(1 - c[2] * short / h, Math.max(0, c[1]));
+    Object.assign($("box").style, { left: `${c[0] * 100}%`, top: `${c[1] * 100}%`, width: `${c[2] * short / w * 100}%`, height: `${c[2] * short / h * 100}%` });
+    drawInfo();
+  }
+  function moveCrop(dx, dy) { cropping.c[0] += dx; cropping.c[1] += dy; drawCrop(); }  // fractions of the frame
+  function sizeCrop(f) {
+    const { c, w, h } = cropping, short = Math.min(w, h), old = c[2]; c[2] = Math.min(1, Math.max(.3, old * f));
+    c[0] += (old - c[2]) * short / w / 2; c[1] += (old - c[2]) * short / h / 2; drawCrop();
+  }
+  function closeCrop(keep) {
+    if (!cropping) return;
+    const { p, c } = cropping; cropping = null; shown = null;
+    if (keep) { const v = c.map(n => Math.round(n * 1e4) / 1e4); if (v.every((n, i) => Math.abs(n - p.crop[i]) < 2e-4)) delete crops[p.id]; else crops[p.id] = v; save(); }
+    note = keep ? "Crop kept. Now yes, maybe or no." : ""; render(); tell(note || "Crop unchanged.");
+  }
+  const CROPKEYS = {
+    h: () => moveCrop(-.01, 0), l: () => moveCrop(.01, 0), k: () => moveCrop(0, -.01), j: () => moveCrop(0, .01),
+    ArrowLeft: () => moveCrop(-.01, 0), ArrowRight: () => moveCrop(.01, 0), ArrowUp: () => moveCrop(0, -.01), ArrowDown: () => moveCrop(0, .01),
+    "+": () => sizeCrop(1.03), "=": () => sizeCrop(1.03), "-": () => sizeCrop(1 / 1.03), _: () => sizeCrop(1 / 1.03),
+    r: () => { cropping.c = [...cropping.p.crop]; drawCrop(); }, Enter: () => closeCrop(true), c: () => closeCrop(true), Escape: () => closeCrop(false),
+  };
+  /* ---------- notes ---------- */
+  let memoFor = null;
+  function openMemo() {
+    const cell = mode === "grid" && ($("cells").querySelector(".cell:hover") || document.activeElement?.closest?.(".cell"));
+    const p = mode === "grid" ? cell && byId.get(cell.dataset.id) : current();
+    if (!p) { note = mode === "grid" ? "Point at a picture first, then press n." : "No picture to write about."; render(); tell(note); return; }
+    memoFor = { p, cell }; $("memoText").value = notes[p.id] || ""; $("memo").showModal(); $("memoText").focus();
+  }
+  function closeMemo(keep) {
+    if (!memoFor) return;
+    const { p, cell } = memoFor, text = $("memoText").value.trim(); memoFor = null; $("memo").close();
+    if (!keep) return tell("Note unchanged.");
+    const had = !!notes[p.id];
+    if (text) notes[p.id] = text; else delete notes[p.id];
+    save(); note = text ? "Note saved." : had ? "Note deleted." : ""; cell?.relabel?.(); render(); tell(note);
+  }
+  $("write").onclick = openMemo;
+  $("memoSave").onclick = () => closeMemo(true);
+  $("memoCancel").onclick = () => closeMemo(false);
+  $("memo").addEventListener("cancel", e => { e.preventDefault(); closeMemo(false); });
+  $("memoText").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (!e.repeat) closeMemo(true); } });
+
+  let hold = null;
+  $("cropper").addEventListener("pointerdown", e => { e.stopPropagation(); hold = [e.clientX, e.clientY]; try { $("cropper").setPointerCapture(e.pointerId); } catch { /* gone */ } });
+  $("cropper").addEventListener("pointermove", e => { if (!hold || !cropping) return; const b = $("cropper"); moveCrop((e.clientX - hold[0]) / b.clientWidth, (e.clientY - hold[1]) / b.clientHeight); hold = [e.clientX, e.clientY]; });
+  for (const t of ["pointerup", "pointercancel"]) $("cropper").addEventListener(t, () => { hold = null; });
+  $("cropper").addEventListener("wheel", e => { e.preventDefault(); if (cropping) sizeCrop(e.deltaY < 0 ? 1.03 : 1 / 1.03); }, { passive: false });
+  addEventListener("resize", drawCrop);
+  $("crop").onclick = () => cropping ? closeCrop(true) : openCrop();
+
   function skipPic() {
     const p = current();
     if (mode !== "review" || !p || fetchPic(p).state !== "error") return;
     skipped.add(p.id); note = ""; render(); tell("Skipped.");
   }
   function go(s) {
+    if (cropping) closeCrop(false);
     if (s !== season) { season = s; save(); }
     note = "";
     leaving?.cancel(); $("ghost").replaceChildren();
@@ -474,6 +642,7 @@ dt { font-weight: 600; } dd { margin: 0; }
   }
   function setMode(m) {
     const inside = $("grid").contains(document.activeElement) || $("stage").contains(document.activeElement) || $("decide").contains(document.activeElement);
+    if (cropping) closeCrop(false);
     mode = m; note = "";
     if (m === "grid") drawGrid();
     render();
@@ -486,9 +655,9 @@ dt { font-weight: 600; } dd { margin: 0; }
 
   /* ---------- export and import ---------- */
   function exportPicks() {
-    const out = { version: 1, yes: {}, no: {} };
+    const out = { version: 1, yes: {}, maybe: {}, no: {}, crops, notes };
     let n = 0;
-    for (const s of SEASONS) for (const v of ["yes", "no"]) {
+    for (const s of SEASONS) for (const v of VOTES) {
       out[v][s] = bySeason[s].filter(p => decided.get(p.id) === v).map(p => p.id); n += out[v][s].length;
     }
     const url = URL.createObjectURL(new Blob([JSON.stringify(out, null, 2) + "\n"], { type: "application/json" }));
@@ -504,13 +673,14 @@ dt { font-weight: 600; } dd { margin: 0; }
     const plain = o => o && typeof o === "object" && !Array.isArray(o);
     if (!plain(d) || d.version !== 1) throw new Error("it is not a version 1 picks file");
     const seen = new Map();
-    for (const v of ["yes", "no"]) {
+    for (const v of VOTES) {
+      if (v === "maybe" && !d.maybe) continue;  // files from before there was a maybe
       if (!plain(d[v])) throw new Error(`the "${v}" part is missing`);
       for (const [s, ids] of Object.entries(d[v])) {
         if (!SEASONS.includes(s)) throw new Error(`"${s}" is not a season`);
         if (!Array.isArray(ids) || !ids.every(i => typeof i === "string" && i)) throw new Error(`the ${v} list for ${s} is damaged`);
         for (const id of ids) {
-          if (seen.has(id) && seen.get(id) !== v) throw new Error(`"${id}" is both yes and no`);
+          if (seen.has(id) && seen.get(id) !== v) throw new Error(`"${id}" is in two lists`);
           seen.set(id, v);
         }
       }
@@ -519,7 +689,10 @@ dt { font-weight: 600; } dd { margin: 0; }
   }
   async function importPicks(file) {
     try {
-      const seen = parsePicks(await file.text());
+      const text = await file.text(), seen = parsePicks(text);
+      for (const [id, c] of Object.entries(JSON.parse(text).crops || {})) if (goodCrop(c)) crops[id] = c;
+      Object.assign(notes, goodNotes(JSON.parse(text).notes));
+      save(); shown = null;
       const changes = [...seen].filter(([id, v]) => decided.get(id) !== v);
       const added = changes.filter(([id]) => !decided.has(id)).length, unknown = [...seen.keys()].filter(id => !byId.has(id)).length;
       if (changes.length) apply(changes);
@@ -533,10 +706,12 @@ dt { font-weight: 600; } dd { margin: 0; }
   /* ---------- input ---------- */
   $("yes").onclick = () => decide("yes");
   $("no").onclick = () => decide("no");
+  $("maybe").onclick = () => decide("maybe");
   $("undo").onclick = undo;
   $("toggle").onclick = () => setMode(mode === "grid" ? "review" : "grid");
   $("showYes").onclick = () => setFilter("yes");
   $("showNo").onclick = () => setFilter("no");
+  $("showMaybe").onclick = () => setFilter("maybe");
   $("export").onclick = exportPicks;
   $("import").onclick = () => $("file").click();
   $("file").onchange = async e => { const f = e.target.files[0]; if (f) await importPicks(f); e.target.value = ""; };
@@ -546,9 +721,13 @@ dt { font-weight: 600; } dd { margin: 0; }
     if (e.ctrlKey || e.altKey || e.metaKey || e.isComposing) return;
     if (e.target.closest?.("input, textarea, select, [contenteditable]")) return;
     if (e.repeat && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); return; }
+    if (e.key === " " && e.target.closest?.("button:focus-visible")) return;  // space presses the focused button
     const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
     if (key === "?") { e.preventDefault(); if (!e.repeat) toggleKeys(); return; }
-    if (e.shiftKey || $("keys").open) return;
+    if ($("keys").open || $("memo").open) return;
+    if (key === "n" && !e.shiftKey) { e.preventDefault(); if (!e.repeat) openMemo(); return; }
+    if (cropping) { const f = CROPKEYS[key]; if (f) { e.preventDefault(); if (!e.repeat || key !== "Enter" && key !== "c") f(); } return; }
+    if (e.shiftKey) return;
     const down = key === "j" || key === "ArrowDown", up = key === "k" || key === "ArrowUp";
     if (mode === "grid" && (down || up)) {
       e.preventDefault();
@@ -556,9 +735,9 @@ dt { font-weight: 600; } dd { margin: 0; }
       return;
     }
     const act = down ? () => decide("no") : up ? () => decide("yes") : {
-      u: undo, s: skipPic,
+      m: () => decide("maybe"), " ": () => decide("maybe"), u: undo, s: skipPic, c: openCrop,
       g: () => setMode(mode === "grid" ? "review" : "grid"),
-      n: () => mode === "grid" && setFilter(filter === "yes" ? "no" : "yes"),
+      f: () => mode === "grid" && setFilter(VOTES[(VOTES.indexOf(filter) + 1) % 3]),
       Escape: () => mode === "grid" && setMode("review"),
       h: () => go(SEASONS[(SEASONS.indexOf(season) + 3) % 4]),
       l: () => go(SEASONS[(SEASONS.indexOf(season) + 1) % 4]),
@@ -584,6 +763,7 @@ dt { font-weight: 600; } dd { margin: 0; }
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y, fast = Math.abs(dy) / Math.max(1, e.timeStamp - drag.t) > .5;
     drag = null; slot.style.transform = "";
     if (e.type === "pointerup" && Math.abs(dy) > Math.abs(dx) * 1.2 && Math.abs(dy) > (fast ? 30 : 80)) decide(dy < 0 ? "yes" : "no", dy);
+    else if (e.type === "pointerup" && Math.abs(dx) > Math.abs(dy) * 1.2 && Math.abs(dx) > 80) decide("maybe");
   };
   stage.addEventListener("pointerup", letGo);
   stage.addEventListener("pointercancel", letGo);
@@ -592,6 +772,7 @@ dt { font-weight: 600; } dd { margin: 0; }
   addEventListener("storage", e => {
     if (e.key !== KEY || !e.newValue) return;
     try { read(e.newValue); } catch { return; }
+    shown = null;
     if (mode === "grid") drawGrid();
     render();
   });

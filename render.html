@@ -1,4 +1,7 @@
 <!DOCTYPE html><meta charset="utf-8"><title>Render plates</title><body><script src="art.js"></script><script src="art2.js"></script><script src="art3.js"></script><script>
+// Scene sets live in sets/. ?sets=a,b loads only those, so one broken set cannot stop another.
+for (const s of (new URLSearchParams(location.search).get("sets") || "").split(",").filter(s => s && s !== "none")) document.write(`<script src="sets/${s}.js"><\/script>`);
+</script><script>
 // render.html?px=2646&q=1&jobs=scene,date,hex;scene,date,hex  ->  PNGs as data URLs, plus a seam report for each
 const Q = new URLSearchParams(location.search), px = +(Q.get('px') || 2646), out = [];
 // A seam is a column or row where brightness jumps along most of its length, far more than at its neighbours.

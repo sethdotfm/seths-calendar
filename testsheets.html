@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Seth's Calendar, printer tests</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75,700;100,300;100,400;100,600;100,700&display=block">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0 }
+@page { size: 148mm 210mm; margin: 0 }
+html { background: #dcdcda } body { font-family: Saira; color: #161616; -webkit-print-color-adjust: exact; print-color-adjust: exact }
+.leaf { width: 148mm; height: 210mm; background: #fff; position: relative; overflow: hidden; break-after: page } .leaf:last-of-type { break-after: auto }
+.leaf svg { position: absolute; inset: 0; width: 148mm; height: 210mm } svg text { fill: #161616; font-variant-numeric: tabular-nums }
+.leaf img { position: absolute; display: block }
+.tag, .ttl, .do, .key, .res { position: absolute; left: 18mm; right: 18mm }
+.tag { top: 10.5mm; font-size: 8.5pt; display: flex; justify-content: space-between; color: #555 }
+.ttl { top: 16.5mm; font-size: 20pt; line-height: 1.1; font-weight: 700 } .do { top: 26.5mm; font-size: 9.5pt; line-height: 1.35 }
+.key { top: 160mm; display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; font-size: 8.5pt; line-height: 1.32 } .key b { display: block; font-size: 9.5pt } .key svg { position: static; width: 53mm; height: 17mm; display: block; margin-bottom: 1mm }
+.res { top: 199mm; font-size: 9pt; font-weight: 600; white-space: pre-wrap }
+.res i { display: inline-block; width: 9mm; border-bottom: .2mm solid #999 } .res i.w { width: 34mm }
+.sheet { display: grid; grid-template-columns: repeat(var(--cols, 4), 148mm); gap: 10mm; padding: 10mm; width: max-content }
+.a { position: absolute }
+</style></head><body><script>
+'use strict';
+// testsheets.html -> seven double-sided A5 test sheets.  ?sheet=4 -> overview.  Print at 100 %, A5, two-sided on the long edge, paper type Thick, toner saving off.
+const q = new URLSearchParams(location.search), INK = '#161616', HUE = { Winter: '#1259D6', Spring: '#17944A', Summer: '#F78A0C', Autumn: '#C8172B' }, DIR = q.get('dir') || 'plates';
+const L = (x1, y1, x2, y2, w = .2, c = INK, x = '') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${x}/>`;
+const T = (x, y, s, t, o = '') => `<text x="${x}" y="${y}" font-size="${s}" ${o}>${t}</text>`, mid = 'text-anchor="middle"', bold = 'font-weight="700"';
+const B = (x, y, w, h, f, o = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`, C = (x, y, r, f = 'none', o = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${o}/>`;
+const g = v => { const n = Math.round(255 * v); return `rgb(${n},${n},${n})`; }, seq = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+const big = s => `<svg viewBox="0 0 148 210">${s}</svg>`, small = s => `<svg viewBox="0 0 53 17">${s}</svg>`, S1 = `stroke="${INK}" stroke-width=".3"`;
+const pages = [];
+const page = (n, side, title, todo, body, good, goodText, bad, badText, result) => pages.push(`<section class="leaf"><div class="tag"><span>Test ${n} of 7, ${side}</span><span>${n === 1 && side === 'front' ? '100%, A5, two-sided on the long edge, thick paper' : 'Seth’s Calendar'}</span></div><h1 class="ttl">${title}</h1><p class="do">${todo}</p>${body}
+  <div class="key"><div>${small(good)}<b>Good</b>${goodText}</div><div>${small(bad)}<b>Needs fixing</b>${badText}</div></div><div class="res">${result.replace(/_{6}/g, '<i class="w"></i>').replace(/___/g, '<i></i>')}</div></section>`);
+
+const RULE = '#b9b9b9', HOLES = [32, 51, 70, 140, 159, 178]; // the diary's line colour, and six holes at 19/19/70/19/19
+// Pictures reach the printer as images, so tone tests must too: some printers treat drawn shapes differently.
+const image = (x, y, w, h, draw) => { const c = document.createElement('canvas'), k = 600 / 25.4; c.width = Math.round(w * k); c.height = Math.round(h * k); const x2 = c.getContext('2d'); x2.scale(k, k); draw(x2); return `<img src="${c.toDataURL('image/png')}" style="left:${x}mm;top:${y}mm;width:${w}mm;height:${h}mm">`; };
+const scribble = (c, y = 0) => `<path d="M6 ${10 + y}q2-6 4 0t4 0t4-1t4 1t4-2t4 2t5-1" fill="none" stroke="${c}" stroke-width=".7"/>`;
+// Marks for the front-to-back test. Centred on the sheet, so dot and rings meet whichever way it is turned.
+const REG = [[44, 73], [104, 73], [44, 137], [104, 137]];
+
+/* 1 front: true size and position */
+{ let s = ''; const x0 = 24, y0 = 50;
+  for (let i = 0; i <= 100; i++) { const l = i % 10 ? i % 5 ? 2 : 3.2 : 5; s += L(x0 + i, y0, x0 + i, y0 + l, .15) + L(x0, y0 + i, x0 + l, y0 + i, .15); if (i % 10 === 0 && i > 10) s += T(x0 + i, y0 + 8.6, 2.8, i, mid) + T(x0 + 6.4, y0 + i + 1, 2.8, i); }
+  s += L(x0, y0, x0 + 100, y0, .2) + L(x0, y0, x0, y0 + 100, .2) + T(80, 104, 9, '100 mm', mid + bold) + T(80, 111, 3.6, 'across and down', mid);
+  s += L(.5, 125, 23.5, 125, .2) + `<path d="M2.5 124L.7 125L2.5 126M21.5 124L23.3 125L21.5 126" fill="none" stroke="${INK}" stroke-width=".2"/>` + T(10.5, 123.6, 3.2, '24 mm', mid);
+  s += L(118, 37, 118, 49.5, .2) + `<path d="M117 47.7L118 49.5L119 47.7" fill="none" stroke="${INK}" stroke-width=".2"/>` + T(116, 43, 3.2, '50 mm from the top edge', 'text-anchor="end"') + REG.map(([x, y]) => C(x, y, .7, INK)).join('');
+  page(1, 'front', 'Is it true size, and centered?', 'Measure both 100 mm scales. Then measure from the paper’s edges to where the scales begin.', big(s),
+    L(2, 5, 48, 5, .4) + L(2, 3, 2, 7, .4) + L(48, 3, 48, 7, .4) + B(2, 9, 50.5, 6, 'none', S1) + T(48, 13.2, 2.8, '100', mid), 'Scales are 100 mm, within half a millimeter. The edges are 24 and 50 mm, within 1 mm.',
+    L(2, 5, 44, 5, .4) + L(2, 3, 2, 7, .4) + L(44, 3, 44, 7, .4) + B(2, 9, 50.5, 6, 'none', S1) + T(44, 13.2, 2.8, '96', mid), 'Short both ways: turn off “fit to page” and print at 100% on A5. Wrong edges: write them down, and the pages can be shifted.', 'Across ___  Down ___  Left edge ___  Top edge ___ mm'); }
+/* 1 back */
+{ let s = T(74, 45, 4, 'Hold the sheet up to a bright window.', mid) + T(74, 51, 4, 'The solid dots are printed on the other side.', mid);
+  for (const [x, y] of REG) { for (let r = 1; r <= 5; r++) s += C(x, y, r, 'none', `stroke="${INK}" stroke-width="${r === 2 ? .35 : .12}"`); s += T(x + 4.7, y - 4, 2.8, '5 mm') + L(x - 7, y, x + 7, y, .12) + L(x, y - 7, x, y + 7, .12); }
+  page(1, 'back', 'Do front and back line up?', 'Against the light, see where each dot falls. Rings are 1 mm apart, and the bold one is 2 mm out.', big(s),
+    [2, 4, 6].map(r => C(26, 8.5, r, 'none', `stroke="${INK}" stroke-width="${r === 4 ? .7 : .25}"`)).join('') + C(27.2, 9.2, 1.1, INK), 'Every dot is inside the bold ring. The two sides will look aligned.',
+    [2, 4, 6].map(r => C(26, 8.5, r, 'none', `stroke="${INK}" stroke-width="${r === 4 ? .7 : .25}"`)).join('') + C(32.5, 5.5, 1.1, INK), 'All off the same way: write down how far, and the backs can be shifted. All different: tighten the paper tray’s guides.', 'Dots sit ___ mm left / right,  ___ mm up / down'); }
+
+/* 2: holes and flip */
+{ const holes = x => HOLES.map(y => C(x, y, 3.75, 'none', `stroke="${INK}" stroke-width=".25"`) + C(x, y, 4.75, 'none', `stroke="${INK}" stroke-width=".12"`) + L(x - 5.2, y, x + 5.2, y, .1) + L(x, y - 5.6, x, y + 5.6, .1)).join('');
+  page(2, 'front', 'Do the holes fit?', 'Print on your punched paper. Each hole should land inside a ring.', big(holes(5.5) + L(18, 38, 18, 156, .25, '#999', 'stroke-dasharray="1.5 1.5"') + T(22, 60, 4, 'Holes belong on this side.') + `<path d="M62 74H30M37 68L30 74L37 80" fill="none" stroke="${INK}" stroke-width="1"/>` + T(22, 96, 4, 'Nothing important prints left') + T(22, 102, 4, 'of the dashed line.') + T(22, 122, 4, 'The inner ring leaves 1 mm of white') + T(22, 128, 4, 'around a hole. The outer ring leaves 2.')),
+    C(26, 8.5, 4.6, '#8d8d8d') + C(26, 8.5, 6, 'none', S1) + C(26, 8.5, 7.7, 'none', `stroke="${INK}" stroke-width=".15"`), 'Every hole sits inside its inner ring, with white all around.',
+    C(26, 8.5, 6, 'none', S1) + C(26, 8.5, 7.7, 'none', `stroke="${INK}" stroke-width=".15"`) + C(30.5, 8.5, 4.6, '#8d8d8d'), 'All off the same way: write down how far. Holes on the wrong side: turn the paper around in the tray.', 'Holes sit ___ mm up / down,  ___ mm in / out');
+  const pg = (x, flip) => B(x, .6, 11.5, 16, 'none', S1) + [3.5, 5.5, 11.5, 13.5].map(y => C(x + 10, y, .6, INK)).join('') + `<g${flip ? ` transform="rotate(180 ${x + 5} 8.6)"` : ''}>${T(x + 5, 11, 6.5, 'A', mid + bold)}</g>`;
+  page(2, 'back', 'Did it flip the right way?', 'Turn the sheet over like a page in a book. This text should be upright.', big(holes(142.5) + `<path d="M74 118V62M58 78L74 62L90 78" fill="none" stroke="${INK}" stroke-width="3"/>` + T(74, 54, 5, 'Top', mid + bold) + T(74, 134, 4, 'On this side, the holes belong on the right.', mid)),
+    pg(20), 'Upright, with the holes on the right.', pg(20, true), 'Upside down: change two-sided printing to “flip on long edge.”', 'Setting that worked ______'); }
+
+/* 3: black, then writing behind it. The bands line up through the sheet. */
+const BANDS = [['#000000', 'Pure black'], ['#161616', 'The calendar’s black'], ['#525252', 'Dark gray'], ['#808080', 'Mid gray'], ['#ffffff', 'Bare paper']];
+{ page(3, 'front', 'Is the black solid?', 'Compare bands 1 and 2 in good light. Then rub band 1 firmly with a clean white tissue.', big(BANDS.map(([v, n], i) => B(18, 40 + i * 23, 112, 23, v) + T(22, 47 + i * 23, 3.6, `${i + 1}  ${n}`, `style="fill:${i < 3 ? '#fff' : INK}"`)).join('') + B(18, 40, 112, 115, 'none', `stroke="${INK}" stroke-width=".2"`)),
+    B(4, 2, 40, 13, INK), 'Bands 1 and 2 both look deep and even, and the tissue stays clean.',
+    B(4, 2, 40, 13, '#444') + seq(5, i => B(4 + i * 8.6, 2, 2.2, 13, '#777')), 'Black on the tissue: set the paper type to Thick. Streaks: ask for the printer to be cleaned. Band 2 weaker: the type can be made pure black.', 'Tissue clean? ___   Streaks? ___   Bands 1 and 2 match? ___');
+  let s = ''; BANDS.forEach(([, n], i) => { const y = 40 + i * 23; s += T(18, y + 4.4, 2.9, `Behind band ${i + 1}: ${n[0].toLowerCase() + n.slice(1)}`, 'style="fill:#555"') + L(18, y + 11, 130, y + 11, .18, RULE) + L(18, y + 18, 130, y + 18, .18, RULE); });
+  page(3, 'back', 'Can you write on it?', 'Write the same sentence behind every band, using the pen you’ll use all year.', big(s),
+    B(2, 2, 46, 13, '#f3f3f3') + scribble(INK), 'You stop noticing the bands once you start writing.',
+    B(2, 2, 46, 13, '#b9b9b9') + scribble('#555'), 'The dark bands distract you: choose heavier or more opaque paper. If only bands 1 and 2 do, lighter pictures would help too.', 'Bands that bother you ___   Pen ______'); }
+
+/* 4: shadows, highlights and smoothness, all as images */
+{ const X = i => (i % 5) * 22.4 + 4.2, Y = i => (i / 5 | 0) * 28 + 4, squares = f => c => { c.fillStyle = f(-1); c.fillRect(0, 0, 112, 56); for (let i = 0; i < 10; i++) { c.fillStyle = f(i); c.fillRect(X(i), Y(i), 14, 14); } };
+  let s = B(18, 99, 112, 56, 'none', `stroke="${INK}" stroke-width=".2"`); for (let i = 0; i < 10; i++) for (const y of [40, 99]) s += T(18 + X(i) + 7, y + Y(i) + 20, 3.4, i + 1, mid + (y === 40 ? ' style="fill:#fff"' : ''));
+  page(4, 'front', 'Do the shadows survive?', 'Find the lowest-numbered square you can see in the black half, then in the white half.', image(18, 40, 112, 56, squares(i => g((i + 1) * .02))) + image(18, 99, 112, 56, squares(i => g(1 - (i + 1) * .015))) + big(s),
+    B(2, 1, 48, 15, '#000') + seq(4, i => B(5 + i * 11.4, 4, 8, 8, g(.12 + i * .07))), 'You can see square 6 or lower in the black half, and 4 or lower in the white half.',
+    B(2, 1, 48, 15, '#000') + B(39.2, 4, 8, 8, g(.2)), 'Higher than that: the pictures will lose detail there. Write the numbers down so they can be adjusted to match.', 'Black half starts at ___   White half starts at ___');
+  page(4, 'back', 'Are the grays smooth?', 'Look at both fades from arm’s length, in daylight.', image(18, 40, 112, 54, c => { const r = c.createLinearGradient(0, 0, 112, 0); r.addColorStop(0, '#000'); r.addColorStop(1, '#fff'); c.fillStyle = r; c.fillRect(0, 0, 112, 54); }) + image(18, 99, 112, 54, c => { const r = c.createRadialGradient(39, 22, 0, 39, 22, 66); r.addColorStop(0, '#e6e6e6'); r.addColorStop(1, '#101010'); c.fillStyle = r; c.fillRect(0, 0, 112, 54); }),
+    `<defs><linearGradient id="gr"><stop stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient></defs>` + B(2, 2, 48, 13, 'url(#gr)', `stroke="${INK}" stroke-width=".1"`), 'One continuous fade, neutral gray all the way.',
+    seq(6, i => B(2 + i * 8, 2, 8, 13, g(i / 5.5))), 'Steps or stripes: choose the highest quality. Pink or green tint: run the printer’s calibration. Keep color printing on.', 'Smooth? ___   Tint? ______'); }
+
+/* 5: colour */
+{ const mix = (h, k) => { const n = parseInt(h.slice(1), 16), c = [n >> 16, n >> 8 & 255, n & 255].map(v => Math.round(k < 0 ? v * (1 + k) : v + (255 - v) * k)); return `rgb(${c})`; };
+  let s = ''; Object.entries(HUE).forEach(([n, h], i) => { const y = 41 + i * 29; s += T(18, y + 1, 3.8, n, bold); ['A', 'B', 'C', 'D', 'E'].forEach((l, j) => { const x = 18 + j * 22.8; s += B(x, y + 3.2, 20.8, 19, mix(h, [-.24, -.12, 0, .12, .24][j])) + T(x + 2, y + 20, 3.2, l === 'C' ? 'C, designed' : l, 'style="fill:#fff" ' + bold); }); });
+  page(5, 'front', 'Are these the right colors?', 'Hold it beside the calendar on a good screen, in daylight. Pick the best patch in each row.', big(s),
+    Object.values(HUE).map((c, i) => B(3 + i * 12, 3, 9, 11, c)).join(''), 'C looks right in every row: clear, strong and easy to tell apart.',
+    ['#4b3f9a', '#4f7560', '#a8743a', '#8e4a50'].map((c, i) => B(3 + i * 12, 3, 9, 11, c)).join(''), 'Dull: turn off toner saving. Blue looks purple, or orange looks brown: write it down so the color can be corrected.', 'Winter ___  Spring ___  Summer ___  Autumn ___');
+  s = ''; [['Winter', 'Presidents’ Day'], ['Spring', 'Earth Day'], ['Summer', 'Labor Day'], ['Autumn', 'Veterans Day']].forEach(([n, note], i) => { const h = HUE[n], x = 18 + (i % 2) * 58, y = 40 + (i / 2 | 0) * 58, dark = i < 2; s += B(x + .1, y + .1, 53.8, 53.8, dark ? INK : '#fff', `stroke="${INK}" stroke-width=".2"`) + C(x + 27, y + 21, 13, h) + L(x + 6, y + 40, x + 48, y + 40, .5, h) + T(x + 27, y + 47.5, 3.35, note, mid + bold + ` style="fill:${h}"`); });
+  page(5, 'back', 'Do the colors stay in place?', 'Look closely at the edges of the circles, lines and small type. A phone camera helps.', big(s),
+    B(12, 1, 28, 15, INK) + C(26, 8.5, 5, '#F78A0C'), 'Clean edges, with color right up to the black, and type you can read easily.',
+    B(12, 1, 28, 15, INK) + C(26, 8.5, 5, '#fff') + C(26.9, 9, 4.7, '#F78A0C'), 'A thin white or colored sliver on one side: run color registration from the printer’s menu.', 'Slivers on which side? ______'); }
+
+/* 6: small type and lines, exactly as the calendar prints them */
+{ let s = T(18, 43, 3.6, 'Size', bold); [5, 6, 7, 7.8].forEach((p, i) => { s += T(18, 51 + i * 9, 3, p + ' pt') + T(36, 51 + i * 9, p * .3528, 'Marcus Aurelius, Meditations 6:50' + (p === 7.8 ? '  (as designed)' : ''), 'style="fill:#707070"'); });
+  s += T(18, 96, 3.6, 'Tone', bold); [['#707070', 'A'], ['#555555', 'B'], ['#333333', 'C'], ['#000000', 'D']].forEach(([c, l], i) => { s += T(18, 104 + i * 9, 3, l) + T(36, 104 + i * 9, 7.8 * .3528, 'Marcus Aurelius, Meditations 6:50' + (i ? '' : '  (as designed)'), `style="fill:${c}"`); }); s += T(74, 140, 10.5 * .3528, 'Daylight saving begins', mid + bold) + T(74, 144.6, 9 * .3528, '02:00 becomes 03:00', mid + ' style="font-weight:300"') + T(18, 152, 9.5 * .3528, '2027-W03-1') + T(74, 152, 9.5 * .3528, '2027-018', mid) + T(130, 152, 9.5 * .3528, '16:49', 'text-anchor="end"');
+  page(6, 'front', 'Is the small type clear?', 'Read each line at normal distance, without leaning in.', big(s),
+    T(26, 11, 7, 'Meditations', mid), 'The lines marked “as designed” are unbroken and easy to read.',
+    `<g style="filter:blur(.3px)">${T(26, 11, 7, 'Meditations', mid + ` style="fill:#8a8a8a;stroke:#fff;stroke-width:.28;stroke-dasharray:.35 .35"`)}</g>`, 'Speckled or broken: write down the lightest letter that prints clean. The calendar can use that tone.', 'Smallest readable ___ pt   Lightest clean tone ___');
+  s = ''; [[.18, RULE, 'A  As designed'], [.18, '#8c8c8c', 'B  Darker gray'], [.1, '#000000', 'C  Thin black']].forEach(([w, c, n], i) => { const y = 41 + i * 32; s += T(18, y + 1.5, 3.2, n, bold); for (let k = 1; k <= 3; k++) s += L(18, y + 3 + k * 7, 130, y + 3 + k * 7, w, c); });
+  s += T(18, 143, 5.2, '2027-04-08T', bold) + T(61.1, 142.4, 5.2, ':', mid + bold) + L(52.3, 143.4, 59.7, 143.4, .14, '#c4c4c4') + L(62.5, 143.4, 69.9, 143.4, .14, '#c4c4c4') + L(18, 150.1, 130, 150.1, .5, '#dcdcdc') + L(18, 150.1, 47.8, 150.1, .5, HUE.Spring) + L(47.8, 148.3, 47.8, 151.9, .7, HUE.Spring);
+  page(6, 'back', 'Which lines feel right?', 'Write in each block with your own pen. Then fill in the time and look at the year bar below it.', big(s),
+    [5, 10, 15].map(y => L(3, y, 49, y, .25, '#aaa')).join('') + scribble(INK, -1), 'Lines guide your hand, then fade behind the words. The time blanks and gray bar are just visible.',
+    [5, 10, 15].map(y => L(3, y, 49, y, .3, '#aaa', 'stroke-dasharray=".5 1.6"')).join(''), 'Lines look dotted or vanish: choose B or C. Blanks or bar missing: write that down so they can be darkened.', 'Best lines ___   Time blanks visible? ___   Bar visible? ___'); }
+
+/* 7: a real picture, then a real evening and a real run */
+{ page(7, 'front', 'Does a real picture hold up?', 'This is the kind of page that’s hardest to print: deep shadow, fine detail and one flat color.', `<img src="${DIR}/ring.png" style="left:18mm;top:41mm;width:112mm;height:112mm">`,
+    B(4, 1, 44, 15, '#8a8a8a') + B(4, 11, 44, 5, '#3a3a3a') + C(26, 11, 4.2, '#17944A') + `<path d="M17 12a9 9 0 0 1 18 0" fill="none" stroke="#161616" stroke-width="3"/><path d="M16.4 9.5l2 1M18.6 6l1.6 1.4M22.4 3.4l.8 1.8" stroke="#777" stroke-width=".4"/>` + B(4, 12, 44, 4, '#3a3a3a'), 'You can see stone in the shadowed arch and ripples in the water. The green is flat and even.',
+    B(4, 1, 44, 15, '#555') + B(4, 11, 44, 5, '#000') + C(26, 11, 4.2, '#2c5a40') + `<path d="M17 12a9 9 0 0 1 18 0" fill="none" stroke="#000" stroke-width="3"/>` + B(4, 12, 44, 4, '#000'), 'The arch and water turn into solid black, or the sky shows stripes: go back to tests 3 and 4.', 'First impression ______');
+  page(7, 'back', 'Is it ready for a whole year?', 'Print this sheet ten times in one go. Write on one, leave it overnight, then check the picture side.', big(seq(17, i => L(18, 42 + i * 7, 130, 42 + i * 7, .18, RULE))),
+    L(4, 14, 48, 14, .5) + L(5, 13, 47, 13, .5, '#999') + T(26, 8.5, 3.4, 'lies flat', mid), 'No jams, the sheets lie nearly flat, and no pen marks show on the picture.',
+    L(4, 14, 48, 14, .5) + `<path d="M5 6Q14 13.4 26 13.4T47 6" fill="none" stroke="#999" stroke-width=".5"/>` + T(26, 8.5, 3.4, 'curls', mid), 'Jams, or corners lift over 5 mm: set the paper type to Thick, or turn the stack over. Pen marks: use a softer pen.', 'Jams in ten ___   Corner lift ___ mm   Pen ______'); }
+const cols = q.get('sheet'); document.body.innerHTML = cols ? `<div class="sheet" style="--cols:${cols}">${pages.join('')}</div>` : pages.join('');
+</script></body></html>
