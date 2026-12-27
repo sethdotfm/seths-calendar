@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Picture review</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" media="print" onload="this.media='all'"
+  href="https://fonts.googleapis.com/css2?family=Saira:wght@400;600&display=swap">
+<style>
+:root { --ink: #161616; --grey: #666; --line: #d4d4d4; --pad: 24px; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: #fff; color: var(--ink); overflow: hidden; overscroll-behavior: none;
+  font: 400 15px/1.35 Saira, "Segoe UI", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums; -webkit-text-size-adjust: 100%;
+}
+button { font: inherit; color: inherit; background: none; border: 0; border-radius: 0; padding: 0; cursor: pointer; touch-action: manipulation; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+h2 { font-size: 22px; font-weight: 600; margin: 0 0 12px; }
+p { margin: 0 0 12px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Upright screens: seasons, picture, buttons, tools from top to bottom. */
+.app {
+  height: 100vh; height: 100dvh; display: grid; gap: 14px;
+  padding: calc(14px + env(safe-area-inset-top)) 16px calc(12px + env(safe-area-inset-bottom));
+  grid-template: "warn" auto "seasons" auto "stage" minmax(0, 1fr) "note" auto "decide" auto "tools" auto / minmax(0, 1fr);
+}
+#warn { grid-area: warn; border: 2px solid var(--ink); padding: 8px 12px; }
+#seasons { grid-area: seasons; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+#stage, #grid { grid-area: stage; min-width: 0; min-height: 0; }
+#note { grid-area: note; min-height: 2.7em; margin: 0; color: var(--ink); }
+#decide { grid-area: decide; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+#tools { grid-area: tools; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; }
+
+.season { text-align: left; padding-top: 8px; position: relative; line-height: 1.3; }
+.season::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: var(--line); }
+.season::after { content: ""; position: absolute; inset: 0 auto auto 0; height: 4px; width: calc(var(--done) * 100%); background: var(--hue); }
+.season b { display: block; font-weight: 400; }
+.season span { display: block; white-space: nowrap; }
+.season .left { color: var(--grey); font-size: 13px; }
+.season[aria-pressed="true"] b { font-weight: 600; }
+.season[aria-pressed="true"] b::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--hue); margin-right: 6px; }
+
+#stage { container-type: size; display: grid; place-items: center; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+#pic { position: relative; width: min(100cqw, 100cqh); aspect-ratio: 1; }
+#slot, #ghost { position: absolute; inset: 0; }
+#ghost { pointer-events: none; }
+#slot img, #ghost img { display: block; width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; }
+#slot .say { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; border: 1px solid var(--line); padding: 16px; }
+#panel { max-width: 460px; max-height: 100%; overflow: auto; padding: 4px; }
+table { border-collapse: collapse; margin: 0 0 16px; }
+th, td { text-align: left; font-weight: 400; padding: 5px 24px 5px 0; border-bottom: 1px solid var(--line); }
+th i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; }
+
+.big { border: 1px solid var(--ink); min-height: 56px; padding: 0 16px; font-size: 20px; font-weight: 600; display: flex; align-items: center; justify-content: space-between; }
+.big kbd { font-weight: 400; font-size: 15px; }
+.big[aria-disabled="true"] { border-color: var(--line); color: #767676; cursor: default; }
+.big.hit, .big:active:not([aria-disabled="true"]) { background: var(--ink); color: #fff; }
+.act { border: 1px solid var(--ink); padding: 9px 16px; margin: 0 8px 8px 0; }
+#tools button { padding: 10px 0; }
+kbd { font: inherit; color: var(--grey); }
+.big.hit kbd, .big:active:not([aria-disabled="true"]) kbd { color: inherit; }
+#tools kbd { margin-left: 5px; }
+button[aria-disabled="true"] { color: #767676; cursor: default; }
+@media (hover: hover) {
+  #tools button:hover, .season:hover b { text-decoration: underline; text-underline-offset: 4px; }
+}
+
+#grid { overflow-y: auto; overscroll-behavior: contain; padding: 4px; }
+#filter { display: flex; gap: 24px; margin-bottom: 12px; }
+#filter button { padding: 6px 0; border-bottom: 2px solid transparent; }
+#filter button[aria-pressed="true"] { font-weight: 600; border-color: var(--ink); }
+#cells { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+.cell { position: relative; aspect-ratio: 1; overflow: hidden; background: #f3f3f3; }
+.cell img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cell.flipped img { opacity: .2; }
+.cell.flipped::after { content: attr(data-now); position: absolute; inset: 0; display: grid; place-items: center; font-weight: 600; font-size: 18px; }
+.cell:focus-visible { outline-offset: 2px; }
+
+dialog { border: 1px solid var(--ink); padding: 24px; max-width: min(420px, calc(100vw - 32px)); color: var(--ink); background: #fff; }
+dialog::backdrop { background: rgb(255 255 255 / .8); }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 24px; margin: 0 0 20px; }
+dt { font-weight: 600; } dd { margin: 0; }
+.touch { color: var(--grey); }
+
+@media (hover: none) and (pointer: coarse) { #tools kbd, .big kbd { display: none; } .big { justify-content: center; } }
+@media (min-width: 600px) { #cells { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); } }
+
+/* Wide screens: the picture gets the full height; Yes sits above No, as in the gesture. */
+@media (min-aspect-ratio: 6/5) and (min-width: 640px) {
+  .app {
+    column-gap: 40px; row-gap: 0; padding: var(--pad);
+    grid-template:
+      "warn warn warn" auto
+      "seasons stage decide" auto
+      "note stage decide" minmax(0, 1fr)
+      "tools stage decide" auto / 190px minmax(0, 1fr) 150px;
+  }
+  #warn { margin-bottom: 16px; }
+  #seasons { grid-template-columns: 1fr; gap: 20px; }
+  .season .left { font-size: 15px; }
+  #note { padding-top: 28px; overflow: auto; }
+  #decide { grid-template-columns: 1fr; align-content: center; gap: 16px; }
+  .big { min-height: 96px; }
+  #yes { order: -1; }
+  #tools { flex-direction: column; justify-content: flex-start; flex-wrap: nowrap; }
+  #tools button { text-align: left; padding: 6px 0; }
+  .grid-on #grid { grid-column: stage-start / decide-end; }
+}
+@media (min-aspect-ratio: 6/5) and (min-width: 640px) and (max-height: 640px) {
+  :root { --pad: 12px; }
+  .app { column-gap: 20px; grid-template-columns: 190px minmax(0, 1fr) 110px; }
+  #seasons { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .season .left { font-size: 13px; }
+  #note { padding-top: 8px; font-size: 13px; }
+  .big { min-height: 72px; }
+  #tools { flex-direction: row; flex-wrap: wrap; justify-content: flex-start; gap: 0 14px; }
+}
+</style>
+</head>
+<body>
+<main class="app" id="app">
+  <h1 class="sr">Picture review</h1>
+  <div id="warn" role="alert" hidden></div>
+  <nav id="seasons" aria-label="Seasons"></nav>
+  <section id="stage" aria-label="Picture">
+    <div id="pic"><div id="slot"></div><div id="ghost" aria-hidden="true"></div></div>
+    <div id="panel" hidden></div>
+  </section>
+  <section id="grid" aria-label="Decided pictures" tabindex="-1" hidden>
+    <div id="filter">
+      <button type="button" id="showYes"></button>
+      <button type="button" id="showNo"></button>
+    </div>
+    <div id="cells"></div>
+  </section>
+  <p id="note"></p>
+  <div id="decide">
+    <button type="button" class="big" id="no" aria-keyshortcuts="j ArrowDown">No <kbd aria-hidden="true">j</kbd></button>
+    <button type="button" class="big" id="yes" aria-keyshortcuts="k ArrowUp">Yes <kbd aria-hidden="true">k</kbd></button>
+  </div>
+  <div id="tools" role="group" aria-label="Tools">
+    <button type="button" id="undo" aria-keyshortcuts="u">Undo<kbd aria-hidden="true">u</kbd></button>
+    <button type="button" id="toggle" aria-keyshortcuts="g"><span id="toggleText">Grid</span><kbd aria-hidden="true">g</kbd></button>
+    <button type="button" id="export">Export</button>
+    <button type="button" id="import">Import</button>
+    <button type="button" id="help" aria-keyshortcuts="?">Keys<kbd aria-hidden="true">?</kbd></button>
+  </div>
+  <input type="file" id="file" accept=".json,application/json" aria-label="Import picks.json" hidden>
+  <div class="sr" id="live" role="status" aria-live="polite"></div>
+</main>
+
+<dialog id="keys" aria-labelledby="keysTitle">
+  <h2 id="keysTitle">Keys</h2>
+  <dl>
+    <dt>k or up</dt><dd>Yes</dd>
+    <dt>j or down</dt><dd>No</dd>
+    <dt>u</dt><dd>Undo</dd>
+    <dt>1 to 4</dt><dd>Winter, spring, summer, autumn</dd>
+    <dt>h and l</dt><dd>Previous and next season</dd>
+    <dt>g</dt><dd>Grid of decided pictures. Click one to change it; j and k scroll.</dd>
+    <dt>n</dt><dd>In the grid, switch between yes and no</dd>
+    <dt>s</dt><dd>Skip a picture that will not load</dd>
+    <dt>?</dt><dd>Show or hide this list</dd>
+  </dl>
+  <p class="touch">On a touch screen, swipe up for yes and down for no.</p>
+  <button type="button" class="act" id="closeKeys">Close</button>
+</dialog>
+
+<script src="pool.js"></script>
+<script>
+"use strict";
+(() => {
+  const KEY = "seths-calendar-2027";
+  const SEASONS = ["winter", "spring", "summer", "autumn"];
+  const HUE = { winter: "#1259D6", spring: "#17944A", summer: "#F78A0C", autumn: "#C8172B" };
+  const AHEAD = 8, UNDO_LIMIT = 500, MS = 120;
+  const $ = id => document.getElementById(id);
+  const cap = s => s[0].toUpperCase() + s.slice(1);
+  const many = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+
+  /* ---------- pool.js ---------- */
+  const need = {}, bySeason = {}, byId = new Map();
+  let poolProblem = "";
+  for (const s of SEASONS) { need[s] = 0; bySeason[s] = []; }
+  try {
+    if (!Array.isArray(POOL)) throw 0;
+    for (const s of SEASONS) need[s] = Number(NEED[s]) || 0;
+    let bad = 0;
+    for (const p of POOL) {
+      if (!p || typeof p.id !== "string" || !p.id || typeof p.src !== "string" || !SEASONS.includes(p.season) || byId.has(p.id)) { bad++; continue; }
+      byId.set(p.id, p); bySeason[p.season].push(p);
+    }
+    if (bad) poolProblem = `${many(bad, "entry").replace("entrys", "entries")} in pool.js left out: incomplete or repeated.`;
+  } catch { poolProblem = "The picture list, pool.js, is missing or damaged."; }
+
+  /* ---------- decisions ---------- */
+  let decided = new Map();   // id -> "yes" | "no"; ids that are not in the pool are kept
+  let history = [];          // each step: [[id, previous decision or null], ...]
+  let season = SEASONS.find(s => bySeason[s].length) || "winter";
+  let storageProblem = "", unsaved = false;
+
+  function read(raw) {
+    const d = JSON.parse(raw);
+    if (!d || d.version !== 1 || typeof d.decisions !== "object" || !d.decisions) throw new Error("format");
+    decided = new Map(Object.entries(d.decisions).filter(([, v]) => v === "yes" || v === "no"));
+    history = Array.isArray(d.history) ? d.history.filter(h => Array.isArray(h) && h.every(Array.isArray)) : [];
+    return d;
+  }
+  function load() {
+    let raw;
+    try {
+      raw = localStorage.getItem(KEY);
+      localStorage.setItem(KEY + "-test", "1"); localStorage.removeItem(KEY + "-test");
+    } catch { storageProblem = "This browser is not letting the page save. Decisions will be lost when it closes, so export before you leave."; }
+    if (!raw) return;
+    try { const d = read(raw); if (SEASONS.includes(d.season)) season = d.season; }
+    catch {
+      storageProblem = "The saved decisions could not be read. Starting empty; the old data was set aside.";
+      try { localStorage.setItem(KEY + "-damaged", raw); } catch { /* already warned */ }
+    }
+  }
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ version: 1, season, decisions: Object.fromEntries(decided), history }));
+      unsaved = false;
+    } catch {
+      unsaved = true;
+      storageProblem = "Decisions are not being saved in this browser. Export before you close the page.";
+    }
+  }
+  function apply(changes) {
+    history.push(changes.map(([id]) => [id, decided.get(id) || null]));
+    if (history.length > UNDO_LIMIT) history.shift();
+    for (const [id, v] of changes) decided.set(id, v);
+    save();
+  }
+  function tally(s) {
+    let yes = 0, no = 0;
+    for (const p of bySeason[s]) { const v = decided.get(p.id); if (v === "yes") yes++; else if (v === "no") no++; }
+    return { yes, no, left: bySeason[s].length - yes - no, need: need[s], total: bySeason[s].length };
+  }
+
+  /* ---------- which picture ---------- */
+  const skipped = new Set();  // would not load; still undecided
+  const front = {};           // season -> id brought back by undo
+  const open = p => !decided.has(p.id) && !skipped.has(p.id);
+  function queue(s, n) {
+    const out = [], f = byId.get(front[s]);
+    if (f && open(f)) out.push(f);
+    for (const p of bySeason[s]) { if (out.length >= n) break; if (p !== f && open(p)) out.push(p); }
+    return out;
+  }
+  const current = () => queue(season, 1)[0];
+
+  const cache = new Map();    // id -> { img, state: "loading" | "ok" | "error" }
+  function fetchPic(p) {
+    let c = cache.get(p.id);
+    if (c) return c;
+    const img = el("img", { alt: "Picture to review", draggable: false, decoding: "sync" });
+    c = { img, state: "loading" };
+    cache.set(p.id, c);
+    const done = state => () => { if (cache.get(p.id) !== c) return; c.state = state; if (mode === "review" && current() === p) render(); };
+    img.onload = done("ok"); img.onerror = done("error");
+    img.src = p.src;
+    return c;
+  }
+  function preload() {
+    const want = queue(season, AHEAD + 1);
+    for (const s of SEASONS) if (s !== season) want.push(...queue(s, 2));  // so switching season shows a picture at once
+    want.forEach(fetchPic);
+    const keep = new Set(want.map(p => p.id));
+    for (const h of history.slice(-3)) for (const [id] of h.slice(0, 3)) keep.add(id);
+    for (const id of cache.keys()) if (!keep.has(id)) cache.delete(id);
+  }
+
+  /* ---------- drawing ---------- */
+  let mode = "review", filter = "yes", note = "", shown = null;
+
+  const tabs = SEASONS.map(s => {
+    const b = el("button", { type: "button", className: "season" }, el("b", { textContent: cap(s) }), el("span", { className: "count" }), el("span", { className: "left" }));
+    b.style.setProperty("--hue", HUE[s]);
+    b.onclick = () => go(s);
+    $("seasons").append(b);
+    return b;
+  });
+
+  function render() {
+    SEASONS.forEach((s, i) => {
+      const t = tally(s), b = tabs[i];
+      b.style.setProperty("--done", t.need ? Math.min(1, t.yes / t.need) : 0);
+      b.children[1].textContent = `${t.yes} / ${t.need}`;
+      b.children[2].textContent = `${t.left} left`;
+      b.setAttribute("aria-pressed", s === season);
+      b.setAttribute("aria-label", `${cap(s)}: ${t.yes} yes of ${t.need} needed, ${t.left} left to review`);
+    });
+    const warning = [poolProblem, storageProblem].filter(Boolean).join(" ");
+    if ($("warn").textContent !== warning) $("warn").textContent = warning;
+    $("warn").hidden = !warning;
+    $("undo").setAttribute("aria-disabled", !history.length);
+    $("toggleText").textContent = mode === "grid" ? "Review" : "Grid";
+    $("app").classList.toggle("grid-on", mode === "grid");
+    $("stage").hidden = $("decide").hidden = mode === "grid";
+    $("grid").hidden = mode !== "grid";
+    if (mode === "review") drawStage(); else drawFilter();
+    const t = tally(season);
+    $("note").textContent = note || (t.need && t.yes >= t.need && t.left
+      ? `Enough for ${season}: ${t.yes} of ${t.need}. Keep going if you like.` : "");
+  }
+
+  function drawStage() {
+    const p = current(), c = p && fetchPic(p);
+    $("pic").hidden = !p; $("panel").hidden = !!p;
+    const ready = !!c && c.state === "ok";
+    for (const id of ["yes", "no"]) $(id).setAttribute("aria-disabled", !ready);
+    if (!p) { shown = null; $("slot").replaceChildren(); drawPanel(); return; }
+    const want = p.id + c.state;
+    if (shown === want && $("slot").firstChild) { preload(); return; }
+    shown = want;
+    if (ready) $("slot").replaceChildren(c.img);
+    else if (c.state === "loading") $("slot").replaceChildren(el("div", { className: "say", textContent: "Loading" }));
+    else {
+      const skip = el("button", { type: "button", className: "act", textContent: "Skip (s)" }); skip.onclick = skipPic;
+      const again = el("button", { type: "button", className: "act", textContent: "Try again" });
+      again.onclick = () => { cache.delete(p.id); shown = null; render(); };
+      $("slot").replaceChildren(el("div", { className: "say" }, el("p", { textContent: "This picture would not load." }), el("div", {}, skip, again)));
+      tell("This picture would not load. Press s to skip it.");
+    }
+    preload();
+  }
+
+  function drawPanel() {
+    const t = tally(season), stuck = bySeason[season].filter(p => skipped.has(p.id) && !decided.has(p.id)).length;
+    const all = SEASONS.map(tally), box = $("panel"), acts = el("div");
+    const act = (text, fn) => { const b = el("button", { type: "button", className: "act", textContent: text }); b.onclick = fn; acts.append(b); };
+    const short = Math.max(0, t.need - t.yes);
+    const verdict = short ? `${many(short, "picture")} missing: ${t.yes} yes of ${t.need} needed.` : `Enough: ${t.yes} yes of ${t.need} needed.`;
+    const reviewed = byId.size > 0 && all.every(a => a.left === 0);
+    box.replaceChildren();
+    if (!byId.size) {
+      box.append(el("h2", { textContent: "No pictures" }), el("p", { textContent: "Put pool.js next to this page and reload." }));
+      return;
+    }
+    if (reviewed) {
+      box.append(el("h2", { textContent: "All reviewed" }));
+      const body = el("tbody");
+      SEASONS.forEach((s, i) => {
+        const a = all[i], gap = a.need - a.yes, dot = el("i"); dot.style.background = HUE[s];
+        body.append(el("tr", {}, el("th", { scope: "row" }, dot, cap(s)), el("td", { textContent: `${a.yes} / ${a.need}` }),
+          el("td", { textContent: gap > 0 ? `${gap} missing` : gap < 0 ? `${-gap} spare` : "Exact" })));
+      });
+      box.append(el("table", {}, body));
+      act("Export picks.json", exportPicks);
+    } else {
+      box.append(el("h2", { textContent: t.total ? `No more ${season} pictures` : `No ${season} pictures yet` }), el("p", { textContent: verdict }));
+      if (stuck) {
+        box.append(el("p", { textContent: `${many(stuck, "picture")} would not load and ${stuck === 1 ? "is" : "are"} still undecided.` }));
+        act("Try again", () => { for (const p of bySeason[season]) if (skipped.delete(p.id)) cache.delete(p.id); render(); });
+      }
+      const i = SEASONS.indexOf(season), next = [1, 2, 3].map(k => SEASONS[(i + k) % 4]).find(s => bySeason[s].some(open));
+      if (next) act(`Go to ${next}`, () => go(next));
+    }
+    if (t.no && short) act("Look at the no's", () => { filter = "no"; setMode("grid"); });
+    else if (t.yes) act("Look at the yes picks", () => { filter = "yes"; setMode("grid"); });
+    box.append(acts);
+  }
+
+  function drawFilter() {
+    const t = tally(season);
+    for (const [id, f] of [["showYes", "yes"], ["showNo", "no"]]) {
+      $(id).textContent = `${cap(f)} ${t[f]}`;
+      $(id).setAttribute("aria-pressed", filter === f);
+    }
+  }
+  function drawGrid() {
+    const list = bySeason[season].filter(p => decided.get(p.id) === filter);
+    $("cells").replaceChildren(...list.map((p, i) => {
+      const b = el("button", { type: "button", className: "cell" }, el("img", { loading: "lazy", decoding: "async", alt: "", src: p.src }));
+      const label = () => {
+        const v = decided.get(p.id);
+        b.dataset.now = v ? cap(v) : "Undecided";
+        b.classList.toggle("flipped", v !== filter);
+        b.setAttribute("aria-label", `Picture ${i + 1}: ${v || "undecided"}. Change to ${v === "yes" ? "no" : "yes"}`);
+      };
+      label();
+      b.onclick = () => {
+        const v = decided.get(p.id) === "yes" ? "no" : "yes";
+        note = ""; apply([[p.id, v]]); label(); render(); progress(cap(v));
+      };
+      return b;
+    }));
+    if (!list.length) $("cells").append(el("p", { textContent: `No ${filter} pictures in ${season}.` }));
+    $("cells").querySelector("p")?.style.setProperty("grid-column", "1 / -1");
+    $("grid").scrollTop = 0;
+  }
+
+  const tell = text => { $("live").textContent = text; };
+  function progress(lead) {
+    const t = tally(season);
+    let s = `${lead}. ${cap(season)}: ${t.yes} yes of ${t.need}, ${t.left} left.`;
+    if (!t.left && t.yes < t.need) s += ` ${t.need - t.yes} missing.`;
+    else if (t.need && t.yes >= t.need) s += " Enough.";
+    if (SEASONS.every(x => !tally(x).left)) s += " All reviewed.";
+    tell(s);
+  }
+
+  /* ---------- motion: the decision is already saved; this is only the old picture leaving ---------- */
+  let leaving = null;
+  function slide(node, from, to, fade) {
+    leaving?.cancel(); leaving = null;
+    if (calm.matches) { if (node === $("ghost")) node.replaceChildren(); return; }
+    const a = node.animate(
+      [{ transform: `translateY(${from})`, opacity: fade ? 1 : 0 }, { transform: `translateY(${to})`, opacity: fade ? 0 : 1 }],
+      { duration: MS, easing: "ease-out" });
+    leaving = a;
+    const end = () => { if (node === $("ghost") && (leaving === a || !leaving)) node.replaceChildren(); if (leaving === a) leaving = null; };
+    a.onfinish = end;
+  }
+  function flash(v) {
+    const b = $(v); b.classList.add("hit"); clearTimeout(b.timer);
+    b.timer = setTimeout(() => b.classList.remove("hit"), MS);
+  }
+
+  /* ---------- actions ---------- */
+  function decide(v, from = 0) {
+    if (mode !== "review") return;
+    const p = current();
+    if (!p) return tell(`No more ${season} pictures.`);
+    const c = fetchPic(p);
+    if (c.state !== "ok") {
+      note = c.state === "loading" ? "Still loading. That key was not counted." : "This picture would not load. Press s to skip it.";
+      render(); tell(note); return;
+    }
+    note = "";
+    apply([[p.id, v]]);
+    leaving?.cancel(); leaving = null;
+    $("ghost").replaceChildren(c.img);
+    slide($("ghost"), `${from}px`, v === "yes" ? "-35%" : "35%", true);
+    flash(v); render(); progress(cap(v));
+  }
+  function undo() {
+    const step = history.pop();
+    if (!step) { note = "Nothing to undo."; render(); tell(note); return; }
+    let was;
+    for (const [id, prev] of step) { was = decided.get(id); if (prev) decided.set(id, prev); else decided.delete(id); }
+    note = step.length > 1 ? `Took back the import: ${many(step.length, "decision")}.` : step[0][1] ? `Undone: one picture is back to ${step[0][1]}.` : "";
+    const p = step.length === 1 && byId.get(step[0][0]);
+    if (p) { season = p.season; if (!step[0][1]) { front[season] = p.id; skipped.delete(p.id); } }
+    save();
+    if (mode === "grid") drawGrid();
+    leaving?.cancel(); $("ghost").replaceChildren();
+    render();
+    if (mode === "review" && p && !step[0][1]) slide($("slot"), was === "yes" ? "-35%" : "35%", "0", false);
+    progress("Undone");
+  }
+  function skipPic() {
+    const p = current();
+    if (mode !== "review" || !p || fetchPic(p).state !== "error") return;
+    skipped.add(p.id); note = ""; render(); tell("Skipped.");
+  }
+  function go(s) {
+    if (s !== season) { season = s; save(); }
+    note = "";
+    leaving?.cancel(); $("ghost").replaceChildren();
+    if (mode === "grid") drawGrid();
+    render(); progress("Showing");
+  }
+  function setMode(m) {
+    const inside = $("grid").contains(document.activeElement) || $("stage").contains(document.activeElement) || $("decide").contains(document.activeElement);
+    mode = m; note = "";
+    if (m === "grid") drawGrid();
+    render();
+    if (inside) $("toggle").focus();
+    const t = tally(season);
+    tell(m === "grid" ? `Grid: ${t[filter]} ${filter} in ${season}.` : "Review.");
+  }
+  function setFilter(f) { filter = f; note = ""; drawGrid(); render(); tell(`${tally(season)[f]} ${f} in ${season}.`); }
+  function toggleKeys() { const d = $("keys"); if (d.open) d.close(); else d.showModal(); }
+
+  /* ---------- export and import ---------- */
+  function exportPicks() {
+    const out = { version: 1, yes: {}, no: {} };
+    let n = 0;
+    for (const s of SEASONS) for (const v of ["yes", "no"]) {
+      out[v][s] = bySeason[s].filter(p => decided.get(p.id) === v).map(p => p.id); n += out[v][s].length;
+    }
+    const url = URL.createObjectURL(new Blob([JSON.stringify(out, null, 2) + "\n"], { type: "application/json" }));
+    const a = el("a", { href: url, download: "picks.json" });
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+    unsaved = false;
+    note = `Exported ${many(n, "decision")} to picks.json.`; render(); tell(note);
+  }
+  function parsePicks(text) {
+    let d;
+    try { d = JSON.parse(text); } catch { throw new Error("it is not valid JSON"); }
+    const plain = o => o && typeof o === "object" && !Array.isArray(o);
+    if (!plain(d) || d.version !== 1) throw new Error("it is not a version 1 picks file");
+    const seen = new Map();
+    for (const v of ["yes", "no"]) {
+      if (!plain(d[v])) throw new Error(`the "${v}" part is missing`);
+      for (const [s, ids] of Object.entries(d[v])) {
+        if (!SEASONS.includes(s)) throw new Error(`"${s}" is not a season`);
+        if (!Array.isArray(ids) || !ids.every(i => typeof i === "string" && i)) throw new Error(`the ${v} list for ${s} is damaged`);
+        for (const id of ids) {
+          if (seen.has(id) && seen.get(id) !== v) throw new Error(`"${id}" is both yes and no`);
+          seen.set(id, v);
+        }
+      }
+    }
+    return seen;
+  }
+  async function importPicks(file) {
+    try {
+      const seen = parsePicks(await file.text());
+      const changes = [...seen].filter(([id, v]) => decided.get(id) !== v);
+      const added = changes.filter(([id]) => !decided.has(id)).length, unknown = [...seen.keys()].filter(id => !byId.has(id)).length;
+      if (changes.length) apply(changes);
+      note = `Imported: ${added} new, ${changes.length - added} changed, ${seen.size - changes.length} the same.` +
+        (unknown ? ` ${unknown} not in this pool.` : "");
+    } catch (e) { note = `Nothing imported: ${e.message || "the file could not be read"}.`; }
+    if (mode === "grid") drawGrid();
+    render(); tell(note);
+  }
+
+  /* ---------- input ---------- */
+  $("yes").onclick = () => decide("yes");
+  $("no").onclick = () => decide("no");
+  $("undo").onclick = undo;
+  $("toggle").onclick = () => setMode(mode === "grid" ? "review" : "grid");
+  $("showYes").onclick = () => setFilter("yes");
+  $("showNo").onclick = () => setFilter("no");
+  $("export").onclick = exportPicks;
+  $("import").onclick = () => $("file").click();
+  $("file").onchange = async e => { const f = e.target.files[0]; if (f) await importPicks(f); e.target.value = ""; };
+  $("help").onclick = $("closeKeys").onclick = toggleKeys;
+
+  document.addEventListener("keydown", e => {
+    if (e.ctrlKey || e.altKey || e.metaKey || e.isComposing) return;
+    if (e.target.closest?.("input, textarea, select, [contenteditable]")) return;
+    if (e.repeat && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); return; }
+    const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    if (key === "?") { e.preventDefault(); if (!e.repeat) toggleKeys(); return; }
+    if (e.shiftKey || $("keys").open) return;
+    const down = key === "j" || key === "ArrowDown", up = key === "k" || key === "ArrowUp";
+    if (mode === "grid" && (down || up)) {
+      e.preventDefault();
+      $("grid").scrollBy({ top: (down ? 1 : -1) * 160 });
+      return;
+    }
+    const act = down ? () => decide("no") : up ? () => decide("yes") : {
+      u: undo, s: skipPic,
+      g: () => setMode(mode === "grid" ? "review" : "grid"),
+      n: () => mode === "grid" && setFilter(filter === "yes" ? "no" : "yes"),
+      Escape: () => mode === "grid" && setMode("review"),
+      h: () => go(SEASONS[(SEASONS.indexOf(season) + 3) % 4]),
+      l: () => go(SEASONS[(SEASONS.indexOf(season) + 1) % 4]),
+      1: () => go(SEASONS[0]), 2: () => go(SEASONS[1]), 3: () => go(SEASONS[2]), 4: () => go(SEASONS[3]),
+    }[key];
+    if (!act) return;
+    e.preventDefault();
+    if (!e.repeat) act();
+  });
+
+  let drag = null;
+  const stage = $("stage"), slot = $("slot");
+  stage.addEventListener("pointerdown", e => {
+    if (e.pointerType === "mouse" || !e.isPrimary || !current() || e.target.closest("button")) return;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp };
+    try { stage.setPointerCapture(e.pointerId); } catch { /* pointer already gone */ }
+  });
+  stage.addEventListener("pointermove", e => {
+    if (drag && e.pointerId === drag.id) slot.style.transform = `translateY(${e.clientY - drag.y}px)`;
+  });
+  const letGo = e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y, fast = Math.abs(dy) / Math.max(1, e.timeStamp - drag.t) > .5;
+    drag = null; slot.style.transform = "";
+    if (e.type === "pointerup" && Math.abs(dy) > Math.abs(dx) * 1.2 && Math.abs(dy) > (fast ? 30 : 80)) decide(dy < 0 ? "yes" : "no", dy);
+  };
+  stage.addEventListener("pointerup", letGo);
+  stage.addEventListener("pointercancel", letGo);
+
+  // The same page open in another tab: take over what it saved.
+  addEventListener("storage", e => {
+    if (e.key !== KEY || !e.newValue) return;
+    try { read(e.newValue); } catch { return; }
+    if (mode === "grid") drawGrid();
+    render();
+  });
+  addEventListener("beforeunload", e => { if (unsaved) e.preventDefault(); });
+
+  load();
+  render();
+})();
+</script>
+</body>
+</html>

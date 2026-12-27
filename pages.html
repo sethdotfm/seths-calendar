@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Seth's Calendar, 2027</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75,700;100,400;100,600;100,700&display=block">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0 }
+@page { size: 148mm 210mm; margin: 0 }
+:root { --ink: #161616; --grey: #707070; --m: 18mm }
+html { background: #dcdcda } body { font-family: Saira; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+.leaf { width: 148mm; height: 210mm; background: #fff; position: relative; overflow: hidden; break-after: page } .leaf:last-of-type { break-after: auto } .leaf > * { position: absolute }
+.sheet { display: grid; grid-template-columns: repeat(var(--cols, 4), 148mm); gap: 12mm; padding: 12mm; width: max-content }
+svg.date { left: 0; top: 0; width: 148mm; height: 210mm } svg.date text { fill: var(--ink); font-weight: 700; font-stretch: 75%; font-variant-numeric: tabular-nums }
+.row { left: var(--m); right: var(--m); display: flex; justify-content: space-between; align-items: center; font-size: 9.5pt; font-variant-numeric: tabular-nums } .row b { font-weight: 700; font-size: 10.5pt }
+.meta { top: 40.5mm } .art { left: var(--m); top: 47.5mm; width: 112mm; height: 112mm; display: block }
+.text { left: var(--m); right: var(--m); top: 164.5mm; font-size: 13.5pt; line-height: 1.3; text-wrap: pretty } .src { margin-top: 1.4mm; font-size: 7.8pt; color: var(--grey) }
+.foot { bottom: 9mm } .foot > span { display: flex; align-items: center; gap: 2mm } .ico { width: 7.2mm; height: 7.2mm; display: block } .note { font-weight: 700; white-space: nowrap }
+.cover .art { top: 70mm } .cover .foot { bottom: 13mm; font-size: 10.5pt } .cover .foot b { font-size: 15pt }
+</style></head><body>
+<script src="sky.js"></script><script src="notes.js"></script><script src="days.js"></script>
+<script>
+'use strict';
+// pages.html -> print-ready A5 pages.  pages.html?sheet=4 -> contact sheet with that many columns.  &only=cover
+const q = new URLSearchParams(location.search), NOTES = notesFor(2027), pad = (n, w = 2) => String(n).padStart(w, '0'), DIR = q.get('dir') || 'plates';
+const COLOR = { winter: '#1259D6', spring: '#17944A', summer: '#F78A0C', autumn: '#C8172B' }, season = d => d < '2027-03-20' || d >= '2027-12-21' ? 'winter' : d < '2027-06-21' ? 'spring' : d < '2027-09-22' ? 'summer' : 'autumn';
+function iso(date) {
+  const t = new Date(date + 'T00:00:00Z'), Y = t.getUTCFullYear(), wd = t.getUTCDay() || 7, th = new Date(t); th.setUTCDate(t.getUTCDate() + 4 - wd); const wy = th.getUTCFullYear();
+  return { week: `${wy}-W${pad(1 + Math.floor((th - Date.UTC(wy, 0, 1)) / 6048e5))}-${wd}`, ordinal: `${Y}-${pad(Math.round((t - Date.UTC(Y, 0, 1)) / 864e5) + 1, 3)}`, name: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'][wd - 1] };
+}
+const root = document.createElement('div'); if (q.get('sheet')) { root.className = 'sheet'; root.style.setProperty('--cols', q.get('sheet')); } document.body.append(root);
+const leaf = (cls, html) => { const e = document.createElement('div'); e.className = 'leaf ' + cls; e.innerHTML = html; root.append(e); };
+function cover() { // the picture itself comes from cover.html
+  leaf('cover', `<svg class="date" viewBox="0 0 148 210"><text data-w="112" data-c="1" y="61.5">2027</text></svg><img class="art" src="${DIR}/cover.png"><div class="row foot"><b>Seth’s Calendar</b><span>2027-01-01/2027-12-31</span></div>`);
+}
+const only = (q.get('only') || '').split(',').filter(Boolean), want = n => !only.length || only.includes(n); if (want('cover')) cover();
+for (const [date, name, quote, src] of DAYS) { if (!want(name)) continue; const k = iso(date), s = sunTimes(date), c = COLOR[season(date)];
+  leaf('', `<svg class="date" viewBox="0 0 148 210"><text data-w="112" y="36.5">${date}</text></svg><div class="row meta"><b>${k.name}</b><span>${k.week}</span><span>${k.ordinal}</span></div><img class="art" src="${DIR}/${name}.png"><div class="text">${quote}<div class="src">${src}</div></div><div class="row foot"><span>${sunIcon(c)}${s.rise}</span><span class="note" style="color:${c}">${(NOTES[date] || []).join('. ')}</span><span>${s.set}${moonIcon(moon(s.setAt))}</span></div>`); }
+// Fit each headline to the exact width of the picture, measured on its ink.
+(async () => {
+  const css = await (await fetch(document.querySelector('link').href)).text(), m = [...css.matchAll(/-face \{[^}]*\}/g)].map(x => x[0]).filter(x => /font-stretch: 75%/.test(x)).pop(), face = new FontFace('Headline', m.match(/src: ([^;]+);/)[1], { weight: '700', stretch: '75%', featureSettings: '"tnum"' }); document.fonts.add(await face.load());
+  const c = document.createElement('canvas').getContext('2d'); c.font = '700 condensed 1000px Headline'; for (const t of document.querySelectorAll('[data-w]')) { const m = c.measureText(t.textContent), k = +t.dataset.w / (m.actualBoundingBoxRight + m.actualBoundingBoxLeft); t.style.fontFamily = 'Headline'; t.style.fontWeight = 700; t.style.fontStretch = '75%'; t.style.fontSize = 1000 * k + 'px'; t.setAttribute('x', 18 + m.actualBoundingBoxLeft * k); }
+})();
+</script></body></html>

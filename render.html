@@ -1,0 +1,9 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Render plates</title><body><script src="art.js"></script><script src="art2.js"></script><script src="art3.js"></script><script>
+// render.html?px=2646&q=1&jobs=scene,date,hex;scene,date,hex  ->  PNGs as data URLs, plus a seam report for each
+const Q = new URLSearchParams(location.search), px = +(Q.get('px') || 2646), out = [];
+// A seam is a column or row where brightness jumps along most of its length, far more than at its neighbours.
+function seams(c) { const d = c.getContext('2d').getImageData(0, 0, px, px).data, rep = [], g = (x, y) => d[(y * px + x) * 4 + 1];
+  for (const v of [0, 1]) { const s = new Float32Array(px); for (let a = 1; a < px; a++) { let m = 0, k = 0; for (let b = 0; b < px; b += 3) { m += Math.abs(v ? g(b, a) - g(b, a - 1) : g(a, b) - g(a - 1, b)); k++; } s[a] = m / k; } for (let a = 4; a < px - 4; a++) { const o = [s[a - 4], s[a - 3], s[a - 2], s[a + 2], s[a + 3], s[a + 4]].sort((x, y) => x - y)[3], r = s[a] / (o + .6); if (r > 1.9) rep.push([r.toFixed(1), v ? 'row' : 'col', (a / px).toFixed(3)]); } } return rep; }
+for (const j of Q.get('jobs').split(';')) { const [s, d, h] = j.split(','), t0 = performance.now(); try { const id = Q.get("ids") ? s + "_" + d : s, c = scene(s, d, px, '#' + h, +(Q.get('q') || 1)), rep = seams(c); out.push(`REPORT ${id} ${((performance.now() - t0) / 1000).toFixed(1)}s seams:${rep.length} ${rep.sort((a, b) => b[0] - a[0]).slice(0, 5).map(r => r.join(' ')).join('; ')}\nFILE ${id} ${Q.get("ids") ? c.toDataURL("image/webp", .84).slice(23) : c.toDataURL("image/png").slice(22)}`); } catch (e) { out.push(`REPORT ${s} FAILED ${String(e.message).slice(0, 700).replace(/\n/g, ' / ')}`); } }
+document.body.textContent = out.join('\n') + '\nDONE';
+</script></body>

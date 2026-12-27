@@ -1,0 +1,7 @@
+photos/adams/
+plates/*
+!plates/cover.png
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

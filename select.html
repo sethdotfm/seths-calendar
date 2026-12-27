@@ -1,0 +1,17 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Weed out look-alikes</title><body><script src="list.js"></script><script>for (const [id] of LIST) document.write(`<img src="pool/${id}.webp" width=8>`);</script><script>
+// Compares every picture with every other (24 x 24 greys, correlation: 1 = same picture) and prints pool.js.
+const N = 24, CAP = { melt: 1 }, LIMIT = 6, SAME = +(new URLSearchParams(location.search).get('same') || .8), NEED = { winter: 89, spring: 93, summer: 93, autumn: 90 };
+const cv = document.createElement('canvas'); cv.width = cv.height = N; const g = cv.getContext('2d', { willReadFrequently: true }); g.imageSmoothingQuality = 'high';
+const corr = (a, b) => { let s = 0; for (let i = 0; i < a.length; i++) s += a[i] * b[i]; return s; };
+function run() {
+  const items = LIST.map(([id, season]) => ({ id, season, kind: id.split('_')[0] })), drop = {}, no = (r, x) => { (drop[r] = drop[r] || []).push(x); };
+  const ims = document.images; for (let k = 0; k < items.length; k++) { const o = items[k], im = ims[k]; if (!im.naturalWidth) { no("unreadable", o.id); continue; } g.drawImage(im, 0, 0, N, N); const d = g.getImageData(0, 0, N, N).data, v = new Float32Array(N * N); let m = 0; for (let i = 0; i < v.length; i++) m += v[i] = .3 * d[i * 4] + .59 * d[i * 4 + 1] + .11 * d[i * 4 + 2]; m /= v.length; let q = 0; for (let i = 0; i < v.length; i++) q += (v[i] -= m) * v[i]; o.sd = Math.sqrt(q / v.length); q = Math.sqrt(q) || 1; for (let i = 0; i < v.length; i++) v[i] /= q; o.v = v; }
+  const keep = [], count = {}; let worst = [];
+  for (const o of items) { if (!o.v) continue; if (o.sd < 5) { no('blank', o.id); continue; } const c = o.season + o.kind; if ((count[c] || 0) >= (o.kind === 'photo' ? 99 : CAP[o.kind] || LIMIT)) { no('enough of its kind', o.id); continue; } let best = 0, who; for (const p of keep) { const r = corr(o.v, p.v); if (r > best) { best = r; who = p.id; } } if (best > SAME && o.kind !== 'photo') { no('look-alike', `${o.id}~${who} ${best.toFixed(2)}`); continue; } count[c] = (count[c] || 0) + 1; keep.push(o); worst.push([best, o.id, who]); }
+  // shuffle each season so the same kind never comes twice in quick succession
+  let s = 2027; const rnd = () => (s = (s * 48271) % 2147483647) / 2147483647, out = []; for (const w in NEED) { const L = keep.filter(o => o.season === w); for (let i = L.length - 1; i > 0; i--) { const j = rnd() * (i + 1) | 0; [L[i], L[j]] = [L[j], L[i]]; } const last = []; while (L.length) { let j = L.findIndex(o => !last.slice(-9).includes(o.kind)); if (j < 0) j = 0; const [o] = L.splice(j, 1); last.push(o.kind); out.push(o); } }
+  const n = w => out.filter(o => o.season === w).length; worst.sort((a, b) => b[0] - a[0]);
+  document.body.textContent = [`REPORT ${items.length} in, ${out.length} kept: ${Object.keys(NEED).map(w => w + ' ' + n(w)).join(', ')}`, ...Object.entries(drop).map(([r, l]) => `REPORT ${r}: ${l.length}  ${l.slice(0, 6).join(' | ')}`), `REPORT closest pairs kept: ${worst.slice(0, 5).map(x => x[0].toFixed(2) + ' ' + x[1] + '~' + x[2]).join(' | ')}`, 'JS const NEED = ' + JSON.stringify(NEED) + ';', 'JS const POOL = [', ...out.map(o => 'JS ' + JSON.stringify({ id: o.id, season: o.season, kind: o.kind, src: 'pool/' + o.id + '.webp' }) + ','), 'JS ];', 'DONE'].join('\n');
+}
+onload = run;
+</script></body>
