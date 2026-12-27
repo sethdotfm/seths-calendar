@@ -1,25 +1,25 @@
 <!DOCTYPE html><meta charset="utf-8"><title>Cover picture</title><body><img src="photos/enchantments.jpg"><script src="photo.js"></script><script>
-// The cover: twelve matte spheres hanging in front of a real mountain. Each is the sun over Seattle at 09:00 standard
-// time on the first of a month, three to a season. No highlights: only soft overcast light, like the day of the photograph.
+// The cover: the sun over Seattle at 09:00 standard time, hung in front of a real mountain.
+// One dot for each of the 52 ISO weeks of 2027, on its Monday. n=24 uses the 24 solar terms instead, n=12 the first of each month.
 function sunAt(ms) { const r = Math.PI / 180, n = ms / 864e5 - 10957.5, L = 280.46 + .9856474 * n, g = (357.528 + .9856003 * n) * r, l = (L + 1.915 * Math.sin(g) + .02 * Math.sin(2 * g)) * r, e = 23.439 * r, ra = Math.atan2(Math.cos(e) * Math.sin(l), Math.cos(l)), dc = Math.asin(Math.sin(e) * Math.sin(l)), H = (280.46062 + 360.98564737 * n - 122.3321) * r - ra, p = 47.6062 * r, al = Math.asin(Math.sin(p) * Math.sin(dc) + Math.cos(p) * Math.cos(dc) * Math.cos(H)), az = Math.atan2(-Math.cos(dc) * Math.sin(H), Math.sin(dc) * Math.cos(p) - Math.cos(dc) * Math.sin(p) * Math.cos(H)); return [(az / r + 360) % 360, al / r]; }
 
-const Q = new URLSearchParams(location.search), num = (k, d) => +(Q.get(k) || d), COL = [[18, 89, 214], [23, 148, 74], [247, 138, 12], [200, 23, 43]];
+const Q = new URLSearchParams(location.search), num = (k, d) => +(Q.get(k) || d), DAY = 864e5;
+const COL = [[18, 89, 214], [23, 148, 74], [247, 138, 12], [200, 23, 43]]; // winter, spring, summer, autumn
+function sunLongitude(ms) { const r = Math.PI / 180, n = ms / DAY - 10957.5, g = (357.528 + .9856003 * n) * r; return (((280.46 + .9856474 * n + 1.915 * Math.sin(g) + .02 * Math.sin(2 * g)) % 360) + 360) % 360; }
+const season = ms => Math.floor((sunLongitude(ms) + 90) % 360 / 90), nine = d => Date.UTC(2027, 0, 1 + d, 17); // 09:00 PST on day d
+function moments(n) {
+  if (n === 12) return Array.from({ length: 12 }, (_, m) => ({ t: Date.UTC(2027, m, 1, 17), s: m / 3 | 0 }));
+  if (n === 24) { const out = []; for (let h = 0; h < 365 * 24; h++) { const a = Date.UTC(2027, 0, 1, 8 + h), k = Math.floor(sunLongitude(a) / 15), l = Math.floor(sunLongitude(a + 36e5) / 15); if (k !== l) out.push({ t: nine(Math.floor(h / 24)), s: Math.floor((l * 15 + 90) % 360 / 90) }); } return out; }
+  return Array.from({ length: n }, (_, i) => { const t = nine(n === 52 ? 3 + 7 * i : Math.round(i * 365 / n)); return { t, s: season(t) }; });
+}
 onload = () => {
-  const W = num('px', 2646), c = printPhoto(document.images[0], { ...PHOTOS.cover, px: W }), g = c.getContext('2d'), I = g.getImageData(0, 0, W, W), D = I.data;
-  const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }, norm = v => { const l = Math.hypot(...v); return v.map(x => x / l); };
-  // true positions on the sky, centred, then the whole constellation tipped so that winter comes forward
-  const raw = Array.from({ length: 12 }, (_, m) => { const [az, al] = sunAt(Date.UTC(2027, m, 1, 17)); return [(az - 124) * Math.cos(al * Math.PI / 180), -al]; }), mid = i => (Math.min(...raw.map(p => p[i])) + Math.max(...raw.map(p => p[i]))) / 2, X = mid(0), Y = mid(1), k = num('k', .0172), r0 = num('r', .0345), tilt = num('tilt', .8), F = 2.6;
-  let B = raw.map(([x, y], m) => { const u = (x - X) * k, v = (y - Y) * k, z = -(v * .84 + u * .54) * tilt, s = F / (F + z); return { x: u * s, y: v * s, z, r: r0 * s, c: COL[m / 3 | 0] }; });
-  const cx = (Math.min(...B.map(b => b.x - b.r)) + Math.max(...B.map(b => b.x + b.r))) / 2, cy = (Math.min(...B.map(b => b.y - b.r)) + Math.max(...B.map(b => b.y + b.r))) / 2; for (const b of B) { b.x += .5 - cx; b.y += .5 - cy; } B.sort((a, b) => b.z - a.z);
-  // soft shadows on the slope, only below the ridge
-  for (let j = 0; j < W; j++) for (let i = 0; i < W; i++) { const u = i / W, v = j / W, land = sm(-.02, .14, v - .34 - .27 * u); if (!land) continue; let s = 1; for (const b of B) { const dx = u - b.x + .035, dy = v - b.y - .1, q = (dx * dx + dy * dy * 1.6) / (b.r * b.r * 3.2); if (q < 6) s *= 1 - .42 * Math.exp(-q); } const o = (j * W + i) * 4, f = 1 - (1 - s) * land; D[o] *= f; D[o + 1] *= f; D[o + 2] *= f; }
-  const L = norm([-.42, -.72, .55]); let a = 7; const R = () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-  for (const b of B) { const e = 1.2 / W; for (let j = (b.y - b.r - e) * W | 0; j <= (b.y + b.r + e) * W; j++) for (let i = (b.x - b.r - e) * W | 0; i <= (b.x + b.r + e) * W; i++) {
-    const x = (i + .5) / W - b.x, y = (j + .5) / W - b.y, d = Math.hypot(x, y), cov = Math.min(1, Math.max(0, (b.r - d) * W + .5)); if (!cov) continue; const nx = x / b.r, ny = y / b.r, nz = Math.sqrt(Math.max(0, 1 - nx * nx - ny * ny)), nl = nx * L[0] + ny * L[1] + nz * L[2];
-    let key = Math.pow(Math.max(0, (nl + .45) / 1.45), 1.25); // wrapped light: a big soft sky, not a lamp
-    for (const o of B) if (o !== b) { const p = [o.x - b.x - x, o.y - b.y - y, b.z - o.z - nz * b.r], t = p[0] * L[0] + p[1] * L[1] + p[2] * L[2]; if (t > 0) { const m = Math.sqrt(Math.max(0, p[0] ** 2 + p[1] ** 2 + p[2] ** 2 - t * t)); key *= 1 - .75 * sm(o.r * 1.35, o.r * .45, m); } }
-    const amb = .36 - .14 * ny, v = amb + .7 * key, n = 1 + (R() + R() + R() - 1.5) * .085, q = (j * W + i) * 4;
-    for (let h = 0; h < 3; h++) { const col = b.c[h] / 255, lit = Math.pow(Math.min(1.02, Math.max(0, v)), .9); D[q + h] = D[q + h] * (1 - cov) + cov * Math.min(255, Math.max(6, 255 * (col * lit + .035 * lit) * n)); } } }
-  g.putImageData(I, 0, 0); document.body.textContent = 'FILE ' + c.toDataURL('image/png').slice(22);
+  const W = num('px', 2646), n = num('n', 52), k = num('k', .0172), r = num('r', .0085), soft = .1, M = moments(n);
+  const c = printPhoto(document.images[0], { ...PHOTOS.cover, px: W }), g = c.getContext('2d'), I = g.getImageData(0, 0, W, W), D = I.data;
+  const P = M.map(m => { const [az, al] = sunAt(m.t); return { ...m, x: (az - 124) * Math.cos(al * Math.PI / 180) * k, y: -al * k }; });
+  for (const a of ['x', 'y']) { const v = P.map(p => p[a]), mid = (Math.min(...v) + Math.max(...v)) / 2; for (const p of P) p[a] += .5 - mid; }
+  let seed = 7; const R = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const e = r * (1 + soft); for (const p of P) for (let j = (p.y - e) * W | 0; j <= (p.y + e) * W; j++) for (let i = (p.x - e) * W | 0; i <= (p.x + e) * W; i++) {
+    const d = Math.hypot((i + .5) / W - p.x, (j + .5) / W - p.y) / r, t = Math.min(1, Math.max(0, (1 + soft - d) / (2 * soft))), a = t * t * (3 - 2 * t); if (!a) continue; const q = (j * W + i) * 4, m = 1 + (R() + R() - 1) * .05; for (let h = 0; h < 3; h++) D[q + h] = D[q + h] * (1 - a) + a * Math.min(255, COL[p.s][h] * m); }
+  g.putImageData(I, 0, 0); document.body.textContent = 'DATES ' + P.map(p => new Date(p.t).toISOString().slice(5, 10) + '/' + p.s).join(' ') + '\nFILE ' + c.toDataURL('image/png').slice(22);
 };
 </script></body>

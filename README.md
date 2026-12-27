@@ -8,7 +8,7 @@ A daily tear-away calendar for 2027, made for Seattle and printed on A5. Each fr
 
 - **Dates** are written the ISO 8601 way: `2027-01-01`, never 1/1/27.
 - **Color** follows the seasons and changes at each solstice and equinox: blue in winter, green in spring, orange in summer, red in autumn.
-- **The cover** is an analemma: where the sun stands over Seattle at 09:00 standard time on the first of each month, three to a season. The positions are calculated, then drawn as twelve matte spheres hanging in front of a real mountain in the Enchantments.
+- **The cover** is an analemma: where the sun stands over Seattle at 09:00 standard time, once for each of the 52 ISO weeks of 2027. Each dot takes the color of its season. The positions are calculated, then hung in front of a real mountain in the Enchantments.
 
 ## The pictures
 
