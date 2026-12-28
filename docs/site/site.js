@@ -83,7 +83,7 @@ const paper = texture('paper'); paper.ready.then(() => { gl.activeTexture(gl.TEX
 const blankBack = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, blankBack); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([255, 255, 255, 255])); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
 
 
-const root = document.documentElement; root.classList.add('live'); history.scrollRestoration = 'manual'; // a reload starts with the opening
+const root = document.documentElement; root.classList.add('live', 'gate'); history.scrollRestoration = 'manual'; // a reload starts with the opening
 const track = $('#track'), stage = $('#stage'), says = $$('.say').map(el => ({ el, at: +el.dataset.at, side: el.dataset.side, words: $$('span', el) })), year = $('#year'), bar = $('.fill', year), tick = $('b', year), tip = $('output', year), mv = $('#move'), grain = $('.grain'), g2 = mv.getContext('2d');
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = t => t * t * (3 - 2 * t), mix = (a, b, t) => a + (b - a) * t, ramp = (x, a, b) => ease(clamp((x - a) / (b - a)));
 
@@ -204,7 +204,7 @@ function pages3d(t, now, join) {
   gl.uniform1f(U.blank, 0);
   const grow = mix(Math.min(1, H * .74 / (.66 * ART[2] * full), W * .8 / (.48 * ART[2] * full)), 1, hz); // on wide screens the whole figure still fits
   const dots = (C, z) => { gl.uniform1f(U.mode, 1); base(C, z, 0, 0, .25); gl.depthMask(false);
-    DOTS.forEach(([x0, y0, s], j) => { const x = .5 + (x0 - .5) * grow, y = .5 + (y0 - .5) * grow, a = clamp((now - born - BORN[j]) / 480), pop = a <= 0 ? 0 : 1 + 2.2 * Math.pow(a - 1, 3) + 1.2 * Math.pow(a - 1, 2);
+    DOTS.forEach(([x0, y0, s], j) => { const x = .5 + (x0 - .5) * grow, y = .5 + (y0 - .5) * grow, a = born === null ? 0 : clamp((now - born - BORN[j]) / 480), pop = a <= 0 ? 0 : 1 + 2.2 * Math.pow(a - 1, 3) + 1.2 * Math.pow(a - 1, 2);
 const head = pulse(now - born), round = head % 52, gap = head < 48 ? Math.abs(j - head) : Math.min(Math.abs(j - round), 52 - Math.abs(j - round)), sun = Math.exp(-gap * gap / 3) * (1 - hz);
       const r = .0085 * ART[2] * 1.05 * Math.sqrt(grow) * Math.max(0, pop) * (1 + .75 * sun); if (r <= 0) return; gl.uniform3f(U.color, ...COL[s].map(c => mix(c, 255, sun * .22) / 255)); rect(ART[0] + x * ART[2] - r, ART[1] + y * ART[2] - r, 2 * r, 2 * r); flat(); });
     gl.depthMask(true); };
@@ -216,8 +216,14 @@ const head = pulse(now - born), round = head % 52, gap = head < 48 ? Math.abs(j 
   return { x: px - PW * S / 2, y: py - PH * S / 2, w: PW * S, h: PH * S };
 }
 
+// Nothing starts until someone comes in by the button or the Enter key, which is also what lets the browser play sound
+let entered = false; const gate = document.getElementById('gate'), foot = document.querySelector('footer'); foot.inert = true; if (!Marble.on) $('small', gate).textContent = 'sound is off';
+function enter() { if (entered) return; entered = true; foot.inert = false; root.classList.remove('gate'); if (document.activeElement) document.activeElement.blur(); Marble.wake(); say(); }
+gate.addEventListener('click', enter); addEventListener('keydown', e => { if (e.key === 'Enter' && !entered && !dead && !e.repeat) { e.preventDefault(); enter(); } });
+addEventListener('scroll', () => { if (!entered && !dead && scrollY) scrollTo(0, 0); });
+
 function frame(now) {
-  if (dead) return; requestAnimationFrame(frame); if (!ready || document.hidden) return; if (born === null) born = now; step(now);
+  if (dead) return; requestAnimationFrame(frame); if (!ready || document.hidden) return; if (!entered) { if (dirty) { dirty = false; draw(0, now); } return; } if (born === null) born = now; step(now);
   const w = want(); if (pos === null) pos = w; const before = pos; pos += (w - pos) * (glide ? .5 : .12); if (Math.abs(w - pos) < .0005) pos = w;
   if (pos > .5 || now - born > 2500) load(tall ? 'p' : 'l');
   if (pos > 2) replay = true; else if (replay && pos < .01) { replay = false; born = now; } // back at the start: the dots come in again
@@ -241,13 +247,13 @@ const hint = document.getElementById('hint'); let still = 0; hint.addEventListen
 let glide = null, lastWheel = 0, lastSize = 0, settle = 0;
 const top = i => track.offsetTop + i * H, here = () => (scrollY - track.offsetTop) / H;
 const snap = on => { root.style.scrollSnapType = on ? '' : 'none'; }; // the browser's own snapping must not fight ours
-let later = 0; const foot = document.querySelector('footer'), reading = dir => foot.offsetHeight > innerHeight + 1 && scrollY >= top(LAST + 1) - 1 && (dir > 0 || scrollY > top(LAST + 1) + 1); // a footer taller than the window scrolls as usual
-function go(i) { if (dead) return; clearTimeout(later); later = 0; i = clamp(i, 0, LAST + 1); const from = scrollY, to = Math.min(top(i), root.scrollHeight - innerHeight); if (Math.abs(to - from) < 1) return snap(true); snap(false); glide = { from, to, i, t0: performance.now(), ms: (from < H * .9 && i > 0 ? 2300 : 1100) + 350 * Math.min(2, Math.abs(to - from) / H) }; }
+let later = 0; const reading = dir => foot.offsetHeight > innerHeight + 1 && scrollY >= top(LAST + 1) - 1 && (dir > 0 || scrollY > top(LAST + 1) + 1); // a footer taller than the window scrolls as usual
+function go(i) { if (dead || !entered) return; clearTimeout(later); later = 0; i = clamp(i, 0, LAST + 1); const from = scrollY, to = Math.min(top(i), root.scrollHeight - innerHeight); if (Math.abs(to - from) < 1) return snap(true); snap(false); glide = { from, to, i, t0: performance.now(), ms: (from < H * .9 && i > 0 ? 2300 : 1100) + 350 * Math.min(2, Math.abs(to - from) / H) }; }
 function step(now) { if (!glide) return; const u = clamp((now - glide.t0) / glide.ms), e = u < .5 ? 4 * u * u * u : 1 - Math.pow(2 - 2 * u, 3) / 2; scrollTo(0, mix(glide.from, glide.to, e)); if (u === 1) { glide = null; snap(true); } }
 // A far jump skips what lies between: the old view dissolves into the new one
 const veil = document.createElement('canvas'); veil.className = 'veil'; stage.insertBefore(veil, says[0].el); const gv = veil.getContext('2d');
 function jump(i) {
-  if (dead) return; clearTimeout(later); later = 0;
+  if (dead || !entered) return; clearTimeout(later); later = 0;
   const far = Math.abs(i - here()); if (far < 1.3 || born === null) return go(i);
   const stop = Math.min(i, LAST), now = performance.now(), away = here() > LAST + .5; glide = null; snap(false); veil.width = cv.width; veil.height = cv.height;
   if (away) { gv.fillStyle = '#97938b'; gv.fillRect(0, 0, veil.width, veil.height); }
@@ -276,7 +282,7 @@ let down = false; addEventListener('pointerdown', () => { down = true; }); for (
 addEventListener('touchstart', () => { if (glide) { glide = null; snap(true); } }, { passive: true }); // a finger always wins
 addEventListener('keydown', e => { if (dead || e.altKey || e.ctrlKey || e.metaKey || e.target.closest('a, button') && e.key === ' ') return; const d = { ArrowDown: 1, PageDown: 1, ' ': e.shiftKey ? -1 : 1, ArrowUp: -1, PageUp: -1 }[e.key]; if (e.key === 'Home') { e.preventDefault(); jump(0); } else if (e.key === 'End') { e.preventDefault(); jump(LAST + 1); } else if (d && !reading(d)) { e.preventDefault(); if (!e.repeat || !glide) next(d); } });
 addEventListener('resize', () => { if (dead || Math.abs(stage.getBoundingClientRect().width - W) < .05 && Math.abs(stage.getBoundingClientRect().height - H) < .05 && Math.min(devicePixelRatio || 1, 2) === dpr) return; const at = Math.round(here()); size(); if (!glide) scrollTo(0, top(at)); }); size();
-cv.addEventListener('webglcontextlost', e => { e.preventDefault(); dead = true; glide = null; clearTimeout(settle); clearTimeout(later); later = 0; snap(true); Marble.roll(0); root.classList.remove('live'); scrollTo(0, 0); }); // the plain pictures take over
+cv.addEventListener('webglcontextlost', e => { e.preventDefault(); dead = true; foot.inert = false; root.classList.remove('gate'); glide = null; clearTimeout(settle); clearTimeout(later); later = 0; snap(true); Marble.roll(0); root.classList.remove('live'); scrollTo(0, 0); }); // the plain pictures take over
 Promise.race([Promise.all([art.ready, pages[0].front.ready, document.fonts.load('700 40px Saira').catch(() => {})]), new Promise(r => setTimeout(r, 4000))]).then(() => { const now = performance.now(); size(); for (const t of [1.5, 5.4, 5.8, 0]) pages3d(t, now, 0); gl.finish(); ready = true; }); // draws every kind of turn once, unseen, so the first scroll doesn't stutter
 requestAnimationFrame(frame); party(DOTS, COL);
 })();
