@@ -20,7 +20,7 @@ function sunTimes(date, p = PLACE) {
     return new Date(day0 + ut * 6e4);
   };
   const f = t => new Intl.DateTimeFormat('en-GB', { timeZone: p.tz, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(Math.round(t / 6e4) * 6e4));
-  const rise = solve(-1), set = solve(1); return { rise: f(rise), set: f(set), setAt: set };
+  const rise = solve(-1), set = solve(1); return { rise: f(rise), set: f(set), riseAt: rise, setAt: set };
 }
 
 function moon(at) { // { lit: 0..1, waxing }

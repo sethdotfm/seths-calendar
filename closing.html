@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Last sheet</title>
+<!-- The last sheet: January 1, 2028, with the daylight of 2027 as its picture. The back is blank. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75,700;100,300;100,400;100,600;100,700&display=block">
+<style>
+@page { size: 148mm 210mm; margin: 0 } * { box-sizing: border-box; margin: 0; padding: 0 }
+body { background: #dcdcda; color: #161616; font-family: Saira; display: flex; gap: 8mm; padding: 8mm; -webkit-print-color-adjust: exact } @media print { body { display: block; padding: 0 } }
+.leaf:last-child { break-after: auto } .leaf { width: 148mm; height: 210mm; background: #fff; flex: none; break-after: page } .leaf svg { display: block; width: 100%; height: 100% }
+</style></head><body>
+<script src="sky.js"></script><script src="year.js"></script>
+<script>
+const COLOR = { winter: '#1259D6', spring: '#17944A', summer: '#F78A0C', autumn: '#C8172B' }, season = d => d < '2027-03-20' || d >= '2027-12-21' ? 'winter' : d < '2027-06-21' ? 'spring' : d < '2027-09-22' ? 'summer' : 'autumn';
+const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const min = t => +t.slice(0, 2) * 60 + +t.slice(3), days = YEAR.map(y => { const s = sunTimes(y.date); return { d: y.date, a: min(s.rise), b: min(s.set), len: (s.setAt - s.riseAt) / 6e4 }; }), hm = m => `${Math.floor(Math.round(m) / 60)} h ${String(Math.round(m) % 60).padStart(2, '0')} min`;
+const full = []; { const t0 = Date.parse('2027-01-01T08:00Z'), H = 36e5; for (let i = 1; i < 8760; i++) { const [p, q, r] = [i - 1, i, i + 1].map(k => moon(t0 + k * H).lit); if (q > .9 && q >= p && q > r) full.push(new Date(t0 + i * H).toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' })); } }
+const c = document.createElement('canvas').getContext('2d');
+const T = (x, y, t, o = {}) => `<text x="${x}" y="${y}" font-size="${o.s || 3}" font-weight="${o.w || 400}" text-anchor="${o.a || 'start'}" fill="${o.f || '#161616'}">${esc(t)}</text>`;
+const wide = (t, y, size) => { c.font = '700 condensed 1000px Saira'; const m = c.measureText(t), k = size ? size / 1000 : 112 / (m.actualBoundingBoxRight + m.actualBoundingBoxLeft); return `<text x="${18 + m.actualBoundingBoxLeft * k}" y="${y}" style="font:700 ${1000 * k}px Saira;font-stretch:75%;fill:#161616">${t}</text>`; };
+const at = i => YEAR.findIndex(y => y.date === i);
+
+const runs = () => { const R = []; YEAR.forEach((y, i) => { const f = COLOR[season(y.date)]; if (R.at(-1)?.[2] === f) R.at(-1)[1] = i; else R.push([i, i, f]); }); return R; }; // one solid piece a season, so that no hairlines print
+
+const front = () => { // the day after the calendar ends, laid out like any other day; its picture is the year that just passed
+    const w = 112 / 365, Y = m => 49 + m / 1440 * 112, s = sunTimes('2028-01-01'), ic = (x, svg) => svg.replace('<svg ', `<svg x="${x}" y="192.8" width="7.2" height="7.2" `);
+    return wide('2028-01-01', 34.5) + T(18, 39.2, 'Saturday', { s: 3.7, w: 700 }) + T(74, 39.2, '2027-W52-6', { s: 3.35, a: 'middle' }) + T(130, 39.2, '2028-001', { s: 3.35, a: 'end' })
+      + '<rect x="18" y="49" width="112" height="112" fill="#0c0c0c"/>'
+      + runs().map(([p, q, f]) => { const D = days.slice(p, q + 1); return `<path fill="${f}" d="M${D.map((d, i) => `${18 + (p + i) * w} ${Y(d.a)}H${18 + (p + i + 1) * w}`).join('L')}L${D.map((d, i) => `${18 + (p + i + 1) * w} ${Y(d.b)}H${18 + (p + i) * w}`).reverse().join('L')}Z"/>`; }).join('')
+      + full.map(d => `<circle cx="${18 + (at(d) + .5) * w}" cy="57" r="1.5" fill="#fff"/>`).join('')
+      + T(74, 178.5, 'Happy new year.', { s: 4.76, a: 'middle' })
+      + ic(18, sunIcon(COLOR.winter)) + T(27.2, 197.6, s.rise, { s: 3.35 }) + T(120.8, 197.6, s.set, { s: 3.35, a: 'end' }) + ic(122.8, moonIcon(moon(s.setAt), COLOR.winter));
+};
+(async () => { await Promise.all(['700 condensed 40px Saira', '300 12px Saira', '400 12px Saira', '600 12px Saira', '700 12px Saira'].map(f => document.fonts.load(f)));
+  document.body.innerHTML = `<div class="leaf"><svg viewBox="0 0 148 210">${front()}</svg></div><div class="leaf"></div>`; document.body.dataset.done = 1; })();
+</script></body></html>

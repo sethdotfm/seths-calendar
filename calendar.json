@@ -1,0 +1,784 @@
+{
+"dates": {
+"2027-01-01": "lightWand_1109026",
+"2027-01-02": "globe_103558",
+"2027-01-03": "photo_places_whsa-dusk",
+"2027-01-04": "truchet_102550",
+"2027-01-05": "photo_masters_nasmyth-range",
+"2027-01-06": "fold_104000",
+"2027-01-07": "burin_239566",
+"2027-01-08": "radiograph_1116933",
+"2027-01-09": "lens_105002",
+"2027-01-10": "photo_space_enceladus-pole",
+"2027-01-11": "moire_102551",
+"2027-01-12": "photo_places_volcano-layers",
+"2027-01-13": "plumes_666389",
+"2027-01-14": "veil_103563",
+"2027-01-15": "photo_places_mesquite-figure",
+"2027-01-16": "photo_places_slough",
+"2027-01-17": "photo_masters_ponting-grotto",
+"2027-01-18": "photo_masters_savoie-montblanc",
+"2027-01-19": "lightRoom_271194",
+"2027-01-20": "photo_places_yell-sunsteam",
+"2027-01-21": "photo_museums_si-09164",
+"2027-01-22": "photo_places_icicles",
+"2027-01-23": "hopfThreads_810653",
+"2027-01-24": "giantSun_109002",
+"2027-01-25": "cutSheets_690110",
+"2027-01-26": "photo_masters_curtis-sphinx",
+"2027-01-27": "photo_museums_nga-92227",
+"2027-01-28": "panel_1077398",
+"2027-01-29": "spiral_102003",
+"2027-01-30": "discsRelief_1124840",
+"2027-01-31": "screenprint_1124840",
+"2027-02-01": "ink_101041",
+"2027-02-02": "blackHoleNear_302822",
+"2027-02-03": "rows_105019",
+"2027-02-04": "photo_adams_G09",
+"2027-02-05": "gates_109000",
+"2027-02-06": "photo_places_lava-skylight",
+"2027-02-07": "phasesLapse_705924",
+"2027-02-08": "nightwheel_698017",
+"2027-02-09": "engrave_105020",
+"2027-02-10": "photo_places_denali-shadows",
+"2027-02-11": "door_104025",
+"2027-02-12": "dial_102548",
+"2027-02-13": "oxbow_1077398",
+"2027-02-14": "photo_space_pale-blue-dot",
+"2027-02-15": "moireGauze_279101",
+"2027-02-16": "barrel_666389",
+"2027-02-17": "helix_658482",
+"2027-02-18": "photo_space_pluto-haze",
+"2027-02-19": "chladni_104038",
+"2027-02-20": "photo_masters_adams-dust",
+"2027-02-21": "tideland_682203",
+"2027-02-22": "moire_105551",
+"2027-02-23": "photo_masters_nasmyth-ideal",
+"2027-02-24": "melt_101009",
+"2027-02-25": "seaStack_1101119",
+"2027-02-26": "galaxyTides_287008",
+"2027-02-27": "photo_adams_E07",
+"2027-02-28": "poster_247473",
+"2027-03-01": "orbs_101026",
+"2027-03-02": "photo_space_sea-ice-threads",
+"2027-03-03": "photo_space_airglow-and-tail",
+"2027-03-04": "photo_space_pluto-shore",
+"2027-03-05": "slot_102029",
+"2027-03-06": "jovian_1085305",
+"2027-03-07": "photo_masters_hurley-turret",
+"2027-03-08": "photo_adams_E10",
+"2027-03-09": "photo_space_orbital-sunrise",
+"2027-03-10": "stairwellNoir_302822",
+"2027-03-11": "trails_104013",
+"2027-03-12": "photo_places_san-andres",
+"2027-03-13": "cometGrand_383830",
+"2027-03-14": "slitScan_102008",
+"2027-03-15": "photo_adams_G10",
+"2027-03-16": "tiny_104018",
+"2027-03-17": "relic_1077398",
+"2027-03-18": "turned_1085305",
+"2027-03-19": "engrave_103020",
+"2027-03-20": "photo_seth_spring",
+"2027-03-21": "cascade_674296",
+"2027-03-22": "photo_places_grsa-moon-cloud",
+"2027-03-23": "threads_1197941",
+"2027-03-24": "photo_masters_watkins-vernal",
+"2027-03-25": "cutSheets_794839",
+"2027-03-26": "photo_space_glacier-hand",
+"2027-03-27": "pendulumLight_302822",
+"2027-03-28": "terraces_368016",
+"2027-03-29": "soapfilm_786932",
+"2027-03-30": "photo_museums_aic-66597",
+"2027-03-31": "rollers_779025",
+"2027-04-01": "dew_328481",
+"2027-04-02": "photo_places_msh-cone",
+"2027-04-03": "slotBeam_368016",
+"2027-04-04": "photo_adams_H14",
+"2027-04-05": "lightWand_794839",
+"2027-04-06": "creased_1197941",
+"2027-04-07": "tides_658482",
+"2027-04-08": "photo_masters_curtis-constance",
+"2027-04-09": "obelisk_360109",
+"2027-04-10": "squall_352202",
+"2027-04-11": "photo_masters_adams-h09",
+"2027-04-12": "pendulum_105040",
+"2027-04-13": "photo_adams_H19",
+"2027-04-14": "opFold_1190034",
+"2027-04-15": "photo_places_maple-key",
+"2027-04-16": "screenprint_391737",
+"2027-04-17": "photo_space_limb-strands",
+"2027-04-18": "brush_344295",
+"2027-04-19": "photo_masters_adams-t23",
+"2027-04-20": "phasesLapse_810653",
+"2027-04-21": "swarm_763211",
+"2027-04-22": "photo_adams_G02",
+"2027-04-23": "galaxyTides_1229569",
+"2027-04-24": "photo_space_hubble-speck",
+"2027-04-25": "stairCity_375923",
+"2027-04-26": "photo_space_eddies-in-glint",
+"2027-04-27": "falls_344295",
+"2027-04-28": "oxbow_763211",
+"2027-04-29": "photo_masters_osul-shoshone",
+"2027-04-30": "photo_places_volcano-spires",
+"2027-05-01": "moireGauze_802746",
+"2027-05-02": "photo_places_avalanche-lily",
+"2027-05-03": "poster_1190034",
+"2027-05-04": "photo_space_ice-hooks",
+"2027-05-05": "helix_239566",
+"2027-05-06": "soapfilm_682203",
+"2027-05-07": "photo_masters_baldus-boulogne",
+"2027-05-08": "discs_105016",
+"2027-05-09": "photo_museums_cma-1988-86",
+"2027-05-10": "photo_places_urchin",
+"2027-05-11": "creased_360109",
+"2027-05-12": "papercutDeep_818560",
+"2027-05-13": "plumes_352202",
+"2027-05-14": "photo_places_snow-curve",
+"2027-05-15": "conformal_1109026",
+"2027-05-16": "photo_space_everest-summit",
+"2027-05-17": "reededNight_1229569",
+"2027-05-18": "photo_places_msh-plinian",
+"2027-05-19": "snowfield_794839",
+"2027-05-20": "photo_museums_nga-136422",
+"2027-05-21": "photo_masters_atkins-fern",
+"2027-05-22": "photo_places_pahoehoe-ropes",
+"2027-05-23": "rolling_1197941",
+"2027-05-24": "threads_360109",
+"2027-05-25": "smoke_867940",
+"2027-05-26": "turingDunes_810653",
+"2027-05-27": "photo_adams_F24",
+"2027-05-28": "burin_1182127",
+"2027-05-29": "photo_space_city-streaks",
+"2027-05-30": "mirage_666389",
+"2027-05-31": "photo_museums_nga-212091",
+"2027-06-01": "falls_763211",
+"2027-06-02": "photo_adams_E19",
+"2027-06-03": "silt_1069491",
+"2027-06-04": "terraces_1205848",
+"2027-06-05": "photo_museums_aic-181310",
+"2027-06-06": "nightwheel_383830",
+"2027-06-07": "gatesDrift_698017",
+"2027-06-08": "photo_space_taurus-littrow-boulder",
+"2027-06-09": "saddles_1197941",
+"2027-06-10": "photo_masters_adams-m04",
+"2027-06-11": "photo_space_moon-crossing-sun",
+"2027-06-12": "photo_adams_H17",
+"2027-06-13": "flip_755304",
+"2027-06-14": "photo_museums_get-84-xm-469-13",
+"2027-06-15": "abyss_1077398",
+"2027-06-16": "guilloche_794839",
+"2027-06-17": "plumes_771118",
+"2027-06-18": "attractorSmoke_415458",
+"2027-06-19": "dialStone_375923",
+"2027-06-20": "photo_adams_E13",
+"2027-06-21": "photo_seth_summer",
+"2027-06-22": "photo_museums_get-84-xm-487-2",
+"2027-06-23": "pendulumLight_512280",
+"2027-06-24": "photo_places_eldorado-ridge",
+"2027-06-25": "selfClock_480652",
+"2027-06-26": "photo_places_pasayten-light",
+"2027-06-27": "photo_masters_adams-cirrus",
+"2027-06-28": "photo_places_hellebore",
+"2027-06-29": "cutSheets_899568",
+"2027-06-30": "strobe_875847",
+"2027-07-01": "photo_masters_adams-n04",
+"2027-07-02": "oxbow_449024",
+"2027-07-03": "photo_museums_get-84-xm-897-4",
+"2027-07-04": "sorted_875847",
+"2027-07-05": "photo_space_farside-shadow-ridge",
+"2027-07-06": "swarm_1286856",
+"2027-07-07": "cascade_464838",
+"2027-07-08": "photo_adams_H13",
+"2027-07-09": "clothfall_1318484",
+"2027-07-10": "photo_museums_rij-200323757",
+"2027-07-11": "packIce_1302670",
+"2027-07-12": "photo_space_moon-over-airglow",
+"2027-07-13": "photo_places_picket-teeth",
+"2027-07-14": "photo_masters_matterhorn",
+"2027-07-15": "burin_449024",
+"2027-07-16": "photo_masters_trinity",
+"2027-07-17": "topoTerraces_1342205",
+"2027-07-18": "photo_space_photographer-shadow",
+"2027-07-19": "smoke_1286856",
+"2027-07-20": "photo_space_eagle-adrift",
+"2027-07-21": "photo_masters_jackson-falls",
+"2027-07-22": "photo_places_ripple-crest",
+"2027-07-23": "photo_space_arm-and-rays",
+"2027-07-24": "brush_1286856",
+"2027-07-25": "photo_adams_F13",
+"2027-07-26": "ridgeThreads_923289",
+"2027-07-27": "photo_masters_watkins-agassiz",
+"2027-07-28": "strata_1294763",
+"2027-07-29": "photo_space_glacier-confluence",
+"2027-07-30": "turingDunes_1334298",
+"2027-07-31": "photo_places_grsa-ripple-stars",
+"2027-08-01": "cutSheets_480652",
+"2027-08-02": "photo_space_eclipse-rays",
+"2027-08-03": "seaStack_1310577",
+"2027-08-04": "photo_adams_G08",
+"2027-08-05": "drape_867940",
+"2027-08-06": "photo_museums_aic-126488",
+"2027-08-07": "guilloche_1318484",
+"2027-08-08": "photo_places_glacier-peak",
+"2027-08-09": "photo_space_bahama-ridges",
+"2027-08-10": "photo_museums_aic-66264",
+"2027-08-11": "reededNight_915382",
+"2027-08-12": "photo_masters_watkins-general",
+"2027-08-13": "moraine_1302670",
+"2027-08-14": "photo_places_beetle-open",
+"2027-08-15": "swarm_449024",
+"2027-08-16": "photo_places_ladder-creek",
+"2027-08-17": "photo_space_crater-on-the-plain",
+"2027-08-18": "lightWand_480652",
+"2027-08-19": "photo_museums_cma-2026-61",
+"2027-08-20": "photo_adams_D01",
+"2027-08-21": "eclipseDoor_496466",
+"2027-08-22": "photo_museums_get-98-xm-21-4",
+"2027-08-23": "photo_space_cloud-eddies",
+"2027-08-24": "threads_1302670",
+"2027-08-25": "photo_masters_adams-g06",
+"2027-08-26": "tideCloth_1318484",
+"2027-08-27": "dyson_449024",
+"2027-08-28": "photo_space_mount-hood",
+"2027-08-29": "photo_places_teebone-ridge",
+"2027-08-30": "bluehour_891661",
+"2027-08-31": "photo_places_dune-stripes",
+"2027-09-01": "lava_860033",
+"2027-09-02": "photo_museums_get-84-xm-633-29",
+"2027-09-03": "nestShaft_1318484",
+"2027-09-04": "photo_adams_C01",
+"2027-09-05": "photo_space_jupiter-turbulence",
+"2027-09-06": "photo_masters_adams-dam",
+"2027-09-07": "glassLight_907475",
+"2027-09-08": "photo_space_mars-polar-layers",
+"2027-09-09": "photo_museums_get-84-xm-469-2",
+"2027-09-10": "jovian_456931",
+"2027-09-11": "photo_masters_adams-t05",
+"2027-09-12": "poster_875847",
+"2027-09-13": "photo_places_craters-snag",
+"2027-09-14": "photo_places_boston-glacier",
+"2027-09-15": "photo_space_crescent-earth-diagonal",
+"2027-09-16": "papercutDeep_1342205",
+"2027-09-17": "photo_space_sun-cut-by-cloud",
+"2027-09-18": "falls_449024",
+"2027-09-19": "soapFilm_891674",
+"2027-09-20": "mercuryFerro_923289",
+"2027-09-21": "photo_masters_curtis-sluiskin",
+"2027-09-22": "photo_seth_autumn",
+"2027-09-23": "iceFloes_1415306",
+"2027-09-24": "soapfilm_1415306",
+"2027-09-25": "photo_museums_nga-136282",
+"2027-09-26": "lightRoom_1004297",
+"2027-09-27": "threads_988483",
+"2027-09-28": "photo_museums_get-87-xm-94-4",
+"2027-09-29": "ridgeThreads_609102",
+"2027-09-30": "photo_masters_watkins-mirror",
+"2027-10-01": "pendulumLight_617009",
+"2027-10-02": "timber_1085305",
+"2027-10-03": "photo_adams_G01",
+"2027-10-04": "rowsHours_1423213",
+"2027-10-05": "wormhole_577474",
+"2027-10-06": "jovian_1399492",
+"2027-10-07": "threads_464838",
+"2027-10-08": "turned_980576",
+"2027-10-09": "screenprint_1439027",
+"2027-10-10": "photo_museums_aic-130577",
+"2027-10-11": "agate_105043",
+"2027-10-12": "photo_space_mars-gullies",
+"2027-10-13": "guilloche_1004297",
+"2027-10-14": "lava_964762",
+"2027-10-15": "photo_space_copernicus-limb",
+"2027-10-16": "braids_1399492",
+"2027-10-17": "hiddenForm_279101",
+"2027-10-18": "seaStack_996390",
+"2027-10-19": "photo_masters_legray-brig",
+"2027-10-20": "snowfield_1423213",
+"2027-10-21": "saddles_1407399",
+"2027-10-22": "photo_places_msh-column-detail",
+"2027-10-23": "tideland_577474",
+"2027-10-24": "brush_972669",
+"2027-10-25": "photo_places_narrows-strands",
+"2027-10-26": "crumple_1407399",
+"2027-10-27": "sorted_1399492",
+"2027-10-28": "reededNight_1020111",
+"2027-10-29": "photo_space_nile-lights",
+"2027-10-30": "radiograph_593288",
+"2027-10-31": "photo_museums_get-84-xm-444-1",
+"2027-11-01": "moonrise1941_1",
+"2027-11-02": "cometGrand_1012204",
+"2027-11-03": "photo_places_grsa-moonrise",
+"2027-11-04": "photo_masters_kinsey-index",
+"2027-11-05": "rainpond_577474",
+"2027-11-06": "poster_1399492",
+"2027-11-07": "cutSheets_1423213",
+"2027-11-08": "photo_places_fur-edge",
+"2027-11-09": "strata_1399492",
+"2027-11-10": "blackHoleNear_1035925",
+"2027-11-11": "frost_553753",
+"2027-11-12": "photo_space_dish-and-crescent",
+"2027-11-13": "lightWand_585381",
+"2027-11-14": "photo_masters_adams-e03",
+"2027-11-15": "photo_places_old-faithful",
+"2027-11-16": "totality_996390",
+"2027-11-17": "slotBeam_996390",
+"2027-11-18": "photo_museums_nga-165370",
+"2027-11-19": "timber_980576",
+"2027-11-20": "photo_masters_adams-e14",
+"2027-11-21": "levitation_1431120",
+"2027-11-22": "columns_101032",
+"2027-11-23": "photo_places_dune-crests",
+"2027-11-24": "saltpan_1407399",
+"2027-11-25": "photo_places_crystal-mosaic",
+"2027-11-26": "knotShadow_593288",
+"2027-11-27": "saddles_569567",
+"2027-11-28": "photo_adams_E11",
+"2027-11-29": "flip_545846",
+"2027-11-30": "photo_space_star-rain",
+"2027-12-01": "sumi_1383678",
+"2027-12-02": "burin_553753",
+"2027-12-03": "photo_places_jack-mountain",
+"2027-12-04": "galaxyTides_1020111",
+"2027-12-05": "photo_space_limb-diagonal",
+"2027-12-06": "lava_545846",
+"2027-12-07": "rollers_569567",
+"2027-12-08": "rolling_569567",
+"2027-12-09": "photo_masters_cuvelier-belle",
+"2027-12-10": "billows_988483",
+"2027-12-11": "brush_1391585",
+"2027-12-12": "photo_masters_adams-t06",
+"2027-12-13": "photo_masters_adams-t16",
+"2027-12-14": "photo_places_kelp-diver",
+"2027-12-15": "lightWand_1423213",
+"2027-12-16": "photo_masters_kinsey-snow-branches",
+"2027-12-17": "solarised_1004297",
+"2027-12-18": "photo_space_chamber-nave",
+"2027-12-19": "obelisk_988483",
+"2027-12-20": "hiddenForm_1431120",
+"2027-12-21": "photo_seth_winter",
+"2027-12-22": "tiny_101018",
+"2027-12-23": "ring_109001",
+"2027-12-24": "photo_earthrise",
+"2027-12-25": "photo_museums_rij-200105038",
+"2027-12-26": "falls_239566",
+"2027-12-27": "engrave_104020",
+"2027-12-28": "moonrise_103011",
+"2027-12-29": "photo_museums_get-84-xm-507-13",
+"2027-12-30": "soapFilm_263300",
+"2027-12-31": "photo_space_night-launch"
+},
+"pinned": [
+"2027-01-01",
+"2027-01-02",
+"2027-01-03",
+"2027-01-04",
+"2027-01-05",
+"2027-01-06",
+"2027-01-07",
+"2027-01-08",
+"2027-01-09",
+"2027-01-10",
+"2027-01-11",
+"2027-01-12",
+"2027-01-13",
+"2027-01-14",
+"2027-01-15",
+"2027-01-16",
+"2027-01-17",
+"2027-01-18",
+"2027-01-19",
+"2027-01-20",
+"2027-01-21",
+"2027-01-22",
+"2027-01-23",
+"2027-01-24",
+"2027-01-25",
+"2027-01-26",
+"2027-01-27",
+"2027-01-28",
+"2027-01-29",
+"2027-01-30",
+"2027-01-31",
+"2027-02-06",
+"2027-02-11",
+"2027-02-14",
+"2027-02-18",
+"2027-02-20",
+"2027-03-13",
+"2027-03-14",
+"2027-03-18",
+"2027-03-20",
+"2027-03-22",
+"2027-03-25",
+"2027-04-01",
+"2027-04-10",
+"2027-04-12",
+"2027-04-20",
+"2027-04-22",
+"2027-04-24",
+"2027-05-05",
+"2027-05-09",
+"2027-05-16",
+"2027-05-18",
+"2027-05-20",
+"2027-05-24",
+"2027-05-31",
+"2027-06-02",
+"2027-06-05",
+"2027-06-16",
+"2027-06-19",
+"2027-06-21",
+"2027-06-30",
+"2027-07-04",
+"2027-07-14",
+"2027-07-16",
+"2027-07-18",
+"2027-07-20",
+"2027-07-21",
+"2027-08-02",
+"2027-08-06",
+"2027-08-15",
+"2027-08-17",
+"2027-08-21",
+"2027-08-27",
+"2027-09-05",
+"2027-09-06",
+"2027-09-11",
+"2027-09-15",
+"2027-09-19",
+"2027-09-22",
+"2027-09-26",
+"2027-09-30",
+"2027-10-04",
+"2027-10-11",
+"2027-10-15",
+"2027-10-22",
+"2027-10-29",
+"2027-10-31",
+"2027-11-01",
+"2027-11-07",
+"2027-11-09",
+"2027-11-11",
+"2027-11-18",
+"2027-11-24",
+"2027-11-26",
+"2027-12-21",
+"2027-12-24",
+"2027-12-25",
+"2027-12-31"
+],
+"spare": [
+"photo_masters_greene-dakkeh",
+"braids_875847",
+"guilloche_899568",
+"photo_places_crevasse-field",
+"oxbow_1286856",
+"photo_space_sand-under-water",
+"moireGauze_488559",
+"jovian_875847",
+"falls_1286856"
+],
+"tighter": {
+"photo_museums_si-09164": [
+[
+0.2199,
+0.0953,
+0.8
+],
+[
+0.211,
+0.101,
+0.74
+]
+],
+"photo_masters_savoie-montblanc": [
+[
+0.2,
+0.08,
+0.83
+],
+[
+0.204,
+0.08,
+0.818
+]
+],
+"photo_masters_ponting-grotto": [
+[
+0.035,
+0.1,
+0.94
+],
+[
+0.035,
+0.106,
+0.928
+]
+],
+"photo_museums_aic-66597": [
+[
+0,
+0,
+1
+],
+[
+0.02,
+0.015,
+0.96
+]
+],
+"photo_masters_kinsey-snow-branches": [
+[
+0.085,
+0.11,
+0.76
+],
+[
+0.105,
+0.11,
+0.684
+]
+],
+"photo_places_kelp-diver": [
+[
+0.15,
+0,
+1
+],
+[
+0.155,
+0.025,
+0.975
+]
+],
+"photo_museums_aic-130577": [
+[
+0.0421,
+0.0235,
+0.7633
+],
+[
+0.02,
+0.27,
+0.955
+]
+],
+"photo_museums_get-84-xm-444-1": [
+[
+0,
+0.2,
+1
+],
+[
+0.01,
+0.215,
+0.98
+]
+],
+"photo_masters_adams-h09": [
+[
+0.0285,
+0.0188,
+0.95
+],
+[
+0.0285,
+0.0188,
+0.93
+]
+],
+"photo_space_taurus-littrow-boulder": [
+[
+0.03,
+0.1,
+0.86
+],
+[
+0.03,
+0.1,
+0.84
+]
+],
+"photo_museums_get-84-xm-487-2": [
+[
+0,
+0.02,
+1
+],
+[
+0.065,
+0.02,
+0.935
+]
+],
+"photo_masters_adams-n04": [
+[
+0.1,
+0,
+0.9
+],
+[
+0.105,
+0.012,
+0.86
+]
+],
+"photo_places_picket-teeth": [
+[
+0.0284,
+0.0415,
+0.88
+],
+[
+0.04,
+0.0415,
+0.87
+]
+],
+"photo_masters_jackson-falls": [
+[
+0.0793,
+0.1185,
+0.85
+],
+[
+0.0793,
+0.2595,
+0.85
+]
+],
+"photo_museums_aic-126488": [
+[
+0.1745,
+0.0289,
+0.93
+],
+[
+0.19,
+0.0289,
+0.888
+]
+],
+"photo_space_bahama-ridges": [
+[
+0.25,
+0,
+0.95
+],
+[
+0.265,
+0.04,
+0.9
+]
+],
+"photo_masters_adams-dam": [
+[
+0,
+0.2464,
+0.82
+],
+[
+0.0125,
+0.2464,
+0.82
+]
+],
+"photo_museums_get-84-xm-469-2": [
+[
+0,
+0.2,
+1
+],
+[
+0,
+0.2,
+0.985
+]
+],
+"photo_masters_legray-brig": [
+[
+0.15,
+0.02,
+0.92
+],
+[
+0.15,
+0.055,
+0.9
+]
+]
+},
+"tone": {
+"photo_masters_savoie-montblanc": {
+"highlights": 0.55
+},
+"photo_adams_E10": {
+"contrast": 0.35
+},
+"photo_places_msh-cone": {
+"highlights": 0.35
+},
+"photo_places_slough": {
+"highlights": 0.55
+},
+"photo_places_jack-mountain": {
+"highlights": 0.6
+},
+"photo_masters_kinsey-snow-branches": {
+"contrast": 0.4
+},
+"photo_masters_kinsey-index": {
+"contrast": 0.5
+},
+"photo_masters_osul-shoshone": {
+"highlights": 0.3
+},
+"photo_places_msh-column-detail": {
+"highlights": 0.3
+},
+"photo_space_mount-hood": {
+"contrast": 0.3
+},
+"photo_space_bahama-ridges": {
+"contrast": 0.3
+},
+"photo_space_cloud-eddies": {
+"contrast": 0.3
+},
+"photo_places_volcano-spires": {
+"contrast": 0.3
+},
+"photo_space_sun-cut-by-cloud": {
+"contrast": 0.01
+},
+"photo_masters_curtis-sluiskin": {
+"highlights": 0.4
+},
+"photo_places_grsa-moonrise": {
+"contrast": 0.3
+}
+},
+"same": {
+"truchet_102550": "f8dadaad",
+"fold_104000": "4857a24f",
+"lens_105002": "005d16cb",
+"moire_102551": "2967978a",
+"lightRoom_271194": "997101a2",
+"giantSun_109002": "c7ea26bc",
+"cutSheets_690110": "20bc8696",
+"spiral_102003": "62f266a5",
+"discsRelief_1124840": "50db7f05",
+"ink_101041": "a7235082",
+"rows_105019": "2d898cfd",
+"gates_109000": "0b09e3f6",
+"nightwheel_698017": "92be291b",
+"engrave_105020": "a14604c7",
+"dial_102548": "1069acd7",
+"oxbow_1077398": "b93b3438",
+"moireGauze_279101": "94d0bc96",
+"chladni_104038": "c085dbda",
+"tideland_682203": "9793e140",
+"moire_105551": "fc45f3ff",
+"melt_101009": "b8b1a954",
+"galaxyTides_287008": "f9201bfd"
+}
+}

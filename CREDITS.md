@@ -41,7 +41,19 @@ From *Ansel Adams Photographs of National Parks and Monuments*, US National Arch
 
 `photos/nasa-earthrise.jpg`: *Earthrise*, taken by Bill Anders on Apollo 8 on December 24, 1968. Public domain. Cropped to a square.
 
-`photos/space/`: more photographs from NASA. [`photos/space.tsv`](photos/space.tsv) lists each one with its source and credit line. They are being reviewed, and only some will be used.
+`photos/space/`: more photographs from NASA. [`photos/space.tsv`](photos/space.tsv) lists each one with its source and credit line.
+
+## Other photographers, museums and parks
+
+Each list gives the photographer, year, institution, rights statement and links for every photograph:
+
+- [`photos/masters.tsv`](photos/masters.tsv): early photographers, and more by Ansel Adams
+- [`photos/museums.tsv`](photos/museums.tsv): works that museums have released as public domain or open access
+- [`photos/places.tsv`](photos/places.tsv): the National Park Service and the US Geological Survey
+
+The copies here are reduced in size. `year.js` shows which ones the calendar uses, and `credits.js` has the credit printed on the back of each page.
+
+The Moons on April 20 and November 1 are drawn by `moons.py` and `moonrise.py` from the color map and elevation data in [NASA’s CGI Moon Kit](https://science.nasa.gov/svs/cgi-moon-kit/) (NASA’s Scientific Visualization Studio, Lunar Reconnaissance Orbiter).
 
 ## Type
 
@@ -49,4 +61,4 @@ From *Ansel Adams Photographs of National Parks and Monuments*, US National Arch
 
 ## Quotations
 
-Every quotation is listed with its author and translator in `days.js`. Some translations may still be in copyright. They are quoted briefly, with credit, and are not covered by the MIT License.
+Every quotation is listed with its author and translator in `year.js`, and with links in `words/`. Some translations may still be in copyright. They are quoted briefly, with credit, and are not covered by the MIT License.

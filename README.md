@@ -1,20 +1,26 @@
 # Seth's Calendar
 
-A daily tear-away calendar for 2027, made for Seattle and printed on A5. Each front has the date in ISO 8601, one square picture, a line of philosophy or an old proverb, and the day's sunrise, sunset and moon. Each back is a ruled diary page with one question, so the torn leaves can be kept.
+A daily tear-away calendar for 2027, made for Seattle and printed on A5. Each front has the date in ISO 8601, one square picture, something to read, and the day's sunrise, sunset and moon. Each back is a ruled diary page with one question, so the torn leaves can be kept.
 
-<p align="center"><img src="docs/stand-full.jpg" width="560" alt="The calendar on its desk stand, showing the cover: a figure eight of 52 colored dots in front of a black-and-white mountain"></p>
+<p align="center"><img src="docs/family.jpg" width="800" alt="The calendar on its desk stand beside its storage box, with three loose pages in front"></p>
 
-**Work in progress.** The page design is settled. The pictures are being chosen, the stand is being revised, and the quotes and questions for the full year are still to come. Nothing has been printed yet: the stand pictures here are computer renders.
+**The year is finished.** All 365 days have their picture, their words and their question, and the print file is built. One test page has been printed, and it looked great. The full run, the stand and the box have not been printed yet, so their pictures here are computer renders.
 
 ## The pages
 
-![Front and back of one leaf: January 18 with a picture and a quote, and a ruled diary page with a question](docs/page-front-and-back.jpg)
+![Front and back of one leaf: a day with a picture and a quote, and a ruled diary page with a question](docs/page-front-and-back.jpg)
 
-One leaf, front and back. The diary side ends with the date, a space for the time, and a bar showing how much of the year has passed.
+One leaf, front and back. The diary side ends with the date, a space for the time, and a bar showing how much of the year has passed. Small print names the photographer or the technique behind the picture. An unusual word gets a faint dotted line on the front and its meaning on the back.
 
 ![Four calendar pages, one for each season, each with its own accent color](docs/four-seasons.jpg)
 
 One page from each season. Holidays, clock changes, equinoxes and solstices are noted at the foot.
+
+![The opening letter and the last page](docs/first-and-last.jpg)
+
+A letter waits on the back of the cover. The last leaf is January 1, 2028. Its picture is the daylight of 2027, one day at a time, with a dot for each full moon. The two steps are the clock changes.
+
+The stack is 367 leaves: the cover, 365 days and the last page.
 
 ## The design
 
@@ -24,15 +30,23 @@ One page from each season. Holidays, clock changes, equinoxes and solstices are 
 
 <p align="center"><img src="docs/cover.jpg" width="420" alt="The cover, with the analemma in front of a mountain"></p>
 
-## The stand
+## The stand and the book box
 
-A 3D-printed desk stand that leans the calendar back 15 degrees. Two pegs hold the six-hole paper in place, and the ledge carries its weight.
+Both are 3D-printed in PETG on a Bambu Lab P2S with one AMS. These pictures are renders.
 
-| Side | Without the calendar |
+| The stand | The rear |
 |---|---|
-| ![The stand from the side with a full year of paper](docs/stand-side.jpg) | ![The empty stand, with the colored analemma set into its back](docs/stand-analemma.jpg) |
+| ![The stand holding the full calendar](docs/stand-front.jpg) | ![The rear of the stand, with colored dots, and one color plate lying beside it](docs/stand-rear.jpg) |
 
-These show an earlier version. The next one has shorter pegs and an analemma you can see from both sides, made from colored cards you can take out and keep at the end of the year. The model files will be added when it is finished.
+The stand leans the calendar back, and two pins hold the six-hole paper. The analemma shows on both sides. Its dots are holes in the back, and a thin plate in four colors sits behind each face. The plates slide out, so you can keep them when the year is over.
+
+| The box, closed | The box, open |
+|---|---|
+| ![A closed box shaped like a book, with the analemma and 2027 on its spine](docs/box-closed.jpg) | ![The open box with the pages standing out of it and four season colors along the rim](docs/box-open.jpg) |
+
+The torn pages end up in a box shaped like a book. The colors along the rim line up with the pages of each season.
+
+**To print them,** start with [`models/PRINT-FIRST.md`](models/PRINT-FIRST.md). It says how to measure your paper and which test pieces to print first. The [`models/`](models) folder has sliced files for the P2S, STEP files to edit, and the scripts that made them. Everything together takes about 17.5 hours and 680 g of filament. None of it has been printed yet.
 
 ## Test your printer first
 
@@ -54,9 +68,21 @@ Seven double-sided A5 sheets check a printer before the full run. Each side asks
 
 ## The pictures
 
-No image-generation model is used. Almost every picture is computed by the code here: simulated erosion, ray tracing, optics, fractals, reaction and diffusion, orbital geometry, and then a film-like tone curve and grain. A picture is a scene name plus a seed, and the same pair gives the same composition at any size, from a thumbnail to 600 dpi.
+No image-generation model is used. Of the 365 pictures, 204 are computed by the code here: simulated erosion, ray tracing, optics, fractals, reaction and diffusion, orbital geometry, and then a film-like tone curve and grain. A picture is a scene name plus a seed, and the same pair gives the same composition at any size, from a thumbnail to 600 dpi.
 
-The rest are real photographs: Seth's own, Ansel Adams's work for the US National Park Service, and a growing set from NASA. See [CREDITS.md](CREDITS.md).
+The color tells you which is which: every computed picture carries its season's color, often as one simple shape, and real photographs are always black and white.
+
+The other 161 are real photographs: four of Seth's own, one to open each season, and public-domain work by Ansel Adams, other early photographers, NASA, the National Park Service and museums. See [CREDITS.md](CREDITS.md).
+
+## The words
+
+About half are on meaning and how to live, from Ecclesiastes to Kierkegaard. The rest are mostly old proverbs from many languages, with a few facts. Sources are printed under each one and listed with links in `words/`. The questions on the back are meant to sound like a friend asking, and to be worth reading again years later.
+
+Quotations were checked for US copyright only. A few translations are our own.
+
+## Look through the year
+
+Open `year.html` in a browser to turn the pages, front and back. `words.html` lists every line of text, and `letter.html` is the opening letter. Notes and edits are saved only when `serve.py` is running.
 
 ## Review the pictures
 
@@ -73,7 +99,7 @@ Open `index.html` in a browser. Choices, crops and notes are saved in the browse
 
 ## Render them yourself
 
-You need Windows, [Git Bash](https://gitforwindows.org), Google Chrome in its default location, and a GPU that supports WebGL 2 with float textures. It was developed on an RTX 2080 Ti.
+You need Windows, [Git Bash](https://gitforwindows.org), Google Chrome in its default location, Python with Pillow and NumPy, and a GPU that supports WebGL 2 with float textures. It was developed on an RTX 2080 Ti.
 
 ```bash
 perl pool.pl                                  # list every candidate: id, scene, seed, color
@@ -83,6 +109,8 @@ bash photos/fetch.sh                          # download the Ansel Adams photogr
 bash photo.sh                                 # crop the photographs for review
 bash select.sh                                # drop look-alikes and write pool.js, the review list
 bash cover.sh plates/cover.png                # the cover picture
+python build-accents.py                       # add the season's color to each computed picture
+python build-year.py                          # put pictures and words on their dates: year.js
 ```
 
 | File | What it does |
@@ -91,7 +119,10 @@ bash cover.sh plates/cover.png                # the cover picture
 | `pool2.txt`, `pool2.sh`, `build-pool.pl` | The second, larger round of pictures and its review list |
 | `testsheets.html` | The printer test sheets |
 | `photo.js` | Black-and-white printing and cropping for photographs |
-| `pages.html`, `days.js` | Page layout, and the quotes with their sources |
+| `calendar.json`, `accents.json` | Which picture goes on which date, and the color shape on it |
+| `year.js` | The finished year: picture, words and question for every date |
+| `pages.html`, `closing.html`, `letter.html` | Page layouts: the days, the last page and the opening letter |
+| `build-print.py`, `print.sh`, `pdfjoin.py` | Print-size photographs, the PDF for each month, and one joined file |
 | `sky.js`, `notes.js` | Sun times, moon phases, holidays and clock changes |
 
 ## Made with

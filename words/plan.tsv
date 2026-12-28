@@ -1,0 +1,384 @@
+month	date	type	item	source	status
+02	2027-02-11	fact	Mandela walks out of prison after 27 years (11 February 1990)	https://en.wikipedia.org/wiki/Nelson_Mandela ; https://www.history.com/this-day-in-history/february-11/nelson-mandela-released-from-prison	date found in both sources
+02	2027-02-14	fact	Voyager 1 photographs Earth as less than one pixel (February 14, 1990)	https://en.wikipedia.org/wiki/Pale_Blue_Dot ; https://science.nasa.gov/mission/voyager/voyager-1s-pale-blue-dot/	date found in both sources
+02	2027-02-18	fact	Tombaugh finds Pluto by comparing two glass plates (February 18, 1930)	https://en.wikipedia.org/wiki/Clyde_Tombaugh ; https://www.history.com/this-day-in-history/february-18/pluto-discovered	date found in both sources
+02	2027-02-06	finished	New Moon; Lunar New Year, already in days.js	notes.js or days.js	
+02	2027-02-15	holiday	Presidents' Day, footer only	notes.js or days.js	
+02	2027-02-20	sky	Full moon, 15:23 in Seattle	US Naval Observatory 2027	time in Seattle
+02		source	Montaigne. France, 16th c.	https://www.gutenberg.org/ebooks/3600	located
+02		source	Murasaki Shikibu, The Tale of Genji (Waley). Japan, 11th c., woman	https://www.gutenberg.org/ebooks/66057	located
+02		source	Phillis Wheatley. Boston, 18th c., woman, enslaved	https://www.gutenberg.org/ebooks/409	located
+02		source	W. E. B. Du Bois, The Souls of Black Folk. US, 1903	https://www.gutenberg.org/ebooks/408	located
+02		source	A Hundred and Seventy Chinese Poems (Waley). China	https://www.gutenberg.org/ebooks/42290	located
+02		source	Hausa proverbs (Merrick 1905). West Africa	https://archive.org/details/hausaproverbs00merrrich	on disk
+02		source	Malay proverbs. Malay Peninsula	https://archive.org/details/biostor-176445	on disk
+02		source	Hesiod. Greece	https://www.gutenberg.org/ebooks/348	located
+02		source	Mary Wollstonecraft, Vindication. England, woman	https://www.gutenberg.org/ebooks/3420	located
+02		source	Schopenhauer, Studies in Pessimism. Germany	https://www.gutenberg.org/ebooks/10732	on disk
+02		source	Kalevala I (Kirby). Finland	https://www.gutenberg.org/ebooks/25953	located
+02		source	John Donne, Devotions. England	https://www.gutenberg.org/ebooks/23772	located
+02		source	Ancient Nahuatl Poetry (Brinton). Mexico	https://www.gutenberg.org/ebooks/12219	located
+02		source	Emily Brontë, Wuthering Heights. England, woman	https://www.gutenberg.org/ebooks/768	located
+02		source	Marcus Aurelius. Rome	https://www.gutenberg.org/ebooks/2680	on disk
+02		reserve quote	It is only in the microscope that our life looks so big.	Schopenhauer, Studies in Pessimism, Saunders. pg10732	56 characters
+02		reserve quote	The scenes of our life are like pictures done in rough mosaic.	Schopenhauer, same. pg10732	62 characters
+02		spare question	Who did you talk to the longest today?		38
+02		spare question	What was the weather like on your way home?		43
+02		spare question	What are you saving up for?		27
+02		spare question	Which song has been stuck in your head?		39
+02		spare question	What does a bag of groceries cost you these days?		49
+02		spare question	Who would you call at three in the morning?		43
+02		spare question	What are you reading, and is it any good?		41
+02		spare question	How did your grandparents make their money?		43
+02		spare question	What are you putting off until the weather gets better?		55
+02		spare question	What was the last thing you changed your mind about?		52
+03	2027-03-10	fact spare	First words by telephone, to the next room (March 10, 1876)	https://en.wikipedia.org/wiki/Alexander_Graham_Bell ; https://www.history.com/this-day-in-history/march-10/speech-transmitted-by-telephone	date found in both sources
+03	2027-03-13	fact	Herschel sees Uranus and takes it for a comet (13 March 1781)	https://en.wikipedia.org/wiki/Uranus ; https://www.history.com/this-day-in-history/march-13/william-hershel-discovers-uranus	date found in both sources
+03	2027-03-18	fact	Leonov floats outside for 12 minutes and can hardly get back in (18 March 1965)	https://en.wikipedia.org/wiki/Alexei_Leonov ; https://www.bbc.co.uk/news/special/2014/newsspec_9035/index.html	date found in both sources
+03	2027-03-25	fact	146 garment workers die behind locked doors (March 25, 1911)	https://en.wikipedia.org/wiki/Triangle_Shirtwaist_Factory_fire ; https://www.history.com/this-day-in-history/march-25/triangle-shirtwaist-fire-in-new-york-city	date found in both sources
+03	2027-03-14	finished	Daylight saving begins, already in days.js; sunrise 07:24	notes.js or days.js	
+03	2027-03-20	sky	Spring equinox, 13:25. Deserves a page about light or halves	US Naval Observatory 2027	time in Seattle
+03	2027-03-22	sky	Full moon, 03:44	US Naval Observatory 2027	time in Seattle
+03		source	Emerson, Essays. US	https://www.gutenberg.org/ebooks/16643	on disk
+03		source	Pascal, Pensées (Trotter). France	https://www.gutenberg.org/ebooks/18269	on disk
+03		source	Sappho. Lesbos, woman	https://www.gutenberg.org/ebooks/57390	located
+03		source	Harriet Jacobs, Incidents. US, woman, enslaved	https://www.gutenberg.org/ebooks/11030	located
+03		source	Upanishads (Paramananda). India	https://www.gutenberg.org/ebooks/3283	on disk
+03		source	Boethius, Consolation. Rome, 6th c.	https://www.gutenberg.org/ebooks/14328	located
+03		source	Lal Ded (Grierson and Barnett). Kashmir, 14th c., woman	https://archive.org/details/LallaVakyani	on disk
+03		source	Fornander, Hawaiian Antiquities. Hawaii	https://www.gutenberg.org/ebooks/73166	on disk
+03		source	Ptah-hotep and Ke'gemni (Gunn). Egypt	https://www.gutenberg.org/ebooks/30508	on disk
+03		source	Nietzsche, The Dawn of Day. Germany	https://www.gutenberg.org/ebooks/39955	on disk
+03		source	Zitkala-Sa, American Indian Stories. Yankton Dakota, woman	https://www.gutenberg.org/ebooks/10376	located
+03		source	Dorothy Wordsworth, Journals. England, woman	https://www.gutenberg.org/ebooks/42856	located
+03		source	George Eliot, Middlemarch. England, woman	https://www.gutenberg.org/ebooks/145	located
+03		source	Yoruba sayings (Crowther 1852). West Africa	https://archive.org/details/vocabularyofyoru00crow	located
+03		source	Chinese proverbs (Scarborough 1875). China	https://archive.org/details/collectionofchin00scar	located
+03		reserve quote	The last act is tragic, however happy all the rest of the play is	Pascal 210, Trotter. pg18269	65 characters
+03		reserve quote	Children who are frightened at the face they have blackened are but children.	Pascal 88, Trotter. pg18269	77 characters
+03		reserve quote	Nothing has been more dearly bought than the minute portion of human reason … (trim)	Nietzsche, Dawn of Day. pg39955	84 characters
+03		reserve quote	I searched for myself, and wearied myself in vain	Lal Ded 60. Page image needed. LallaVakyani	49 characters
+03		spare question	What has started blooming on your street?		41
+03		spare question	What does your desk look like right now?		40
+03		spare question	Who taught you to drive?		24
+03		spare question	What are people around you worried about?		41
+03		spare question	What did you eat today that you would order again?		50
+03		spare question	Which bill annoyed you this month?		34
+03		spare question	Where would you go tomorrow with a free day?		44
+03		spare question	What broke recently, and did you fix it?		40
+03		spare question	Who did you use to see every week?		34
+03		spare question	How do you usually spend a Sunday now?		38
+04	2027-04-10	fact	Tambora erupts; the next year had no summer (10 April 1815)	https://en.wikipedia.org/wiki/1815_eruption_of_Mount_Tambora ; https://www.britannica.com/place/Mount-Tambora	date found in both sources
+04	2027-04-12	fact	Gagarin circles the Earth in 108 minutes (12 April 1961)	https://en.wikipedia.org/wiki/Vostok_1 ; https://www.history.com/this-day-in-history/april-12/first-man-in-space	date found in both sources
+04	2027-04-24	fact	Hubble is launched, its mirror ground slightly wrong (April 24, 1990)	https://en.wikipedia.org/wiki/Hubble_Space_Telescope ; https://www.esa.int/Science_Exploration/Space_Science/Hubble_overview	date found in both sources
+04	2027-04-30	fact spare	CERN gives the Web away (30 April 1993)	https://en.wikipedia.org/wiki/World_Wide_Web	date in one source only, second still needed
+04	2027-04-01	day	A dry or absurd line, no joke explained	notes.js or days.js	
+04	2027-04-20	sky	Full moon, 15:27	US Naval Observatory 2027	time in Seattle
+04	2027-04-22	finished	Earth Day, already in days.js	notes.js or days.js	
+04		source	Lucretius (Leonard). Rome	https://www.gutenberg.org/ebooks/785	on disk
+04		source	John Muir, My First Summer in the Sierra. US, mountains	https://www.gutenberg.org/ebooks/32540	located
+04		source	Omar Khayyam (FitzGerald). Persia	https://www.gutenberg.org/ebooks/246	located
+04		source	Classical Poetry of the Japanese (Chamberlain). Japan	https://archive.org/details/classicalpoetryo00chamuoft	located
+04		source	Walt Whitman, Leaves of Grass. US	https://www.gutenberg.org/ebooks/1322	located
+04		source	Kierkegaard (Hollander). Denmark	https://www.gutenberg.org/ebooks/60333	on disk
+04		source	Rizal, The Reign of Greed. Philippines	https://www.gutenberg.org/ebooks/10676	located
+04		source	Santayana, Soliloquies in England. Spain and US	https://www.gutenberg.org/ebooks/48429	on disk
+04		source	Margaret Fuller, Woman in the Nineteenth Century. US, woman	https://www.gutenberg.org/ebooks/8642	located
+04		source	Talmud (selections). Babylonia	https://www.gutenberg.org/ebooks/72268	on disk
+04		source	Confucius, Analects (Legge). China	https://www.gutenberg.org/ebooks/3330	located
+04		source	Mary Shelley, Frankenstein. England, woman	https://www.gutenberg.org/ebooks/84	located
+04		source	Swahili tales (Steere 1870). Zanzibar	https://archive.org/details/swahilitalesasto00stee	located
+04		source	Gombo Zhèbes (Hearn). Creole Louisiana and Caribbean	https://www.gutenberg.org/ebooks/44866	on disk
+04		source	Scottish proverbs. Scotland	https://www.gutenberg.org/ebooks/26150	on disk
+04		reserve quote	Of all ridiculous things the most ridiculous seems to me, to be busy	Kierkegaard, Diapsalmata, Hollander. pg60333. January 4 is close: place late in the month	68 characters
+04		reserve quote	There is no cure for birth and death save to enjoy the interval.	Santayana, Soliloquies in England. pg48429	64 characters
+04		reserve quote	We last as a strain of music lasts, and we go where it goes.	Santayana, same. pg48429	60 characters
+04		spare question	What is the best thing you own that cost almost nothing?		56
+04		spare question	What did you get away with as a kid?		36
+04		spare question	What are you learning at the moment?		36
+04		spare question	Who surprised you lately?		25
+04		spare question	What was the last lie you told?		31
+04		spare question	How much is your rent or mortgage these days?		45
+04		spare question	Which mountain could you see today?		35
+04		spare question	What are you tired of hearing about?		36
+04		spare question	What do you do when you can’t sleep?		36
+04		spare question	What was on your mind on the way home?		38
+05	2027-05-16	fact	Tabei is the first woman on top of Everest, days after an avalanche buried her (16 May 1975)	https://en.wikipedia.org/wiki/Junko_Tabei	date in one source only, second still needed
+05	2027-05-18	fact	St. Helens erupts at 8:32 in the morning (May 18, 1980)	https://en.wikipedia.org/wiki/1980_eruption_of_Mount_St._Helens ; https://pubs.usgs.gov/fs/2000/fs036-00/	date found in both sources
+05	2027-05-24	fact	What hath God wrought, sent by wire (May 24, 1844)	https://en.wikipedia.org/wiki/Samuel_Morse ; https://www.history.com/this-day-in-history/may-24/what-hath-god-wrought	date found in both sources
+05	2027-05-29	fact spare	Tenzing and Hillary reach the top of Everest (29 May 1953)	https://en.wikipedia.org/wiki/Tenzing_Norgay ; https://www.history.com/this-day-in-history/may-29/hillary-and-tenzing-reach-everest-summit	date found in both sources
+05	2027-05-09	day	Mother's Day in the US. Assume nothing about the reader	notes.js or days.js	
+05	2027-05-20	sky	Full moon, 03:59	US Naval Observatory 2027	time in Seattle
+05	2027-05-31	finished	Memorial Day, already in days.js	notes.js or days.js	
+05		source	Dhammapada (Müller). India	https://www.gutenberg.org/ebooks/2017	on disk
+05		source	Tagore, Stray Birds. Bengal	https://www.gutenberg.org/ebooks/6524	on disk
+05		source	Isabella Bird, A Lady's Life in the Rocky Mountains. woman, mountains	https://www.gutenberg.org/ebooks/755	located
+05		source	Te Tohunga (Dittmer). Maori	https://www.gutenberg.org/ebooks/54610	located
+05		source	Psalms of the Sisters (Davids). India, early Buddhist women	https://archive.org/details/psalmsofearlybud01davi	on disk
+05		source	Virginia Woolf, The Common Reader. England, woman	https://www.gutenberg.org/ebooks/64457	on disk
+05		source	Sadi, Gulistan. Persia	https://www.gutenberg.org/ebooks/13060	on disk
+05		source	Al-Ma'arri, Diwan. Syria, 11th c.	https://www.gutenberg.org/ebooks/13086	located
+05		source	William James. US	https://www.gutenberg.org/ebooks/26659	on disk
+05		source	Turkish proverbs (Venice 1880). Ottoman	https://archive.org/details/turkishproverbs00unkngoog	on disk
+05		source	Unamuno, Tragic Sense of Life. Spain	https://www.gutenberg.org/ebooks/14636	on disk
+05		source	Olive Schreiner, Dreams. South Africa, woman	https://www.gutenberg.org/ebooks/1439	on disk
+05		source	Fanny Burney or Jane Austen letters. England, woman		to locate
+05		source	Hausa Folk-lore (Rattray). West Africa	https://archive.org/details/hausafolklorecus01rattuoft	on disk
+05		reserve quote	Death carries off a man who is gathering flowers … as a flood carries off a sleeping village.	Dhammapada 47, Müller. pg2017	93 characters
+05		reserve quote	After the carriage is broken, many offer themselves to shew the road.	Turkish, Venice 1880. Page image needed. turkishproverbs00unkngoog	69 characters
+05		reserve quote	Measure a thousand times, and cut once.	Turkish, Venice 1880, p. 12, page image seen	39 characters
+05		reserve quote	if it is nothingness that awaits us, let us so act that it shall be an unjust fate	Unamuno, quoting Senancour. pg14636	82 characters
+05		spare question	What was the last thing you made with your own hands?		53
+05		spare question	Which friend have you known the longest?		40
+05		spare question	What do you want to get done before summer?		43
+05		spare question	What scared you as a child?		27
+05		spare question	What is the most beautiful thing you saw this week?		51
+05		spare question	Who are you jealous of at the moment?		37
+05		spare question	What did today cost you?		24
+05		spare question	What job would you never want to do again?		42
+05		spare question	What do you miss about your last home?		38
+05		spare question	What did you talk about at lunch?		33
+06	2027-06-05	fact	One man with shopping bags stops a column of tanks (June 5, 1989)	https://en.wikipedia.org/wiki/Tank_Man ; https://time.com/3809688/tank-man-iconic-tiananmen-photo/	date found in both sources
+06	2027-06-16	fact	Tereshkova goes to space alone (16 June 1963)	https://en.wikipedia.org/wiki/Valentina_Tereshkova ; https://www.history.com/this-day-in-history/june-16/first-woman-in-space	date found in both sources
+06	2027-06-19	fact	Freedom is read out in Galveston, two and a half years late (June 19, 1865)	https://en.wikipedia.org/wiki/Juneteenth ; https://www.archives.gov/news/articles/juneteenth-original-document	date found in both sources
+06	2027-06-30	fact	The first leap second, a minute with 61 seconds (June 30, 1972)	https://en.wikipedia.org/wiki/Leap_second ; https://www.timeanddate.com/time/leapseconds.html	date found in both sources
+06	2027-06-18	sky	Full moon, 17:44	US Naval Observatory 2027	time in Seattle
+06	2027-06-20	day	Father's Day in the US. Assume nothing about the reader	notes.js or days.js	
+06	2027-06-21	finished	Summer solstice, already in days.js; sunset 21:11	notes.js or days.js	
+06		source	Bhagavad Gita (Arnold). India	https://www.gutenberg.org/ebooks/2388	located
+06		source	Rousseau, Confessions. Geneva	https://www.gutenberg.org/ebooks/3913	located
+06		source	Black Hawk, Autobiography. Sauk	https://www.gutenberg.org/ebooks/7097	located
+06		source	Leopardi, Moral Tales. Italy	https://www.gutenberg.org/ebooks/52356	on disk
+06		source	Gracián, Art of Worldly Wisdom (Jacobs 1892). Spain	https://archive.org/details/artworldlywisdo00jacogoog	located
+06		source	Kenko (Porter 1914). Japan, 14th c.	https://archive.org/details/miscellanyofjapa00yosh	on disk
+06		source	Asante proverbs (Rattray 1916). Gold Coast	https://archive.org/details/ashantiproverbst00rattuoft	on disk
+06		source	Christina Rossetti, Poems. England, woman	https://www.gutenberg.org/ebooks/19188	located
+06		source	Bisayan sayings. Philippines	https://www.gutenberg.org/ebooks/69603	on disk
+06		source	Homer, Odyssey. Greece	https://www.gutenberg.org/ebooks/24269	on disk
+06		source	Julian of Norwich. England, 14th c., woman	https://www.gutenberg.org/ebooks/52958	located
+06		source	Shestov, All Things Are Possible. Russia	https://www.gutenberg.org/ebooks/57369	on disk
+06		source	Paul Laurence Dunbar. US	https://www.gutenberg.org/ebooks/18338	located
+06		source	Emerson, later essays. US	https://www.gutenberg.org/ebooks/39827	on disk
+06		reserve quote	Man is often quite indifferent to success whilst he has it.	Shestov I.47. pg57369	59 characters
+06		reserve quote	When a box is carried, what is inside the box is carried.	Asante 814, Rattray, page image seen	57 characters
+06		reserve quote	Asante 807, the drum, p. 187	Rattray, page image seen; copy the words from the page	28 characters
+06		reserve quote	When a stranger is hungry, he brought it (hunger) with him from his own village.	Asante 548. Page image needed	80 characters
+06		spare question	What time did it finally get dark?		34
+06		spare question	Who did you spend today with?		29
+06		spare question	What are you looking forward to this summer?		44
+06		spare question	What were you doing this time ten years ago?		44
+06		spare question	What is the best meal you’ve had this year?		43
+06		spare question	Which rule makes no sense to you?		33
+06		spare question	What did your father do for a living?		37
+06		spare question	What was the last thing you threw away with regret?		51
+06		spare question	Where did you walk today?		25
+06		spare question	What do you think is worth the money?		37
+07	2027-07-14	fact	Seven climb the Matterhorn, three come down (14 July 1865)	https://en.wikipedia.org/wiki/First_ascent_of_the_Matterhorn ; https://www.britannica.com/place/Matterhorn-mountain-Europe	date found in both sources
+07	2027-07-16	fact	First atomic explosion, in the New Mexico desert (July 16, 1945)	https://en.wikipedia.org/wiki/Trinity_(nuclear_test) ; https://www.nps.gov/whsa/learn/historyculture/trinity-site.htm	date found in both sources
+07	2027-07-20	fact	Two people walk on the Moon while a third goes round it alone (July 20, 1969)	https://en.wikipedia.org/wiki/Apollo_11 ; https://www.nasa.gov/mission/apollo-11/	date found in both sources
+07	2027-07-26	fact	The Disabilities Act is signed (July 26, 1990)	https://en.wikipedia.org/wiki/Americans_with_Disabilities_Act_of_1990 ; https://www.ada.gov/law-and-regs/ada/	date found in both sources
+07	2027-07-04	finished	Already in days.js; Earth farthest from the Sun that night	notes.js or days.js	
+07	2027-07-18	sky	Full moon, 08:45	US Naval Observatory 2027	time in Seattle
+07		source	Thoreau, Walking and Walden. US	https://www.gutenberg.org/ebooks/1022	located
+07		source	Whymper, Scrambles Amongst the Alps. mountains	https://www.gutenberg.org/ebooks/41234	located
+07		source	Nietzsche, The Joyful Wisdom. Germany	https://www.gutenberg.org/ebooks/52124	located
+07		source	Charles Eastman, The Soul of the Indian. Santee Dakota	https://www.gutenberg.org/ebooks/340	located
+07		source	Tamil proverbs (Jensen). South India	https://archive.org/details/classifiedcollec00jensiala	on disk
+07		source	Marie Bashkirtseff. Ukraine and France, woman	https://www.gutenberg.org/ebooks/13916	located
+07		source	Epictetus, Discourses (Long). Rome	https://www.gutenberg.org/ebooks/10661	on disk
+07		source	Olaudah Equiano. Igbo and Atlantic	https://www.gutenberg.org/ebooks/15399	located
+07		source	Gaelic proverbs. Scotland	https://archive.org/details/gaelicproverbspr00macd	on disk
+07		source	Ebner-Eschenbach, Aphorismen. Austria, woman, own translation	https://www.gutenberg.org/ebooks/77889	on disk
+07		source	Lieh Tzu (Giles 1912). China	https://archive.org/details/taoistteachings00liehuoft	located
+07		source	Elizabeth Barrett Browning. England, woman	https://www.gutenberg.org/ebooks/37452	located
+07		source	Frederick Douglass, Narrative. US	https://www.gutenberg.org/ebooks/23	located
+07		source	Hebraic literature (Talmud, Midrash). Jewish	https://www.gutenberg.org/ebooks/14368	on disk
+07		reserve quote	if I repent of anything, it is very likely to be my good behavior.	Thoreau, Walden. pg205	66 characters
+07		reserve quote	Nur was für die Gegenwart zu gut ist, ist gut genug für die Zukunft.	Ebner-Eschenbach, needs translation. pg77889	68 characters
+07		reserve quote	In der Jugend lernt, im Alter versteht man.	Ebner-Eschenbach, needs translation. pg77889	43 characters
+07		spare question	How hot did it get today?		25
+07		spare question	What did you swim in, climb or walk through this month?		55
+07		spare question	Which neighbor do you know best?		32
+07		spare question	What did you want to be at fifteen?		35
+07		spare question	What are you in the middle of building?		39
+07		spare question	What was the closest you ever came to dying?		44
+07		spare question	What do people ask your help with?		34
+07		spare question	What was the last thing that made you cry laughing?		51
+07		spare question	What do you do on a free evening?		33
+07		spare question	What did you find out this week?		32
+08	2027-08-06	fact	Hiroshima, 8:15 in the morning (6 August 1945)	https://en.wikipedia.org/wiki/Atomic_bombings_of_Hiroshima_and_Nagasaki ; https://www.history.com/this-day-in-history/august-6/american-bomber-drops-atomic-bomb-on-hiroshima	date found in both sources
+08	2027-08-15	fact spare	A radio signal lasts 72 seconds and never returns (August 15, 1977)	https://en.wikipedia.org/wiki/Wow!_signal ; https://www.bigear.org/wow20th.htm	date found in both sources
+08	2027-08-21	fact	The Mona Lisa is stolen; people come to see the gap (21 August 1911)	https://en.wikipedia.org/wiki/Mona_Lisa ; https://www.britannica.com/topic/Mona-Lisa-painting	date found in both sources
+08	2027-08-27	fact	Krakatoa is heard about 3,000 miles away (27 August 1883)	https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa ; https://www.history.com/this-day-in-history/august-27/krakatau-explodes	date found in both sources
+08	2027-08-02	finished	Total solar eclipse over Egypt, already in days.js	notes.js or days.js	
+08	2027-08-17	sky	Full moon, 00:29	US Naval Observatory 2027	time in Seattle
+08		source	Melville, Moby Dick. US	https://www.gutenberg.org/ebooks/2701	located
+08		source	Wolof and other sayings (Burton 1865). Senegal	https://archive.org/details/witandwisdomfro01burtgoog	on disk
+08		source	Thomas Browne. England	https://www.gutenberg.org/ebooks/39960	located
+08		source	Unwritten Literature of Hawaii (Emerson). Hawaii	https://www.gutenberg.org/ebooks/20299	located
+08		source	Arabic proverbs (Burckhardt 1830). Cairo	https://archive.org/details/arabicproverbsor00burc	on disk
+08		source	Tirukkural (Pope). Tamil	https://archive.org/details/tiruvalluvanayan00tiruuoft	on disk
+08		source	Schopenhauer, other essays. Germany	https://www.gutenberg.org/ebooks/11945	on disk
+08		source	Job and Ecclesiasticus, King James. Hebrew Bible	https://www.gutenberg.org/ebooks/10	on disk
+08		source	Voltaire, Candide. France	https://www.gutenberg.org/ebooks/19942	located
+08		source	Mary Austin, The Land of Little Rain. US, woman, desert	https://www.gutenberg.org/ebooks/365	located
+08		source	Sei Shonagon (Waley). Japan, woman	https://www.gutenberg.org/ebooks/76016	on disk
+08		source	Gilgamesh. Mesopotamia	https://www.gutenberg.org/ebooks/11000	on disk
+08		source	Emily Dickinson. US, woman	https://www.gutenberg.org/ebooks/12241	on disk
+08		source	West African tales. West Africa	https://www.gutenberg.org/ebooks/66923	on disk
+08		reserve quote	If the stars were loaves, many people would sleep out.	Wolof, Burton p. 16, page image seen	54 characters
+08		reserve quote	Times are so bad that even Pharaoh is regretted.	Burckhardt. Page image needed	48 characters
+08		reserve quote	Kural 496, the boat that skims the sea	Pope p. 71, page image seen; copy the words from the page	38 characters
+08		reserve quote	A cup of water quencheth the thirst, and a mouthful of melon supporteth the heart.	Ke'gemni, Gunn. pg30508. Exception: the book itself belongs to March	82 characters
+08		spare question	What can you smell from your window?		36
+08		spare question	How far from home were you today?		33
+08		spare question	What is the most useless thing you still keep?		46
+08		spare question	Who do you wish you had asked more questions?		45
+08		spare question	What are you eating a lot of this summer?		41
+08		spare question	What did you stay up too late for?		34
+08		spare question	What was the last thing you waited in line for?		47
+08		spare question	What do you and your best friend disagree about?		48
+08		spare question	Which trip would you take again tomorrow?		41
+08		spare question	What is on your phone’s home screen?		36
+09	2027-09-05	fact	Voyager 1 leaves with a record of greetings (September 5, 1977)	https://en.wikipedia.org/wiki/Voyager_1 ; https://science.nasa.gov/mission/voyager/fact-sheet/	date found in both sources
+09	2027-09-11	fact spare	Plainly told, or a quote instead (September 11, 2001)	https://en.wikipedia.org/wiki/September_11_attacks ; https://www.911memorial.org/learn/resources/911-primer	date found in both sources
+09	2027-09-19	fact	Two hikers find a man 5,300 years old in the ice (19 September 1991)	https://en.wikipedia.org/wiki/Ötzi	date in one source only, second still needed
+09	2027-09-26	fact	Petrov decides the alarm is false (26 September 1983)	https://en.wikipedia.org/wiki/1983_Soviet_nuclear_false_alarm_incident ; https://www.armscontrol.org/act/2017-10/news-briefs/man-who-saved-world-dies-77	date found in both sources
+09	2027-09-06	holiday	Labor Day. A line about work or idleness fits	notes.js or days.js	
+09	2027-09-15	sky	Full moon, 16:03	US Naval Observatory 2027	time in Seattle
+09	2027-09-22	sky	Autumn equinox, 23:02	US Naval Observatory 2027	time in Seattle
+09		source	Augustine, Confessions (Pusey). North Africa	https://www.gutenberg.org/ebooks/3296	located
+09		source	Ahikar (Cowley). Aramaic, Egypt	https://archive.org/details/aramaicpapyrioff00ahikuoft	on disk
+09		source	Proverbs of Japan. Japan	https://archive.org/details/proverbsofjapanl00grif	located
+09		source	Kierkegaard, other pieces. Denmark	https://www.gutenberg.org/ebooks/60333	on disk
+09		source	Sor Juana (own translation). Mexico, woman	https://www.gutenberg.org/ebooks/74087	on disk
+09		source	Aristotle, Ethics. Greece	https://www.gutenberg.org/ebooks/8438	located
+09		source	Hafiz (Bell). Persia	https://www.gutenberg.org/ebooks/74883	located
+09		source	Kanuri sayings (Koelle 1854). Bornu	https://archive.org/details/africannativelit00koel	on disk
+09		source	La Rochefoucauld. France	https://www.gutenberg.org/ebooks/9105	on disk
+09		source	Santayana, other books. Spain and US	https://www.gutenberg.org/ebooks/77155	on disk
+09		source	Olive Schreiner, African Farm. South Africa, woman	https://www.gutenberg.org/ebooks/1441	on disk
+09		source	Charlotte Brontë, Villette. England, woman	https://www.gutenberg.org/ebooks/9182	located
+09		source	Irish triads (Meyer). Ireland	https://www.gutenberg.org/ebooks/31672	on disk
+09		source	Second Gaelic collection (Nicolson). Scotland	https://archive.org/details/collectionofgael00nicouoft	on disk
+09		reserve quote	We have all sufficient strength to support the misfortunes of others.	La Rochefoucauld 19. pg9105	69 characters
+09		reserve quote	We promise according to our hopes; we perform according to our fears.	La Rochefoucauld 38. pg9105	69 characters
+09		reserve quote	there is nothing which is more bitter than poverty	Ahikar 105, Cowley. Page image needed; check italics	50 characters
+09		reserve quote	at the bottom of patience there is heaven.	Kanuri, Koelle 1854. Page image needed	42 characters
+09		reserve quote	Three signs of a fop: the track of his comb in his hair, the track of his teeth in his food …	Triads of Ireland, Meyer. pg31672	93 characters
+09		spare question	How do you earn your money these days?		38
+09		spare question	What has changed on your street since spring?		45
+09		spare question	What do you still know from school?		35
+09		spare question	Who was the last stranger you talked to?		40
+09		spare question	What was the first thing you did this morning?		46
+09		spare question	What have you finished since summer?		36
+09		spare question	What do you owe, and to whom?		29
+09		spare question	Which piece of news stayed with you today?		42
+09		spare question	What do you think about when you’re driving?		44
+09		spare question	What did you nearly say today?		30
+10	2027-10-04	fact	Rome goes to bed on October 4 and wakes on October 15 (4 October 1582)	https://en.wikipedia.org/wiki/Gregorian_calendar ; https://www.britannica.com/topic/Gregorian-calendar	date found in both sources
+10	2027-10-06	fact spare	A planet is announced around another Sun; its year is four days (6 October 1995)	https://en.wikipedia.org/wiki/51_Pegasi_b ; https://www.nobelprize.org/prizes/physics/2019/popular-information/	date found in both sources
+10	2027-10-22	fact	Nations vote on where the day begins (October 22, 1884)	https://en.wikipedia.org/wiki/International_Meridian_Conference ; https://www.gutenberg.org/cache/epub/17759/pg17759.txt	date found in both sources
+10	2027-10-29	fact	The first network message is LO, then a crash (October 29, 1969)	https://en.wikipedia.org/wiki/ARPANET ; https://www.icann.org/en/blogs/details/the-first-message-transmission-29-10-2019-en	date found in both sources
+10	2027-10-11	finished	Indigenous Peoples' Day, already in days.js	notes.js or days.js	
+10	2027-10-15	sky	Full moon, 06:47	US Naval Observatory 2027	time in Seattle
+10	2027-10-31	day	Halloween, a Sunday. Something dark and funny	notes.js or days.js	
+10		source	Chuang Tzu (Giles). China	https://www.gutenberg.org/ebooks/59709	on disk
+10		source	William James, Varieties. US	https://www.gutenberg.org/ebooks/621	on disk
+10		source	Burton, Anatomy of Melancholy. England	https://www.gutenberg.org/ebooks/10800	located
+10		source	Zuni folk tales (Cushing). Zuni		to locate
+10		source	Persian Literature (Shah Nameh). Persia	https://www.gutenberg.org/ebooks/10315	on disk
+10		source	Dostoevsky. Russia	https://www.gutenberg.org/ebooks/600	on disk
+10		source	Nahuatl or other American texts not used in February. Americas		to locate
+10		source	Emerson, Representative Men. US	https://www.gutenberg.org/ebooks/6312	on disk
+10		source	Court ladies' diaries (Omori and Doi 1920). Japan, women		to locate
+10		source	Malay proverbs, second batch. Malay Peninsula	https://archive.org/details/biostor-176438	on disk
+10		source	Indian Poetry (Arnold). India	https://www.gutenberg.org/ebooks/25965	on disk
+10		source	Harriet Martineau or Mary Kingsley. England, woman		to locate
+10		source	Nietzsche, Zarathustra. Germany	https://www.gutenberg.org/ebooks/1998	on disk
+10		source	Poetic Edda, other poems (Bellows). Iceland	https://www.gutenberg.org/ebooks/73533	on disk
+10		reserve quote	The mushroom of a morning knows not the alternation of day and night.	Chuang Tzu 1, Giles. pg59709	69 characters
+10		reserve quote	If he could only roam empty through life, who would be able to injure him?	Chuang Tzu 20, Giles. pg59709	74 characters
+10		reserve quote	The lame rides a horse, / the handless is herdsman …	Hovamol 71, Bellows. pg73533	52 characters
+10		spare question	When did you turn the heat on this year?		40
+10		spare question	What are you afraid of that you never mention?		46
+10		spare question	What was the last thing you repaired?		37
+10		spare question	Who do you turn into when you’re tired?		39
+10		spare question	What was the best conversation you had this week?		49
+10		spare question	What do you believe about ghosts?		33
+10		spare question	What did you buy this month that you didn’t need?		49
+10		spare question	Which building in town would you miss?		38
+10		spare question	What was for breakfast?		23
+10		spare question	What are you good at that nobody pays you for?		46
+11	2027-11-01	fact	Adams takes Moonrise; the Moon itself later dated the picture (November 1, 1941)	https://en.wikipedia.org/wiki/Moonrise,_Hernandez,_New_Mexico ; https://apod.nasa.gov/apod/ap211101.html	date found in both sources
+11	2027-11-09	fact	The Wall opens after a muddled press conference (9 November 1989)	https://en.wikipedia.org/wiki/Fall_of_the_Berlin_Wall ; https://www.history.com/this-day-in-history/november-9/east-germany-opens-the-berlin-wall	date found in both sources
+11	2027-11-18	fact	The day of two noons (November 18, 1883)	https://en.wikipedia.org/wiki/Standard_time_in_the_United_States ; https://www.history.com/this-day-in-history/november-18/railroads-create-the-first-time-zones	date found in both sources
+11	2027-11-24	fact	Lucy is found, and named for a song (24 November 1974)	https://en.wikipedia.org/wiki/Lucy_(Australopithecus) ; https://www.nhm.ac.uk/discover/australopithecus-afarensis-lucy-species.html	date found in both sources
+11	2027-11-07	finished	Clocks go back, already in days.js; sunset 16:43	notes.js or days.js	
+11	2027-11-11	holiday	Veterans Day. Wilfred Owen	notes.js or days.js	
+11	2027-11-13	sky	Full moon, 19:26	US Naval Observatory 2027	time in Seattle
+11	2027-11-25	holiday	Thanksgiving. Food, no gratitude prompt	notes.js or days.js	
+11	2027-11-26	finished	Already in days.js	notes.js or days.js	
+11		source	Wilfred Owen, Poems. First World War	https://www.gutenberg.org/ebooks/1034	located
+11		source	Iglulik Inuit speakers (Rasmussen). Arctic	https://archive.org/details/intellectualcult00rasm_1	on disk
+11		source	Bede, the sparrow in the hall. England, 8th c.	https://www.gutenberg.org/ebooks/38326	located
+11		source	Seneca, Epistles or dialogues. Rome	https://www.gutenberg.org/ebooks/64576	on disk
+11		source	Herodotus I. Greece	https://www.gutenberg.org/ebooks/2707	located
+11		source	Kashmiri proverbs (Knowles). Kashmir	https://archive.org/details/dictionaryofkash00knowrich	on disk
+11		source	Chinese proverbs (A. H. Smith 1914). China	https://archive.org/details/proverbscommonsa00smitrich	located
+11		source	Unamuno, other passages. Spain	https://www.gutenberg.org/ebooks/71260	on disk
+11		source	Virginia Woolf, other essays. England, woman	https://www.gutenberg.org/ebooks/64457	on disk
+11		source	Sojourner Truth, Narrative. US, woman	https://www.gutenberg.org/ebooks/1674	located
+11		source	Montaigne, second batch. France	https://www.gutenberg.org/ebooks/3600	located
+11		source	Buddhist suttas (Sacred Books of the East). India	https://www.gutenberg.org/ebooks/12894	on disk
+11		source	Plutarch. Greece		to locate
+11		source	Emily Dickinson, second batch. US, woman	https://www.gutenberg.org/ebooks/12242	located
+11		reserve quote	The greatest peril of life lies in the fact that human food consists entirely of souls.	Ivaluardjuk, Iglulik Inuit, Worster p. 56, page image seen. Thanksgiving week	87 characters
+11		reserve quote	He himself dances to his own playing.	Kashmiri, Knowles p. 156, page image seen	37 characters
+11		reserve quote	Three live ones that put away dead things: … a wood shedding its leaves …	Triads of Ireland, Meyer. pg31672. Exception: the book itself belongs to September	73 characters
+11		spare question	Who cooked the last meal you ate?		33
+11		spare question	What do you remember about the house you grew up in?		52
+11		spare question	How dark was it when you got up?		32
+11		spare question	Who do you miss?		16
+11		spare question	What were you wrong about this year?		36
+11		spare question	What would you like to be asked at dinner?		42
+11		spare question	What was the weather doing when you went out?		45
+11		spare question	What do you want people to do at your funeral?		46
+11		spare question	What did you hear through the wall or the window?		49
+11		spare question	Which old photo do you go back to?		34
+12	2027-12-01	fact	Rosa Parks stays in her seat (December 1, 1955)	https://en.wikipedia.org/wiki/Rosa_Parks ; https://www.archives.gov/education/lessons/rosa-parks	date found in both sources
+12	2027-12-10	fact	The Universal Declaration is adopted (10 December 1948)	https://en.wikipedia.org/wiki/Universal_Declaration_of_Human_Rights ; https://www.un.org/en/about-us/udhr/history-of-the-declaration	date found in both sources
+12	2027-12-24	fact	Earthrise is photographed from lunar orbit (December 24, 1968)	https://en.wikipedia.org/wiki/Earthrise ; https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo8info.html	date found in both sources
+12	2027-12-30	fact	Samoa skips this day altogether (30 December 2011)	https://en.wikipedia.org/wiki/International_Date_Line ; https://www.bbc.com/news/world-asia-16351377	date found in both sources
+12	2027-12-13	sky	Full moon, 08:09	US Naval Observatory 2027	time in Seattle
+12	2027-12-21	sky	Winter solstice, 18:42; sunset 16:20. Deserves a page	US Naval Observatory 2027	time in Seattle
+12	2027-12-25	finished	Christmas, already in days.js	notes.js or days.js	
+12	2027-12-31	day	Leopardi's almanac seller	notes.js or days.js	
+12		source	Leopardi, the almanac seller. Italy	https://www.gutenberg.org/ebooks/52356	on disk
+12		source	Wollstonecraft, Letters from Sweden. woman, travel, winter	https://www.gutenberg.org/ebooks/3529	located
+12		source	Tolstoy, A Confession. Russia		to locate
+12		source	Nietzsche, Human, All Too Human. Germany	https://www.gutenberg.org/ebooks/38145	on disk
+12		source	Rilke or Kafka, own translation. Prague		to locate
+12		source	Arctic: Across Arctic America. Inuit and Greenland	https://archive.org/details/acrossarcticamer006641mbp	on disk
+12		source	Women and anonymous poets in Waley, second batch. China, women	https://www.gutenberg.org/ebooks/42290	located
+12		source	Marcus Aurelius, second batch. Rome	https://www.gutenberg.org/ebooks/2680	on disk
+12		source	Thoreau, second batch. US	https://www.gutenberg.org/ebooks/205	on disk
+12		source	Tagore, second batch. Bengal	https://www.gutenberg.org/ebooks/6524	on disk
+12		source	George Eliot, second batch. England, woman	https://www.gutenberg.org/ebooks/145	located
+12		source	Ruth, Jonah and Proverbs, King James. Hebrew Bible	https://www.gutenberg.org/ebooks/10	on disk
+12		source	Turkish proverbs, second batch. Ottoman	https://archive.org/details/turkishproverbs00provgoog	on disk
+12		source	Swahili or Yoruba, second batch. Africa	https://archive.org/details/swahilitalesasto00stee	located
+12		reserve quote	Which of the twenty should you wish the New Year to be like?	Leopardi, Almanac Seller. pg52356	60 characters
+12		reserve quote	And yet life is a fine thing, is it not?	Leopardi, same, with the answer. For December 31. pg52356	40 characters
+12		reserve quote	Our shortcomings are the eyes with which we see the ideal.	Nietzsche, Human, All Too Human II. pg37841	58 characters
+12		reserve quote	Every fish that escapes appears larger	Turkish, Venice 1880. Page image needed for the end of the line	38 characters
+12		spare question	What will you remember about this year?		39
+12		spare question	Who did you meet this year that you hope to keep?		49
+12		spare question	What did you watch this week?		29
+12		spare question	Which tradition would you happily drop?		39
+12		spare question	What was the hardest day of this year?		38
+12		spare question	What did you give away this month?		34
+12		spare question	What still isn’t done?		22
+12		spare question	What will be different by next December?		40
+12		spare question	Where did you spend the shortest day?		37
+12		spare question	What did gas, coffee and a movie cost this year?		48

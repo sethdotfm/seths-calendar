@@ -1,0 +1,272 @@
+abyss|A deep zoom into the Mandelbrot set|Mandelbrot set, distance estimation
+agateSlab|Bands of noise, cut like agate|Fractal noise, shaded in GLSL
+agate|Bands like agate, made from noise|Fractal noise, shaded in GLSL
+almanac|A year of Seattle daylight, plotted|Fractal noise, shaded in GLSL
+aperture|Light traced through pierced walls|Procedural geometry, GLSL
+apparatus|Instruments modeled from simple solids|Ray marching, signed distance fields
+archive|A library repeated without end|Ray marching, signed distance fields
+armillary|Rings within rings, and their shadows|Ray marching, signed distance fields
+attractorSmoke|A strange attractor, drawn like smoke|Strange attractor, point density
+attractor|One short equation, millions of steps|Strange attractor, point density
+aurora|Curtains of noise over eroded peaks|Droplet erosion, ray-marched heightfield
+badlands|Clay hills cut by simulated rain|Droplet erosion, ray-marched heightfield
+barrel|Inside the barrel of a breaking wave|Fractal noise, shaded in GLSL
+beams|Light traced through haze|Ray marching, signed distance fields
+berg|An iceberg carved from noise|Ray marching, signed distance fields
+billows|Two streams sliding past each other|Navier–Stokes fluid simulation
+blackHoleNear|A black hole bending the light around it|Schwarzschild light paths, ray traced
+blackHole|Light traced through curved space|Schwarzschild light paths, ray traced
+bluehour|Ridge behind ridge, paler with distance|Fractal noise, shaded in GLSL
+bolt|A spark finding the easiest path|Droplet erosion, ray-marched heightfield
+braids|A braided river, seen from high above|Fractal noise, shaded in GLSL
+brush|Brush strokes, drawn bristle by bristle|Bristle simulation, GLSL
+burin|Solid shapes, shaded with engraved lines|Procedural geometry, GLSL
+caldera|A volcano, worn down by simulated rain|Droplet erosion, ray-marched heightfield
+cascade|A line that forks and forks into chaos|Bifurcation diagram, point density
+cathedralNave|Stone vaults, light and weather, traced|Ray marching, signed distance fields
+cathedral|One room, folded eight times|Folded fractal, ray marched
+causticsLens|300,000 slivers of bent light|Caustics from 300,000 light slivers
+caustics|Overlapping waves, drawn as light|Domain-warped waves, GLSL
+chladniSand|Sand on a singing plate, lit from the side|Chladni standing waves
+chladni|Sand gathering on a vibrating plate|Chladni standing waves
+citadel|A box folded into itself, seen from within|Folded fractal, ray marched
+clockwork|Gears the size of buildings|Ray marching, signed distance fields
+clothfall|Simulated cloth, draped in folds|Verlet cloth simulation
+colonnadePiazza|Arches, columns and one traced sun|Ray marching, signed distance fields
+colonnade|Arches repeated over a calculated sea|Ray marching, signed distance fields
+columnsBasalt|Basalt columns, grown and broken by code|Ray marching, signed distance fields
+columns|A field of blocks at different heights|Ray marching, signed distance fields
+cometGrand|A comet’s tail of 170,000 dust grains|Particle simulation, radiation pressure
+comet|A comet over eroded mountains|Droplet erosion, ray-marched heightfield
+conformal|A grid bent without changing its angles|Complex conformal mapping
+corona|An aurora folded from ribbons of light|Fractal noise, shaded in GLSL
+creased|A sheet of paper, creased and folded|Ray marching, signed distance fields
+crown|A drop of milk, stopped mid-splash|Ray marching, signed distance fields
+crumple|A crumpled sheet, lit from the side|Fractal noise, shaded in GLSL
+crystalBeams|Crystals grown from simple solids|Procedural geometry, GLSL
+crystal|A mountain range, folded six ways|Droplet erosion, ray-marched heightfield
+curlicue|One sum, drawn as an endless wire|Quadratic exponential sum
+cutSheets|Layers of cut paper, stacked and lit|Procedural geometry, GLSL
+delta|Rivers carving land by simulation|Hydraulic erosion, flow routing
+dew|Dewdrops bending the lines behind them|Circle packing and refraction
+dialStone|A sundial built as a huge stone bowl|Ray marching, signed distance fields
+dial|Hour lines of a sundial for Seattle|Gnomonic projection, 47.6° north
+discharge|Sparks finding the easiest path|Least-resistance path growth
+discsRelief|One picture, cut into rings and turned|Procedural geometry, GLSL
+discs|A mountain view, cut into turned rings|Droplet erosion, remapped in GLSL
+dishes|Radio telescopes modeled in code|Ray marching, signed distance fields
+doorAjar|A doorway standing in the dunes|Ray marching, signed distance fields
+door|A doorway standing in the sea|Ray marching, signed distance fields
+drape|A strange attractor, seen very close|Strange attractor, point density
+dyson|Paths of eigenvalues that never cross|Eigenvalues of random matrices
+eclipseDoor|A doorway, with an eclipse behind it|Ray marching, signed distance fields
+eclipse|Totality over a simulated range|Droplet erosion, ray-marched heightfield
+engrave|Eroded mountains, engraved line by line|Droplet erosion, ray-marched heightfield
+ergs|Sand dunes shaped by formula|Ray-marched heightfield, fractal noise
+falls|A waterfall in a long exposure|Particle streaks, long exposure
+farside|An airless world, cratered at random|Ray-marched heightfield, fractal noise
+ferroField|Iron filings around hidden magnets|Magnetic field lines
+ferro|Magnetic liquid, raised into spikes|Ray marching, signed distance fields
+field|Iron filings around hidden magnets|Magnetic field lines
+flip|A map of how double pendulums end up|Double pendulum, integrated per pixel
+flooded|Built rooms, filled with still water|Ray marching, signed distance fields
+flowGarden|Raked gravel flowing around a stone|Potential flow around obstacles
+flow|Grains combed by an invisible wind|Line integral convolution
+fogsea|Mountain tops above a sea of fog|Droplet erosion, ray-marched heightfield
+foldRama|A landscape bent up over your head|Procedural geometry, GLSL
+fold|Two mountain valleys, one upside down|Droplet erosion, ray-marched heightfield
+fresnel|Light spreading past small shapes|Fresnel diffraction
+frost|Frost ferns, grown branch by branch|Branching growth simulation
+galaxyTides|Clouds of stars and dust in a galaxy|Restricted three-body simulation
+galaxy|A spiral of stars and dust, by formula|Fractal noise, shaded in GLSL
+gatesDrift|A row of gates and their long shadows|Ray marching, signed distance fields
+gates|Gates that turn as they recede|Ray marching, signed distance fields
+ghost|Paths of points escaping the Mandelbrot set|Buddhabrot (escaping orbits, summed)
+giantSun|A figure before a huge sun on water|Procedural waves, GLSL
+glacier|Ice and crevasses shaped by noise|Ray-marched heightfield, fractal noise
+glassLight|Light patterns cast through wavy glass|Refraction and caustics
+globePeel|A hollow globe with a lamp inside|Ray marching, signed distance fields
+globe|A globe drawn in wavy contour lines|Fractal noise, shaded in GLSL
+gorge|A river canyon carved by formula|Ray-marched heightfield, fractal noise
+grotto|Packed spheres, turned into a cave|Sphere-inversion fractal, ray marched
+guilloche|Guilloché: the wavy lines on banknotes|Procedural geometry, GLSL
+gyroid|One endless surface, with no edges|Triply periodic surface, ray marched
+helix|A spiral staircase from an odd angle|Ray marching, signed distance fields
+hiddenForm|Stripes projected onto a hidden shape|Ray marching, signed distance fields
+hopfThreads|Circles, every pair of them linked|Hopf fibration, ray marched
+hourglass|Glass, sand and time, modeled in code|Ray marching, signed distance fields
+hours|One mountain, each strip an hour later|Droplet erosion, ray-marched heightfield
+hyperbolic|Tiles in a space that curves away|Hyperbolic tiling
+iceFloes|Broken sea ice, seen from the air|Voronoi cells and fractal noise
+ice|Cracks in ice, layered from noise|Fractal noise, shaded in GLSL
+indra|Circles reflected in circles, forever|Limit set of Möbius maps
+inkPlume|Ink carried by a simulated current|Fractal noise, shaded in GLSL
+inkfall|Ink falling through simulated water|Folded sheet in a turbulent wind
+ink|Noise warped by more noise, like ink|Domain-warped fractal noise
+irisBlades|Overlapping blades, modeled and lit|Procedural geometry, GLSL
+iris|Overlapping blades, drawn by formula|Procedural geometry, GLSL
+jantar|Imagined instruments for measuring the sun|Ray marching, signed distance fields
+jovian|A gas giant’s clouds, simulated|Navier–Stokes fluid simulation
+juliaRelief|A Julia set, given depth and light|Julia set, distance estimation
+julia|A Julia set, lit as a landscape|Julia set, distance estimation
+karst|Limestone towers raised from noise|Ray-marched heightfield, fractal noise
+knotShadow|A torus knot standing in the sea|Ray marching, signed distance fields
+knot|Two strands that never meet|Ray marching, signed distance fields
+lace|The roots of thousands of polynomials|Roots of ±1 polynomials
+lake|Eroded peaks and their reflection|Droplet erosion, ray-marched heightfield
+lantern|Light traced through a pierced lamp|Ray marching, signed distance fields
+lava|Lava crust, folded by simulated flow|Navier–Stokes fluid simulation
+lens|A glass ball bending the rock behind it|Fractal noise, shaded in GLSL
+levitation|Stones modeled without gravity|Ray marching, signed distance fields
+lightRoom|An empty room and one source of light|Ray marching, signed distance fields
+lightWand|A lamp swung in the dark, long exposure|Procedural geometry, GLSL
+lodestone|A pendulum choosing between magnets|Magnetic pendulum, integrated per pixel
+maquette|A paper city, built by code|Ray marching, signed distance fields
+megalith|Giant forms modeled in fog|Ray marching, signed distance fields
+melt|A mountain, its pixels sorted by light|Droplet erosion, ray-marched heightfield
+mercuryFerro|Liquid metal with a mirror finish|Ray marching, signed distance fields
+mercuryTide|Order in silver, chaos in black|Lyapunov exponents
+mercury|Liquid metal over a calculated sea|Ray marching, signed distance fields
+mesa|Desert rock shaped by noise|Ray-marched heightfield, fractal noise
+micrograph|An invented specimen, seen up close|Procedural geometry, GLSL
+mirage|Mirrors standing in an empty landscape|Ray marching, signed distance fields
+mirrorDrawing|A drawing only a mirror can read|Procedural geometry, GLSL
+moireGauze|Fine screens, laid over each other|Moiré interference
+moire|Two sets of lines, slightly misaligned|Moiré interference
+monolith|One great rock, shaped by noise|Ray-marched heightfield, fractal noise
+moonlet|The Mandelbulb, seen as a moon|Mandelbulb, ray marched
+moonrise|The moon rising over eroded peaks|Droplet erosion, ray-marched heightfield
+moraine|A glacier carrying lines of rock|Navier–Stokes fluid simulation
+nestShaft|Nested polygons, each turned a little|Procedural geometry, GLSL
+nest|One shape, turned inside itself|Procedural geometry, GLSL
+nightwheel|Star trails in a long exposure|Fractal noise, shaded in GLSL
+noons|A year of noons over simulated peaks|Droplet erosion, ray-marched heightfield
+obelisk|Tall stone arches on dark sand|Ray marching, signed distance fields
+observatory|A telescope dome under invented stars|Ray marching, signed distance fields
+opFold|Stripes bent into space|Procedural geometry, GLSL
+opart|A grid pushed out of shape|Procedural geometry, GLSL
+openCubes|Open cubes, turned and repeated|Ray marching, signed distance fields
+orbsSalt|Spheres on open ground, traced|Procedural geometry, GLSL
+orbs|A sphere floating over the sea|Ray marching, signed distance fields
+orreryBrass|A model solar system, built in code|Ray marching, signed distance fields
+orrery|Orbits drawn from above|Procedural geometry, GLSL
+oxbow|All the old courses of one winding river|River meander simulation
+packIce|Sea ice, cracked, drifted and refrozen|Voronoi cells and fractal noise
+packed|Circles packed until nothing fits|Random circle packing
+panel|Close-up of a gadget that doesn’t exist|Ray marching, signed distance fields
+papercutDeep|A deep hole through layers of cut paper|Procedural geometry, GLSL
+papercut|A contour map, cut in paper|Droplet erosion, remapped in GLSL
+peaks|Mountains eroded by simulated rain|Droplet erosion, ray-marched heightfield
+pendulumLight|A swinging lamp in a long exposure|Damped pendulum, long exposure
+pendulums|A room of pendulums, stopped at once|Ray marching, signed distance fields
+pendulum|A swinging pen, slowly coming to rest|Damped harmonograph
+phasesLapse|An eclipse or moonrise, shot in stages|Procedural geometry, GLSL
+phases|The moon's phases, calculated|Fractal noise, shaded in GLSL
+photoelastic|Stress, seen in polarized light|Stress field, photoelastic fringes
+photogram|Shadows of objects that never existed|Procedural geometry, GLSL
+phylloField|Planted at the sunflower's angle|Phyllotaxis at the golden angle
+phyllo|The sunflower's angle, repeated|Phyllotaxis at the golden angle
+pines|Conifers scattered by chance|Ray-marched heightfield, fractal noise
+plumage|Simple rules, repeated into feathers|Iterated function system
+plumes|Heavy fluid sinking into lighter fluid|Navier–Stokes fluid simulation
+poster|A poster of plain shapes and stripes|Procedural geometry, GLSL
+pushed|A painted plane, pushed out of shape|Procedural geometry, GLSL
+quasiCity|A city on a grid that never repeats|Quasiperiodic tiling, de Bruijn grid
+quicksilver|Liquid metal, modeled and lit|Domain-warped relief, reflected sky
+radiograph|X-rays of invented shells and flowers|Thin surfaces, summed like an X-ray
+rainpond|Raindrop rings spreading on a pond|Circular wave interference
+rayBench|Rays traced through prisms and mirrors|2D ray tracing, Snell’s law
+reededNight|A scene bent by ribbed glass|Procedural geometry, GLSL
+reeded|Eroded peaks behind ribbed glass|Droplet erosion, ray-marched heightfield
+refraction|Light bent by a wavy surface|Refraction and caustics
+relic|A shape folded out of itself|Folded fractal, ray marched
+ridgeThreads|A landscape drawn as a stack of lines|Procedural geometry, GLSL
+ridgelines|A mountain, drawn one line at a time|Droplet erosion, remapped in GLSL
+ringed|A ringed planet, drawn by formula|Fractal noise, shaded in GLSL
+ring|A Möbius band standing in the sea|Ray marching, signed distance fields
+ripples|Several stones thrown at once|Circular wave interference
+rollers|Open ocean, summed from many waves|Ray-marched heightfield, fractal noise
+rolling|Spinning shapes, scanned a line at a time|Slit-scan (rolling shutter) rendering
+rowsHours|One sea, each strip a later hour|Procedural geometry, GLSL
+rows|A mountain range, shifted in strips|Droplet erosion, remapped in GLSL
+saddles|Saddle surfaces joined in a chain|Scherk–Collins surface, ray marched
+saltpan|A dry salt flat, cracked into plates|Ray-marched heightfield, fractal noise
+saturnFlyby|A ringed planet seen from close by|Fractal noise, shaded in GLSL
+schlieren|Moving air, made visible|Simulated airflow, schlieren optics
+scope|Sound, drawn like an oscilloscope|Oscilloscope trace, synthesized signal
+screenprint|Solid shapes, printed as dots and lines|Halftone screens, GLSL
+screens|Screens in front of screens|Procedural geometry, GLSL
+seaStack|Sea rocks in a long exposure|Ray marching, signed distance fields
+selfClock|A picture that contains itself|Droste effect, log-polar mapping
+shadowPlay|Shadows of things outside the frame|Ray marching, signed distance fields
+shadowRoom|Shadows thrown by pierced shapes|Procedural geometry, GLSL
+shaftHall|A concrete hall and one shaft of light|Ray marching, signed distance fields
+shafts|Light through a hole in the weather|Fractal noise, shaded in GLSL
+shardsPane|Broken planes, divided at random|Procedural geometry, GLSL
+shards|A mountain range in broken glass|Droplet erosion, remapped in GLSL
+shorebreak|Foam sliding over black sand, by formula|Fractal noise, shaded in GLSL
+silk|Folds of cloth, made from noise|Fractal noise, shaded in GLSL
+silt|Braided rivers, seen from the air|Domain-warped flow noise
+slabsSerra|Heavy slabs, modeled and lit|Ray marching, signed distance fields
+slabs|Slabs standing in a calculated sea|Ray marching, signed distance fields
+slitGate|A corridor of light, scanned by a slit|Procedural geometry, GLSL
+slitScan|A corridor of light, scanned by a slit|Procedural geometry, GLSL
+slotBeam|A slot canyon and one beam of light|Ray marching, signed distance fields
+slot|Looking down a narrow slot canyon|Ray marching, signed distance fields
+smoke|One folded sheet, lit like smoke|Folded sheet in a turbulent wind
+snowfield|Smooth snow under a black sky|Ray-marched heightfield, fractal noise
+soapFilm|The swirling bands of a soap film|Thin-film interference
+soapfilm|A soap film, thinning as it drains|Fluid simulation, thin-film interference
+solarised|Solid forms, their tones reversed|Procedural geometry, GLSL
+sorted|Pixels sorted from dark to bright|Pixel sorting
+soundPrint|An invented sound, drawn as a spectrum|Synthesized spectrogram
+span|A bridge into fog, modeled in code|Ray marching, signed distance fields
+spherulite|Crystals grown from scattered seeds|Nucleated growth, crossed polarizers
+spiral|Rock layers wound into a spiral|Fractal noise, shaded in GLSL
+squall|Rain crossing an invented plain|Fractal noise, shaded in GLSL
+stairCity|A city of stairs and terraces|Procedural geometry, GLSL
+stairwellNoir|A staircase lit by a single lamp|Ray marching, signed distance fields
+stairwell|One stairwell, seen from above|Ray marching, signed distance fields
+station|A space station modeled in code|Ray marching, signed distance fields
+stepwell|Stairs folded into a pit|Ray marching, signed distance fields
+strata|Layers of rock, folded and faulted|Fractal noise, shaded in GLSL
+strike|Lightning, branching at random|Fractal branching
+strobe|A double pendulum under a strobe light|Simulated motion, strobe exposure
+strung|Straight threads that make a curve|Ruled surfaces, straight threads
+sumi|Ink floated on water, then combed|Mathematical marbling
+sunMirage|The sun, modeled in code|Fractal noise, shaded in GLSL
+sundial|A sundial, modeled and lit|Ray marching, signed distance fields
+swarm|One chaotic orbit, photographed up close|Strange attractor, depth of field
+swell|Heavy seas, summed from many waves|Layered ridged waves
+tempest|A storm cloud, grown from noise|Volumetric clouds, fractal noise
+terraces|Flooded terraces following the contours|Ray-marched heightfield, fractal noise
+threads|Thousands of threads combed by a wind|Streamlines in a vector field
+tideCloth|Seattle’s 2027 tides, drawn as a surface|Harmonic tide prediction
+tideland|Tidal creeks branching across a mudflat|Invasion percolation, flow routing
+tides|Calm and chaotic regions of one equation|Orbit averages of a chaotic map
+timber|Wood grain and tree rings, from noise|Fractal noise, shaded in GLSL
+tinyTower|A very small world, modeled in code|Procedural geometry, GLSL
+tiny|A landscape wrapped into a tiny planet|Droplet erosion, remapped in GLSL
+topoTerraces|Contour lines, cut into the ground|Procedural geometry, GLSL
+topo|Eroded hills, drawn in contours|Droplet erosion, remapped in GLSL
+torn|Torn paper, its edges made of noise|Fractal noise, shaded in GLSL
+totality|A total eclipse of the sun|Fractal noise, shaded in GLSL
+tracks|Particles curving through a magnetic field|Charged particles, magnetic field
+trails|Star trails over eroded peaks|Droplet erosion, ray-marched heightfield
+treerings|Tree rings, grown from noise|Fractal noise, shaded in GLSL
+tribar|A frame that cannot be built|Ray marching, signed distance fields
+truchetTubes|One tile of pipe, turned at random|Procedural geometry, GLSL
+truchet|One tile, turned at random|Truchet tiling
+tunnel|A tunnel modeled in code|Ray marching, signed distance fields
+turingDunes|A Turing pattern, lit like sand dunes|Reaction–diffusion, lit as terrain
+turing|Two chemicals, forming a pattern|Gray–Scott reaction–diffusion
+turned|Metal with turned and brushed finishes|Fractal noise, shaded in GLSL
+veil|One curve drawn many times, each shifted|Overlaid parametric curves
+wada|Light lost between mirrored spheres|Recursive reflections, ray traced
+watershed|Every point's easiest way downhill|Least-cost path tree
+weaveMacro|Cloth, woven thread by thread|Procedural geometry, GLSL
+weave|Two landscapes, woven into one|Droplet erosion, remapped in GLSL
+works|Towers and chimneys, modeled in code|Ray marching, signed distance fields
+wormhole|A hole in space, with a place inside|Ellis wormhole, ray traced
+woven|Bands passing over and under|Procedural geometry, GLSL
+xray|Petals of an equation, seen as an X-ray|Orbit traps, layered exposure

@@ -1271,7 +1271,7 @@ knotShadow_1221662 knotShadow 1221662 17944A remixa
 knotShadow_907475 knotShadow 907475 F78A0C remixa
 knotShadow_1326391 knotShadow 1326391 F78A0C remixa
 knotShadow_279101 knotShadow 279101 1259D6 remixa
-knotShadow_593288 knotShadow 593288 C8172B remixa
+knotShadow_593288 knotObsidian 593288 C8172B remixa
 knotShadow_1116933 knotShadow 1116933 1259D6 remixa
 knotShadow_1012204 knotShadow 1012204 C8172B remixa
 opFold_1294763 opFold 1294763 F78A0C remixa

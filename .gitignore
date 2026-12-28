@@ -1,7 +1,14 @@
-photos/adams/
 plates/*
 !plates/cover.png
 *.log
 *.tmp
 .DS_Store
 Thumbs.db
+photos/*/full/
+photos/*-originals/
+__pycache__/
+/words/*.md
+/previews/
+/fable.*
+/repeats.*
+*.part
