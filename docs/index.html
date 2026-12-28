@@ -76,6 +76,8 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100% }
 footer { position: relative; min-height: 100vh; min-height: 100lvh; display: grid; place-content: center; justify-items: center; gap: 28px; padding: 24px; text-align: center; background: var(--paper) url(site/paper.webp) 0 0 / 420px }
 footer strong { font-size: clamp(48px, 9vw, 156px); font-weight: 700; font-stretch: 75%; line-height: 1.08; letter-spacing: -.01em }
 footer strong em { font-style: normal; color: var(--accent) }
+footer button { all: unset; -webkit-tap-highlight-color: transparent } footer button:focus-visible { outline: 2px solid var(--accent); outline-offset: 8px }
+footer canvas { pointer-events: none } footer > :not(canvas) { position: relative }
 footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 32px; font-size: 20px }
 footer nav a { padding: 10px 0 }
 footer p { font-size: clamp(18px, 1.8vw, 26px); text-wrap: balance }
@@ -87,7 +89,7 @@ footer p { font-size: clamp(18px, 1.8vw, 26px); text-wrap: balance }
   <div class="sr"><h1>Seth’s Calendar 2027</h1><p>A leaf for every day, in the colors of winter, spring, summer and autumn. A diary on the back. It stands on your desk, with the sun’s path on both sides of the stand. The box has a place for every page and keeps the year, four seasons in order.</p></div>
   <canvas id="gl" role="img" aria-label="The calendar’s pages rolling off the pad, one from each season, then the last one turned over to its ruled diary side"></canvas>
   <div id="year" class="light" role="slider" tabindex="0" aria-label="Move through the calendar" aria-valuemin="1" aria-valuemax="12"><span class="rail"></span><span class="fill"></span><b></b><output></output></div>
-  <button id="sound" type="button" aria-pressed="true">Sound on</button>
+  <button id="sound" type="button" aria-pressed="false">Click for sound</button>
   <button id="hint" type="button">Scroll<i></i></button>
   <canvas id="move" role="img" aria-label="The calendar on its white desk stand, the back of the stand with a figure eight of colored dots, and a storage box shaped like a book, closed and then open"></canvas>
   <p class="say" aria-hidden="true" data-at="0" data-side="hero" style="--c:#f78a0c"><span><b>Seth’s</b></span> <span><b>Calendar</b></span></p>
@@ -119,11 +121,13 @@ footer p { font-size: clamp(18px, 1.8vw, 26px); text-wrap: balance }
 </main>
 
 <footer>
-  <strong>Happy new year<em>.</em></strong>
+  <canvas aria-hidden="true"></canvas>
+  <strong><button type="button">Happy new year<em>.</em></button></strong>
   <p>Made in Seattle, and timed to its sun and moon.</p>
   <nav><a href="https://seth.fm">seth.fm</a><a href="https://github.com/sethdotfm/seths-calendar">Make your own</a><a href="https://github.com/sethdotfm/seths-calendar/blob/main/CREDITS.md">Credits</a></nav>
 </footer>
 <script src="site/sound.js"></script>
+<script src="site/party.js"></script>
 <script src="site/site.js"></script>
 <script>document.documentElement.classList.remove('pending');</script>
 </body>

@@ -153,8 +153,11 @@ function words(s, t, box, now) {
 // One pulse draws the dots, eases off as it closes the figure, and goes on around it
 const FAST = 1 / 36, SLOW = 52 / 7000, RUN = 1200, EASE = 1700, pulse = s => { s -= 560; if (s < RUN) return s * FAST; const u = Math.min(s - RUN, EASE); return RUN * FAST + u * FAST + (SLOW - FAST) * u * u / EASE / 2 + Math.max(0, s - RUN - EASE) * SLOW; };
 const BORN = DOTS.map((_, j) => { let s = 560; while (pulse(s) < j) s += 2; return s - 250; }); // each dot starts to open just before the pulse reaches it
-const hush = document.getElementById('sound'), say = () => { hush.textContent = Marble.on ? 'Sound on' : 'Sound off'; hush.setAttribute('aria-pressed', Marble.on); }; hush.addEventListener('click', () => { Marble.toggle(); say(); }); say();
-let stopped = -1, beads = 0, was = 0, ready = false, dead = false, replay = false, arrive = -1e9;
+// Browsers allow sound only after a click, tap or key, so until then the button asks for one
+const hush = document.getElementById('sound'), say = () => { const s = !Marble.on ? 'Sound off' : Marble.live() ? 'Sound on' : matchMedia('(hover: hover)').matches ? 'Click for sound' : 'Tap for sound'; if (hush.textContent !== s) { hush.textContent = s; hush.setAttribute('aria-pressed', s === 'Sound on'); } };
+let asking = false; for (const e of ['pointerdown', 'keydown']) hush.addEventListener(e, () => { asking = / for /.test(hush.textContent); });
+hush.addEventListener('click', () => { if (!asking) Marble.toggle(); asking = false; say(); }); Marble.changed = say; Marble.wake(); say();
+let stopped = -1, moved = false, rung = 0, was = 0, ready = false, dead = false, replay = false, arrive = -1e9;
 
 function pages3d(t, now, join) {
   const hz = ramp(t, .04, .96), wide = W >= H * .85;
@@ -202,9 +205,11 @@ function frame(now) {
   if (pos > 2) replay = true; else if (replay && pos < .01) { replay = false; born = now; } // back at the start: the dots come in again
   if (w > .01 || glide || drag) still = now; hint.classList.toggle('on', now - Math.max(born, still) > 5000);
   // sounds follow what is on screen
-  const near = Math.round(pos); if (stopped < 0) stopped = near; else if (near !== stopped && Math.abs(pos - near) < .06) { stopped = near; Marble.stop(near); }
+  const near = Math.round(pos); if (stopped < 0) stopped = near; else if (Math.abs(pos - near) > .2) moved = true; else if ((moved || near !== stopped) && Math.abs(pos - near) < .06) { stopped = near; moved = false; Marble.stop(near); }
   Marble.roll(pos > .9 && pos < LAST ? Math.abs(pos - before) / Math.max(8, now - was) * 1000 : 0); was = now;
-  const bead = Math.min(52, Math.floor(pulse(now - born)) + 1); if (bead < beads) beads = 0; if (bead > beads) { if (pos < .5 && bead - beads < 4) Marble.bead(bead); beads = bead; }
+  // four slow notes over the opening. If sound was still locked, they come with the first click or tap instead
+  const age = now - born; if (age < 500) rung = 0;
+  if (pos > .5) rung = 4; else if (rung < 4 && Marble.live()) { if (!rung && age > 1500) { for (let k = 0; k < 4; k++) Marble.chime(k, k * .85); rung = 4; } else if (age > 600 + rung * 850) Marble.chime(rung++); }
   let moving = pos !== before; for (const i of [0, 1]) { const d = mouse[i] - tilt[i]; if (Math.abs(d) > 1e-4) { tilt[i] += d * .07; if (pos < 6.5) moving = true; } }
   if (moving || dirty || now - arrive < 1300 || now - born < 3500 || pos < 1) { dirty = false; draw(pos, now); }
 }
@@ -215,7 +220,7 @@ let glide = null, lastWheel = 0, lastSize = 0, settle = 0;
 const top = i => track.offsetTop + i * H, here = () => (scrollY - track.offsetTop) / H;
 const snap = on => { root.style.scrollSnapType = on ? '' : 'none'; }; // the browser's own snapping must not fight ours
 let later = 0; const foot = document.querySelector('footer'), reading = dir => foot.offsetHeight > innerHeight + 1 && scrollY >= top(LAST + 1) - 1 && (dir > 0 || scrollY > top(LAST + 1) + 1); // a footer taller than the window scrolls as usual
-function go(i) { if (dead) return; clearTimeout(later); later = 0; i = clamp(i, 0, LAST + 1); const from = scrollY, to = Math.min(top(i), root.scrollHeight - innerHeight); if (Math.abs(to - from) < 1) return snap(true); snap(false); glide = { from, to, i, t0: performance.now(), ms: (from < H * .9 && i > 0 ? 2300 : 1100) + 350 * Math.min(2, Math.abs(to - from) / H) }; }
+function go(i) { if (dead) return; clearTimeout(later); later = 0; i = clamp(i, 0, LAST + 1); const from = scrollY, to = Math.min(top(i), root.scrollHeight - innerHeight); if (Math.abs(to - from) < 1) return snap(true); snap(false); if (!glide || glide.i !== i) Marble.go(i); glide = { from, to, i, t0: performance.now(), ms: (from < H * .9 && i > 0 ? 2300 : 1100) + 350 * Math.min(2, Math.abs(to - from) / H) }; }
 function step(now) { if (!glide) return; const u = clamp((now - glide.t0) / glide.ms), e = u < .5 ? 4 * u * u * u : 1 - Math.pow(2 - 2 * u, 3) / 2; scrollTo(0, mix(glide.from, glide.to, e)); if (u === 1) { glide = null; snap(true); } }
 // A far jump skips what lies between: the old view dissolves into the new one
 const veil = document.createElement('canvas'); veil.className = 'veil'; stage.insertBefore(veil, says[0].el); const gv = veil.getContext('2d');
@@ -227,7 +232,7 @@ function jump(i) {
   else { draw(pos, now); gv.drawImage(cv, 0, 0); if (mv.style.visibility === 'visible') { gv.globalAlpha = +mv.style.opacity; gv.drawImage(mv, 0, 0); gv.globalAlpha = 1; }
     for (const { el } of says) if (el.style.visibility === 'visible') { const g = el.cloneNode(true); g.setAttribute('aria-hidden', 'true'); stage.append(g); g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'ease-out', fill: 'forwards' }).onfinish = () => g.remove(); } }
   veil.getAnimations().forEach(a => a.cancel()); veil.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 650, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' });
-  scrollTo(0, top(stop)); pos = stop; replay = false; arrive = now; if (!stop) born = now; draw(pos, now); dirty = true;
+  scrollTo(0, top(stop)); pos = stop; replay = false; arrive = now; moved = true; if (!stop) born = now; draw(pos, now); dirty = true;
   if (i > LAST) later = setTimeout(() => go(i), 500); else snap(true);
 }
 const next = dir => { const at = glide ? glide.i : here(); go(dir > 0 ? Math.floor(at + .02) + 1 : Math.ceil(at - .02) - 1); };
@@ -251,5 +256,5 @@ addEventListener('keydown', e => { if (dead || e.altKey || e.ctrlKey || e.metaKe
 addEventListener('resize', () => { if (dead || stage.clientWidth === W && stage.clientHeight === H && Math.min(devicePixelRatio || 1, 2) === dpr) return; const at = Math.round(here()); size(); if (!glide) scrollTo(0, top(at)); }); size();
 cv.addEventListener('webglcontextlost', e => { e.preventDefault(); dead = true; glide = null; clearTimeout(settle); clearTimeout(later); later = 0; snap(true); Marble.roll(0); root.classList.remove('live'); scrollTo(0, 0); }); // the plain pictures take over
 Promise.race([Promise.all([art.ready, pages[0].front.ready, document.fonts.load('700 40px Saira').catch(() => {})]), new Promise(r => setTimeout(r, 4000))]).then(() => { const now = performance.now(); size(); for (const t of [1.5, 5.4, 5.8, 0]) pages3d(t, now, 0); gl.finish(); ready = true; }); // draws every kind of turn once, unseen, so the first scroll doesn't stutter
-requestAnimationFrame(frame);
+requestAnimationFrame(frame); party(DOTS, COL);
 })();
