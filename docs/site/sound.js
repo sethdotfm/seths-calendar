@@ -24,6 +24,8 @@ const Marble = (() => {
     const hard = ctx.createBiquadFilter(); hard.type = 'lowpass'; hard.frequency.value = 5200; hard.connect(out); const near = ctx.createGain(); near.gain.value = .5; hard.connect(near); near.connect(room);
     const slide = ctx.createGain(), mid = ctx.createBiquadFilter(), hiss = ctx.createBufferSource(); slide.gain.value = 0; mid.type = 'bandpass'; mid.frequency.value = 620; mid.Q.value = .8; hiss.loop = true;
     hiss.buffer = noise(ctx, 2, (d, r) => { for (let i = 0; i < d.length; i++) d[i] = (rnd() * 2 - 1) * (.75 + .25 * Math.sin(i / r * 6.283 * 11)); }); hiss.connect(mid); mid.connect(slide); slide.connect(hard); hiss.start();
+    // a soft pencil on paper: a dry whisper, a little brighter when it presses
+    const pencil = ctx.createGain(), lead = ctx.createBiquadFilter(); pencil.gain.value = 0; lead.type = 'bandpass'; lead.frequency.value = 2200; lead.Q.value = .7; hiss.connect(lead); lead.connect(pencil); pencil.connect(hard);
     // the whole stand gliding off on felt feet: low and round, moving left and falling as it goes
     const glide = ctx.createGain(), felt = ctx.createBiquadFilter(), felt2 = ctx.createBiquadFilter(), side = ctx.createStereoPanner ? ctx.createStereoPanner() : ctx.createGain(); glide.gain.value = 0; for (const q of [felt, felt2]) { q.type = 'lowpass'; q.frequency.value = 420; q.Q.value = .9; }
     hiss.connect(felt); felt.connect(felt2); felt2.connect(glide); glide.connect(side); side.connect(out); side.connect(near);
@@ -42,9 +44,9 @@ const Marble = (() => {
       down(t) { ring(t, 138, .13, .14); ring(t, 365, .05, .08); puff(t, 1000, .09, .03); ring(t + .075, 150, .045, .1); ring(t + .075, 420, .016, .05); }, // set down on the desk, with a small second touch
       lift(t) { puff(t, 780, .06, .12, .8, .03); ring(t, 300, .02, .06); } };
     const tape = () => { const g = ctx.createGain(); g.connect(soft); g.connect(hall); return g; }; // so that a whole tune can be faded out
-    return { knock, roll, bell, tape, out, slide, TOUCH, glide, felt, felt2, side };
+    return { knock, roll, bell, tape, out, slide, TOUCH, glide, felt, felt2, side, pencil, lead };
   }
-  let ctx = null, b = null, on = true, last = 0, slid = 0, gone = 0; const recent = {}; try { on = localStorage.getItem('sound') !== 'off'; } catch {}
+  let ctx = null, b = null, on = true, last = 0, slid = 0, gone = 0, wrote = 0; const recent = {}; try { on = localStorage.getItem('sound') !== 'off'; } catch {}
   const live = () => on && ctx && ctx.state === 'running';
   function wake() { if (!on) return; if (!ctx) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return; ctx = new A(); b = bench(ctx); ctx.onstatechange = () => api.changed(); } if (ctx.state !== 'running') ctx.resume().catch(() => {}); }
   // The first click both unlocks the sound and asks for one, so a sound waits a moment for the unlocking.
@@ -60,6 +62,7 @@ const Marble = (() => {
     chime(k, wait = 0) { if (live()) { b.bell(CHIME[k], .06, ctx.currentTime + .02 + wait); if (k === 3) b.bell(CHIME[0] / 2, .05, ctx.currentTime + .02 + wait); } }, // one note a season
     touch(k) { if (!live() || ctx.currentTime - (recent[k] ?? -9) < .16) return; recent[k] = ctx.currentTime; b.TOUCH[k](ctx.currentTime + .012); }, // the stand and box
     glide(v, x) { if (!live()) return; v = Math.min(.32, v); if (!v && !gone) return; gone = v; const t = ctx.currentTime; b.glide.gain.setTargetAtTime(v, t, v ? .05 : .12); if (v) { for (const q of [b.felt, b.felt2]) q.frequency.setTargetAtTime(460 - 230 * x, t, .05); if (b.side.pan) b.side.pan.setTargetAtTime(-.85 * x, t, .05); } }, // x: how far it has gone, 0 to 1
+    write(v) { if (!live() || v === wrote) return; wrote = v; const t = ctx.currentTime; b.pencil.gain.setTargetAtTime(v * .018, t, v ? .014 : .02); if (v) b.lead.frequency.setTargetAtTime(1900 + 800 * v, t, .02); }, // how hard the pencil presses, 0 to 1
     slide(v) { if (!live()) return; v = Math.min(.05, v); if (Math.abs(v - slid) > .0008 || !v && slid) { slid = v; b.slide.gain.setTargetAtTime(v, ctx.currentTime, v ? .04 : .07); } },
     roll(v) { if (!live()) return; v = Math.min(.055, v * .028); if (Math.abs(v - last) > .001 || !v && last) { last = v; b.roll.gain.setTargetAtTime(v, ctx.currentTime, v ? .06 : .1); } } };
   return api;

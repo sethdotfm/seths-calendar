@@ -28,7 +28,7 @@ void main() {
 const FS = `#version 300 es
 precision highp float;
 in vec2 p, q; in vec3 nor; out vec4 c;
-uniform sampler2D front, back, art, paper; uniform vec4 desk; uniform float room, wall[7], dim; uniform vec3 color; uniform vec4 artRect; uniform vec2 N; uniform float S, R, under, mode, blank;
+uniform sampler2D front, back, art, paper; uniform vec4 desk; uniform float room, wall[7], dim; uniform vec3 color; uniform vec4 artRect; uniform vec2 N; uniform float S, R, under, mode, blank, pen; uniform highp sampler2D ink;
 void main() {
   if (mode > 2.5) { // the studio backdrop, fitted to the rendered frames so the two meet without a seam
     vec2 u = clamp(q * desk.xy + desk.zw, 0., 1.); float l = wall[0] + wall[1] * u.x + wall[2] * u.y + wall[3] * u.x * u.x + wall[4] * u.x * u.y + wall[5] * u.y * u.y + wall[6] * pow(u.y, 6.);
@@ -44,7 +44,9 @@ void main() {
   vec2 uv = p / vec2(148., 210.); vec3 t = vec3(1.);
   if (blank < .5) {
     if (face) { t = texture(front, uv).rgb; vec2 u = (p - artRect.xy) / artRect.zw; if (artRect.z > 0. && u.x > 0. && u.y > 0. && u.x < 1. && u.y < 1.) t = texture(art, u).rgb; }
-    else t = texture(back, vec2(1. - uv.x, uv.y)).rgb;
+    else { vec2 b = vec2(1. - uv.x, uv.y); t = texture(back, b).rgb;
+      if (pen > 0.) { vec2 g = texelFetch(ink, ivec2(b * vec2(textureSize(ink, 0))), 0).gb * 255.; // red: the pencil. Green and blue: when the pen got there
+        t = mix(t, vec3(.155, .155, .18), .84 * texture(ink, b).r * smoothstep(0., .0012, pen * 1.0015 - (g.x * 256. + g.y) / 65535.)); } }
   }
   float s = face ? dot(n, L) : dot(-n, L);
   float shade = .985 + .42 * (s - L.z) * (s < L.z ? 1. : .25);
@@ -66,7 +68,7 @@ gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEM
 const at = gl.getAttribLocation(P, 'a'); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
 const quad = V.length / 2, sheet = () => gl.drawElements(gl.TRIANGLES, I.length, gl.UNSIGNED_SHORT, 0), flat = () => gl.drawArrays(gl.TRIANGLE_STRIP, quad, 4);
 gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthFunc(gl.LEQUAL);
-gl.uniform1i(U.front, 0); gl.uniform1i(U.back, 1); gl.uniform1i(U.art, 2); gl.uniform1i(U.paper, 3); gl.uniform2f(U.N, ...N); gl.uniform1f(U.R, R);
+gl.uniform1i(U.front, 0); gl.uniform1i(U.back, 1); gl.uniform1i(U.art, 2); gl.uniform1i(U.paper, 3); gl.uniform1i(U.ink, 4); gl.uniform2f(U.N, ...N); gl.uniform1f(U.R, R);
 
 let dirty = true;
 const aniso = gl.getExtension('EXT_texture_filter_anisotropic');
@@ -80,6 +82,8 @@ function texture(src) {
 }
 const art = texture('cover-photo'), pages = LEAVES.map((n, i) => ({ front: texture(n), back: i && i < 5 ? texture(n + '-back') : null }));
 const paper = texture('paper'); paper.ready.then(() => { gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, paper); for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.REPEAT); gl.activeTexture(gl.TEXTURE0); });
+const PRESS = '74658857990689659504692966225626939500095799026403662264594659098699594094378002546607467253059556720068703539422522772074556293264622950024587756032474543762596995049687423859200766497353086394574422497208406555460007469074044567454992005745796609324962247992253322999454954992006630867675959255876024444622778226750027899440275345755928422647243565479994002549224975504926424499559296243804477500284477647964495042889577469296685655644200774506744493'; // the pencil's pressure as it writes, 0 when lifted, evenly spaced over the note
+let note = null, noted = false, pen = 0, rest = 0; // the handwriting on the diary side, and how much of it is written
 const blankBack = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, blankBack); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([255, 255, 255, 255])); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
 
 
@@ -210,6 +214,7 @@ const head = pulse(now - born), round = head % 52, gap = head < 48 ? Math.abs(j 
     gl.depthMask(true); };
   const leaf = (n, C, z, under) => { gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, pages[n].back || blankBack); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, art); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, pages[n].front);
     gl.uniform1f(U.mode, 0); gl.uniform1f(U.under, under); rect(0, 0, PW, PH); base(C, z, 0, 0, 0);
+    if (n === TURN && pen > 0) { gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, note); gl.activeTexture(gl.TEXTURE0); } gl.uniform1f(U.pen, n === TURN ? pen : 0);
     if (!n) gl.uniform4f(U.artRect, ART[0], ART[1], ART[2], ART[2]); sheet(); gl.uniform4f(U.artRect, 0, 0, 0, 0); if (!n) dots(C, z); };
   gl.uniform1f(U.dim, ramp(f, .03, .14)); if (i < LEAVES.length - 1) leaf(i + 1, 1e4, .4 * f, roll); // the shadow below grows as the leaf lifts
   leaf(i, f > 0 ? roll : 1e4, .4, -1e4);
@@ -217,7 +222,8 @@ const head = pulse(now - born), round = head % 52, gap = head < 48 ? Math.abs(j 
 }
 
 // Nothing starts until someone comes in by the button or the Enter key, which is also what lets the browser play sound
-let entered = false; const gate = document.getElementById('gate'), foot = document.querySelector('footer'); foot.inert = true; if (!Marble.on) $('small', gate).textContent = 'sound is off';
+let entered = false; const gate = document.getElementById('gate'), foot = document.querySelector('footer'); foot.inert = true; const sound = $('#with', gate), tell = () => sound.setAttribute('aria-checked', Marble.on); tell();
+sound.addEventListener('click', e => { e.stopPropagation(); Marble.toggle(); tell(); say(); });
 function enter() { if (entered) return; entered = true; foot.inert = false; root.classList.remove('gate'); if (document.activeElement) document.activeElement.blur(); Marble.wake(); say(); }
 gate.addEventListener('click', enter); addEventListener('keydown', e => { if (e.key === 'Enter' && !entered && !dead && !e.repeat) { e.preventDefault(); enter(); } });
 addEventListener('scroll', () => { if (!entered && !dead && scrollY) scrollTo(0, 0); });
@@ -230,7 +236,7 @@ function frame(now) {
   if (w > .01 || glide || drag) still = now; hint.classList.toggle('on', now - Math.max(born, still) > 5000);
   // sounds follow what is on screen
   const near = Math.round(pos); if (stopped < 0) stopped = near; else if (Math.abs(pos - near) > .2) moved = true; else if ((moved || near !== stopped) && Math.abs(pos - near) < .06) { stopped = near; moved = false; if (near < 1 || near > LAST) Marble.stop(near); } // the other stops ring with their words
-  const pace = Math.abs(pos - before) / Math.max(8, now - was) * 1000, solid = pos > 6.5 && frames[0]; was = now;
+  const pace = Math.abs(pos - before) / Math.max(8, now - was) * 1000, solid = pos > 6.5 && frames[0], took = now - was; was = now;
   Marble.roll(pos > .9 && pos < LAST && !solid ? pace : 0); // pages roll
   const f0 = reel(before), f1 = reel(pos); Marble.slide(solid && pos < LAST && f1 > 97.7 && f1 < 103 ? pace * .02 : 0); // the lid slides off
   Marble.glide(solid ? pace * .16 * ramp(f1, 72, 76) * (1 - ramp(f1, 81, 90)) : 0, clamp((f1 - 73) / 12)); // the stand leaves to the left, or comes back
@@ -238,6 +244,9 @@ function frame(now) {
   // four slow notes over the opening. If sound was still locked, they come with the first click or tap instead
   const age = now - born; if (age < 500) rung = 0;
   if (pos > .5) rung = 4; else if (rung < 4 && Marble.live()) { if (!rung && age > 1500) { for (let k = 0; k < 4; k++) Marble.chime(k, k * .85); rung = 4; } else if (age > 600 + rung * 850) Marble.chime(rung++); }
+  // the diary page is written once the headline is on, and is blank again for the next visit
+  if (pos > 1 && !note) { note = texture('1030-note'); note.ready.then(() => { noted = true; }); }
+  let press = 0; if (pos < 5.02 || pos > 6.5) pen = rest = 0; else if (noted && Math.abs(pos - 6) < .05 && pen < 1) { const dt = Math.min(250, took); rest += dt; if (rest > 900) { pen = Math.min(1, pen + dt / 11300); dirty = true; press = pen < 1 ? PRESS[Math.floor(pen * PRESS.length)] / 9 : 0; } } Marble.write(press);
   let moving = pos !== before; for (const i of [0, 1]) { const d = mouse[i] - tilt[i]; if (Math.abs(d) > 1e-4) { tilt[i] += d * .07; if (pos < 6.5) moving = true; } }
   if (moving || dirty || now - arrive < 1300 || now - born < 3500 || pos < 1) { dirty = false; draw(pos, now); }
 }

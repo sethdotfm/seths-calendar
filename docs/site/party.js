@@ -52,7 +52,7 @@ const party = (DOTS, COL) => {
     Marble.song(notes, LEAD, f => { hush = f; if (!playing) f(); }); requestAnimationFrame(draw);
   };
   let found = false; new IntersectionObserver(([e]) => foot.classList.toggle('nudge', !found && e.isIntersecting), { threshold: .9 }).observe(words); // hints that the words can be clicked
-  for (const e of ['animationstart', 'animationiteration']) text.addEventListener(e, () => { if (!playing) Marble.wink(); }); // each shake has its own small chime
+  let nags = 0; for (const e of ['animationstart', 'animationiteration']) text.addEventListener(e, () => { if (!playing && nags < 2 && Marble.live()) { nags++; Marble.wink(); } }); // the first two shakes chime, the rest are silent
   text.addEventListener('click', () => { found = true; foot.classList.remove('nudge'); play(); }); foot.querySelector('#again').addEventListener('click', play);
   addEventListener('resize', () => { if (playing) size(); });
 };
