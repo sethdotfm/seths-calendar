@@ -81,7 +81,7 @@ footer strong em { font-style: normal; color: #f78a0c }
 footer strong button { display: inline-block; cursor: pointer } footer.nudge strong button { animation: nudge 6s 2.5s infinite } /* a small shake now and then, until someone clicks */
 @keyframes nudge { 0%, 11%, 100% { transform: none } 1.5% { transform: rotate(-1.4deg) scale(1.015) } 3.5% { transform: rotate(1.2deg) scale(1.015) } 5.5% { transform: rotate(-.8deg) } 7.5% { transform: rotate(.5deg) } 9.5% { transform: rotate(-.2deg) } }
 footer button { all: unset; -webkit-tap-highlight-color: transparent } footer button:focus-visible { outline: 2px solid var(--accent); outline-offset: 8px }
-footer canvas { pointer-events: none } footer > :not(canvas) { position: relative }
+footer canvas { pointer-events: none } footer .night { opacity: 0; background: linear-gradient(#04050a, #0b0d16); transition: opacity 2.2s ease-in-out } footer.show .night { opacity: 1 } footer > :not(canvas) { position: relative }
 footer strong { transition: transform 1.4s cubic-bezier(.6, 0, .2, 1) } footer p, footer nav { transition: opacity .6s, visibility .6s } footer.show p, footer.show nav { opacity: 0; visibility: hidden }
 footer > #again { position: absolute; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 4vh); padding: 12px 16px; font-size: 18px; font-weight: 600; cursor: pointer; opacity: 0; visibility: hidden; transform: translate(-50%, 16px) }
 footer.again > #again { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: opacity .8s 1.2s, transform .8s 1.2s cubic-bezier(.2, .8, .2, 1), visibility 0s 1.2s }
