@@ -109,9 +109,11 @@ function around(f) { for (let i = 0; i < COUNT; i += PER) unpack(i); for (let d 
 function nearest(f) { for (let d = 0; d < COUNT; d++) { if (frames[f - d]) return f - d; if (frames[f + d]) return f + d; } return -1; }
 function movie(f) { // whole frame, with its edges stretched over whatever is left of the screen
   const n = nearest(f); if (n < 0) return false;
-  if (n !== shown) { shown = n; clear = 0; paint(frames[n]); } else if (n && n % PER === 0 && clear < 1) { // at rest on a stop: fade to a still with twice the detail, where the screen can show it
-    const big = sharp[n]; if (big === undefined) { sharp[n] = null; if (mv.width / SHEET[set].size[0] > 1.05 || mv.height / SHEET[set].size[1] > 1.05) { const im = new Image(), mine = sharp; im.src = `site/move/${set}${String(n).padStart(3, '0')}@2x.webp`; im.decode().then(() => { mine[n] = im; dirty = true; }, () => {}); } }
-    else if (big) { clear = Math.min(1, clear + .07); g2.globalAlpha = clear < 1 ? .16 : 1; paint(big); g2.globalAlpha = 1; dirty = true; } }
+  if (n !== shown) { shown = n; clear = 0; paint(frames[n]); if (n && n % PER === 0) dirty = true; if (sharp.n !== n) { if (sharp.im) sharp.im.close(); sharp = {}; } }
+  else if (n && n % PER === 0 && clear < 1) { // at rest on a stop: fade to a still with twice the detail, where the screen can show it
+    if (sharp.im) { clear = Math.min(1, clear + .07); g2.globalAlpha = clear < 1 ? .16 : 1; paint(sharp.im); g2.globalAlpha = 1; dirty = true; }
+    else if (!sharp.n && place(...SHEET[set].size, mv.width, mv.height).k > 1.15) { const mine = sharp = { n }; fetch(`site/move/${set}${String(n).padStart(3, '0')}@2x.webp`).then(q => q.ok ? q.blob() : null).then(b => b && createImageBitmap(b)).then(b => { if (!b) return; if (sharp !== mine) return b.close(); mine.im = b; dirty = true; }, () => {}); }
+  }
   return true;
 }
 function paint(im) {
