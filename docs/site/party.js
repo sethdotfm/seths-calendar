@@ -1,4 +1,4 @@
-// Click "Happy new year.": fireworks in the four season colors, and Auld Lang Syne on the marble synth.
+// Click "Happy new year.": Auld Lang Syne on the marble synth, with one firework for every note. Melody notes open as one ring, higher notes higher up; bass notes as two. The last note opens into the figure eight.
 const party = (DOTS, COL) => {
   // [half steps from G, beats]; the tune fits the same five notes as the rest of the page
   const D = -5, E = -3, G = 0, A = 2, B = 4, HD = 7, HE = 9;
@@ -8,28 +8,37 @@ const party = (DOTS, COL) => {
   const BASS = [-12, -17, -12, -7, -12, -17, -15, -12], BEAT = .56, LEAD = .8, BARS = 16, LAST = LEAD + (1 + (BARS - 1) * 4) * BEAT; // the last note lands here
   const foot = document.querySelector('footer'), text = foot.querySelector('button'), cv = foot.querySelector('canvas'), g = cv.getContext('2d');
   const ease = u => 1 - Math.pow(1 - Math.min(1, Math.max(0, u)), 3), pick = (a, b) => a + Math.random() * (b - a);
-  let shots = [], t0 = 0, playing = false, hush = null, W, H;
-  const size = () => { const k = Math.min(devicePixelRatio || 1, 2); W = foot.clientWidth; H = foot.clientHeight; cv.width = W * k; cv.height = H * k; g.setTransform(k, 0, 0, k, 0, 0); };
-  const shoot = at => { const c = Math.floor(pick(0, 4)); shots.push({ at, x: pick(.12, .88), y: pick(.14, .4), R: pick(.16, .26), turn: pick(0, 1), c, c2: (c + 1 + Math.floor(pick(0, 3))) % 4 }); };
+  let shots = [], t0 = 0, playing = false, hush = null, W, H, sky; const words = text.parentNode;
+  const size = () => { const k = Math.min(devicePixelRatio || 1, 2); W = foot.clientWidth; H = foot.clientHeight; const low = Math.max(24, H * .05); sky = H - words.offsetHeight - low; words.style.transform = `translateY(${H - low - words.offsetHeight - words.offsetTop}px)`; // the title waits below the show
+    cv.width = W * k; cv.height = H * k; g.setTransform(k, 0, 0, k, 0, 0); };
+  const shoot = at => { const c = Math.floor(pick(0, 4)); shots.push({ at, x: pick(.14, .86), y: pick(.24, .6), R: pick(.2, .27), turn: pick(0, 1), c, c2: (c + 1 + Math.floor(pick(0, 3))) % 4 }); };
+  const TINT = { [D]: 0, [E]: 0, [G]: 1, [A]: 1, [B]: 2, [HD]: 3, [HE]: 3 }, single = (at, n, d, i) => shots.push({ at, x: .1 + .8 * ((i * .382) % 1), y: .78 - (n - D) / (HE - D) * .62, R: .07 + .03 * d, turn: pick(0, 1), c: TINT[n] });
   const dot = (x, y, r, c) => { if (r <= 0) return; g.fillStyle = `rgb(${COL[c]})`; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
-  function stop() { playing = false; shots = []; hush && hush(); hush = null; g.clearRect(0, 0, W, H); }
+  function stop() { playing = false; shots = []; hush && hush(); hush = null; g.clearRect(0, 0, W, H); foot.classList.remove('show'); words.style.transform = ''; }
   function draw() {
     if (!playing) return; if (document.hidden || foot.getBoundingClientRect().top > innerHeight * .5) return stop();
     const t = (performance.now() - t0) / 1000, m = Math.min(W, H), r = Math.max(3, m * .0075); g.clearRect(0, 0, W, H);
     shots = shots.filter(s => t < s.at + 2.2);
-    for (const s of shots) { const u = t - s.at, x = s.x * W, y = s.y * H; if (u < -.75) continue;
+    for (const s of shots) { const u = t - s.at, x = s.x * W, y = s.y * sky; if (u < -.75) continue;
       if (u < 0) { const k = 1 + u / .75; for (let i = 0; i < 4; i++) dot(x, H + 20 - (H + 20 - y) * ease(k - i * .035), r * (1 - i * .22), s.c); continue; } // on the way up
       const go = 1 - Math.exp(-3.2 * u), fall = .05 * m * u * u, left = Math.sqrt(1 - u / 2.2);
-      for (const [n, k, c] of [[24, 1, s.c], [13, .55, s.c2]]) for (let i = 0; i < n; i++) { const a = (i / n + s.turn) * Math.PI * 2; dot(x + Math.cos(a) * s.R * m * k * go, y + Math.sin(a) * s.R * m * k * go + fall, r * left, c); } }
-    const f = t - LAST; // the last one opens into the figure eight from the cover, then goes out dot by dot
-    if (f > 0) { const go = ease(f / 1.4), s = H * 1.02; DOTS.forEach(([x, y, c], i) => dot(W / 2 + (x - .5) * s * go, H / 2 + (y - .5) * s * go, r * 1.15 * Math.min(1, f * 5) * (1 - ease((f - 5 - i * .045) / .5)), c)); }
-    if (f > 8.2) return stop(); requestAnimationFrame(draw);
+      for (const [n, k, c] of s.c2 === undefined ? [[16, 1, s.c]] : [[24, 1, s.c], [13, .55, s.c2]]) for (let i = 0; i < n; i++) { const a = (i / n + s.turn) * Math.PI * 2; dot(x + Math.cos(a) * s.R * m * k * go, y + Math.sin(a) * s.R * m * k * go + fall, r * left, c); } }
+    const f = t - LAST, cy = sky * .52, big = Math.min(sky * 1.42, W * 1.8); // the last note: one huge firework that opens into the figure eight, stays five seconds, and goes out dot by dot
+    if (f > -1.1 && f < 0) { const k = 1 + f / 1.1; for (let i = 0; i < 9; i++) dot(W / 2, H + 30 - (H + 30 - cy) * ease(k - i * .03), r * 2.6 * (1 - i * .1), i % 4); }
+    if (f >= 0) {
+      const go = 1 - Math.exp(-3 * f), gone = f / 2.6; if (gone < 1) for (const [n, k] of [[52, .75], [40, .55], [28, .36]]) for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2; dot(W / 2 + Math.cos(a) * k * Math.max(W, sky) * go, cy + Math.sin(a) * k * Math.max(W, sky) * go + .05 * m * f * f, r * 1.8 * Math.sqrt(1 - gone), Math.floor(i / n * 4)); }
+      const open = f < 1.2 ? 1 + 2.4 * Math.pow(f / 1.2 - 1, 3) + 1.4 * Math.pow(f / 1.2 - 1, 2) : 1; // a little past its size, then back
+      DOTS.forEach(([x, y, c], i) => { const off = ease((f - 6.2 - i * .03) / .7); dot(W / 2 + (x - .5) * big * open, cy + (y - .5) * big * open + off * .06 * m, r * 1.9 * (1 - off), c); });
+    }
+    if (f > 8.6) { stop(); foot.classList.add('again'); return; } requestAnimationFrame(draw);
   }
-  text.addEventListener('click', () => {
+  const play = () => {
     if (playing) return shoot((performance.now() - t0) / 1000 + .75); // more clicks, more fireworks
-    size(); t0 = performance.now(); playing = true; for (let b = 0; b < BARS; b++) { if (b) shoot(LEAD + (1 + b * 4 - 4) * BEAT); if (b % 4 === 3) shoot(LEAD + (3 + b * 4) * BEAT); } shoot(LEAD);
-    const notes = []; let at = 0; for (const [n, d] of TUNE) { notes.push([392 * 2 ** (n / 12), at * BEAT, .062]); at += d; } for (let b = 0; b < BARS; b++) notes.push([392 * 2 ** (BASS[b % 8] / 12), (1 + b * 4) * BEAT, .034]);
+    foot.classList.remove('again'); foot.classList.add('show'); size(); t0 = performance.now(); playing = true;
+    const notes = []; let at = 0; TUNE.forEach(([n, d], i) => { notes.push([392 * 2 ** (n / 12), at * BEAT, .062]); if (i < TUNE.length - 1) single(LEAD + at * BEAT, n, d, i); at += d; }); for (let b = 0; b < BARS; b++) { notes.push([392 * 2 ** (BASS[b % 8] / 12), (1 + b * 4) * BEAT, .034]); if (b < BARS - 1) shoot(LEAD + (1 + b * 4) * BEAT); }
     Marble.song(notes, LEAD, f => { hush = f; if (!playing) f(); }); requestAnimationFrame(draw);
-  });
+  };
+  let found = false; new IntersectionObserver(([e]) => foot.classList.toggle('nudge', !found && e.isIntersecting), { threshold: .9 }).observe(words); // hints that the words can be clicked
+  text.addEventListener('click', () => { found = true; foot.classList.remove('nudge'); play(); }); foot.querySelector('#again').addEventListener('click', play);
   addEventListener('resize', () => { if (playing) size(); });
 };

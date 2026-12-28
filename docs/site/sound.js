@@ -1,4 +1,4 @@
-// Small marble sounds, made on the spot: a tap as a move starts and a knock as it settles, a quiet roll while pages turn, and four slow notes over the opening.
+// Small marble sounds, made on the spot: a knock as a move settles, a quiet roll while pages turn, and four slow notes over the opening.
 // Browsers keep sound off until the visitor clicks, taps or presses a key.
 const Marble = (() => {
   const STEP = [0, 3, 5, 7, 10, 12, 10, 7, 5, 3, 0, -2, -5], note = i => 330 * 2 ** (STEP[i % STEP.length] / 12); // a calm five-note scale, one note a stop: up through the seasons, then down to the end
@@ -32,8 +32,7 @@ const Marble = (() => {
   document.addEventListener('visibilitychange', () => { if (ctx) document.hidden ? ctx.suspend() : on && ctx.resume().catch(() => {}); });
   const api = { changed() {}, bench, note, CHIME, CHORD, wake, live, get on() { return on; },
     toggle() { on = !on; try { localStorage.setItem('sound', on ? 'on' : 'off'); } catch {} if (on) wake(); else if (ctx) ctx.suspend(); return on; },
-    go(i) { play(() => b.knock(note(i) / 1.5, .07, .16)); }, // a move begins
-    stop(i) { play(() => { if (i < END) b.knock(note(i), .2, .45); else CHORD.forEach((f, k) => b.bell(f, .034, ctx.currentTime + .02 + k * .07)); }); }, // and settles
+    stop(i) { play(() => { if (i < END) b.knock(note(i), .2, .45); else CHORD.forEach((f, k) => b.bell(f, .034, ctx.currentTime + .02 + k * .07)); }); }, // settling on a stop
     song(notes, wait, ready) { const asked = performance.now(); play(() => { const s = b.tape(), t = ctx.currentTime + Math.max(.02, wait - (performance.now() - asked) / 1000); for (const [f, at, v] of notes) b.bell(f, v, t + at, s); ready(() => { s.gain.setTargetAtTime(0, ctx.currentTime, .25); setTimeout(() => s.disconnect(), 2000); }); }); },
     tick(i) { play(() => b.knock(note(i) * 2, .035, .12)); }, // passing a mark on the bar
     chime(k, wait = 0) { if (live()) { b.bell(CHIME[k], .06, ctx.currentTime + .02 + wait); if (k === 3) b.bell(CHIME[0] / 2, .05, ctx.currentTime + .02 + wait); } }, // one note a season

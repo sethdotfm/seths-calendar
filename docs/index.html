@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Seth’s Calendar 2027</title>
 <meta name="description" content="A daily tear-away calendar for 2027. A picture on the front, a diary on the back.">
-<meta name="theme-color" content="#efede8">
+<meta name="theme-color" content="#97938b">
 <meta property="og:title" content="Seth’s Calendar 2027">
 <meta property="og:description" content="A picture on the front, a diary on the back.">
 <meta property="og:type" content="website">
@@ -20,8 +20,8 @@
 <style>
 @font-face { font-family: Saira; src: url(site/saira.woff2) format("woff2"); font-weight: 300 700; font-stretch: 75% 100%; font-display: swap }
 * { box-sizing: border-box; margin: 0 }
-:root { --ink: #111; --paper: #efede8; --accent: #1259d6 }
-html { background: var(--paper) url(site/paper.webp) 0 0 / 420px; color: var(--ink); font: 400 16px/1.45 Saira, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100% }
+:root { --ink: #111; --wall: #97938b; --accent: #1259d6 }
+html { background: var(--wall); color: var(--ink); font: 400 16px/1.45 Saira, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100% }
 a { color: inherit; text-underline-offset: .25em; text-decoration-thickness: 1px }
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px }
 img { display: block; max-width: 100%; height: auto }
@@ -35,6 +35,7 @@ img { display: block; max-width: 100%; height: auto }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
 
 /* With motion: one stage that stays put while the scroll moves from stop to stop */
+.live { --ink: #fbf8f1 }
 .live #track { display: block; position: relative; height: 1200vh; height: 1200lvh }
 #stage { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden }
 canvas { position: absolute; inset: 0; width: 100%; height: 100% }
@@ -73,11 +74,17 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100% }
 #hint:focus-visible { outline: 2px solid #fff; outline-offset: 6px }
 @keyframes fall { 0% { transform: none; opacity: 0 } 20% { opacity: 1 } 75% { opacity: 1 } 100% { transform: translateY(46px); opacity: 0 } }
 
-footer { position: relative; min-height: 100vh; min-height: 100lvh; display: grid; place-content: center; justify-items: center; gap: 28px; padding: 24px; text-align: center; background: var(--paper) url(site/paper.webp) 0 0 / 420px }
+footer { position: relative; min-height: 100vh; min-height: 100lvh; display: grid; place-content: center; justify-items: center; gap: 28px; padding: 24px; text-align: center; color: #fbf8f1; background: url(site/grain.webp) 0 0 / 420px, radial-gradient(ellipse 72% 78% at 50% -48%, transparent 30%, rgb(16 14 11 / .42)), linear-gradient(rgb(255 255 255 / .09), transparent 45%), linear-gradient(90deg, #99968e, #88857d) }
+.grain { position: absolute; inset: 0; opacity: 0; pointer-events: none; background: url(site/grain.webp) 0 0 / 420px, radial-gradient(ellipse 72% 78% at 50% 52%, transparent 30%, rgb(16 14 11 / .42)) }
 footer strong { font-size: clamp(48px, 9vw, 156px); font-weight: 700; font-stretch: 75%; line-height: 1.08; letter-spacing: -.01em }
-footer strong em { font-style: normal; color: var(--accent) }
+footer strong em { font-style: normal; color: #f78a0c }
+footer strong button { display: inline-block; cursor: pointer } footer.nudge strong button { animation: nudge 6s 2.5s infinite } /* a small shake now and then, until someone clicks */
+@keyframes nudge { 0%, 11%, 100% { transform: none } 1.5% { transform: rotate(-1.4deg) scale(1.015) } 3.5% { transform: rotate(1.2deg) scale(1.015) } 5.5% { transform: rotate(-.8deg) } 7.5% { transform: rotate(.5deg) } 9.5% { transform: rotate(-.2deg) } }
 footer button { all: unset; -webkit-tap-highlight-color: transparent } footer button:focus-visible { outline: 2px solid var(--accent); outline-offset: 8px }
 footer canvas { pointer-events: none } footer > :not(canvas) { position: relative }
+footer strong { transition: transform 1.4s cubic-bezier(.6, 0, .2, 1) } footer p, footer nav { transition: opacity .6s, visibility .6s } footer.show p, footer.show nav { opacity: 0; visibility: hidden }
+footer > #again { position: absolute; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 4vh); padding: 12px 16px; font-size: 18px; font-weight: 600; cursor: pointer; opacity: 0; visibility: hidden; transform: translate(-50%, 16px) }
+footer.again > #again { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: opacity .8s 1.2s, transform .8s 1.2s cubic-bezier(.2, .8, .2, 1), visibility 0s 1.2s }
 footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 32px; font-size: 20px }
 footer nav a { padding: 10px 0 }
 footer p { font-size: clamp(18px, 1.8vw, 26px); text-wrap: balance }
@@ -86,37 +93,38 @@ footer p { font-size: clamp(18px, 1.8vw, 26px); text-wrap: balance }
 <body>
 <main>
 <div id="track"><div id="stage">
-  <div class="sr"><h1>Seth’s Calendar 2027</h1><p>A leaf for every day, in the colors of winter, spring, summer and autumn. A diary on the back. It stands on your desk, with the sun’s path on both sides of the stand. The box has a place for every page and keeps the year, four seasons in order.</p></div>
+  <div class="sr"><h1>Seth’s Calendar 2027</h1><p>A page a day, in the colors of winter, spring, summer and autumn. Turn it over and write. Today stands on your desk, with the sun, all year, on the back of the stand. Tear a page off, tuck it away in the box, keep the year and read it back.</p></div>
   <canvas id="gl" role="img" aria-label="The calendar’s pages rolling off the pad, one from each season, then the last one turned over to its ruled diary side"></canvas>
   <div id="year" class="light" role="slider" tabindex="0" aria-label="Move through the calendar" aria-valuemin="1" aria-valuemax="12"><span class="rail"></span><span class="fill"></span><b></b><output></output></div>
   <button id="sound" type="button" aria-pressed="false">Click for sound</button>
   <button id="hint" type="button">Scroll<i></i></button>
   <canvas id="move" role="img" aria-label="The calendar on its white desk stand, the back of the stand with a figure eight of colored dots, and a storage box shaped like a book, closed and then open"></canvas>
+  <div class="grain" aria-hidden="true"></div>
   <p class="say" aria-hidden="true" data-at="0" data-side="hero" style="--c:#f78a0c"><span><b>Seth’s</b></span> <span><b>Calendar</b></span></p>
-  <p class="say" aria-hidden="true" data-at="1" data-side="right" style="--c:#c8172b"><span><b>A leaf</b></span> <span><b>for every</b></span> <span><b>day<em>.</em></b></span></p>
+  <p class="say" aria-hidden="true" data-at="1" data-side="right" style="--c:#c8172b"><span><b>A page</b></span> <span><b>a day<em>.</em></b></span></p>
   <p class="say" aria-hidden="true" data-at="2" data-side="right" style="--c:#1259d6"><span><b>Winter<em>.</em></b></span></p>
   <p class="say" aria-hidden="true" data-at="3" data-side="right" style="--c:#17944a"><span><b>Spring<em>.</em></b></span></p>
   <p class="say" aria-hidden="true" data-at="4" data-side="right" style="--c:#f78a0c"><span><b>Summer<em>.</em></b></span></p>
   <p class="say" aria-hidden="true" data-at="5" data-side="right" style="--c:#c8172b"><span><b>Autumn<em>.</em></b></span></p>
-  <p class="say" aria-hidden="true" data-at="6" data-side="left" style="--c:#c8172b"><span><b>A diary</b></span> <span><b>on the</b></span> <span><b>back<em>.</em></b></span></p>
-  <p class="say" aria-hidden="true" data-at="7" data-side="item" style="--c:#1259d6"><span><b>Stands</b></span> <span><b>on your</b></span> <span><b>desk<em>.</em></b></span></p>
-  <p class="say" aria-hidden="true" data-at="8" data-side="item" style="--c:#17944a"><span><b>The sun’s</b></span> <span><b>path, on</b></span> <span><b>both sides<em>.</em></b></span></p>
-  <p class="say" aria-hidden="true" data-at="9" data-side="item" style="--c:#f78a0c"><span><b>A place</b></span> <span><b>for every</b></span> <span><b>page<em>.</em></b></span></p>
+  <p class="say" aria-hidden="true" data-at="6" data-side="left" style="--c:#c8172b"><span><b>Turn it over<em>.</em></b></span> <span><b>Write<em>.</em></b></span></p>
+  <p class="say" aria-hidden="true" data-at="7" data-side="item" style="--c:#1259d6"><span><b>Today, on</b></span> <span><b>your desk<em>.</em></b></span></p>
+  <p class="say" aria-hidden="true" data-at="8" data-side="item" style="--c:#17944a"><span><b>The sun,</b></span> <span><b>all year<em>.</em></b></span></p>
+  <p class="say" aria-hidden="true" data-at="9" data-side="item" style="--c:#f78a0c"><span><b>Tear off<em>.</em></b></span> <span><b>Tuck away<em>.</em></b></span></p>
   <p class="say" aria-hidden="true" data-at="10" data-side="item" style="--c:#c8172b"><span><b>Keep</b></span> <span><b>the year<em>.</em></b></span></p>
-  <p class="say" aria-hidden="true" data-at="11" data-side="item" style="--c:#1259d6"><span><b>Four</b></span> <span><b>seasons,</b></span> <span><b>in order<em>.</em></b></span></p>
+  <p class="say" aria-hidden="true" data-at="11" data-side="item" style="--c:#1259d6"><span><b>Read</b></span> <span><b>it back<em>.</em></b></span></p>
 </div></div>
 
 <div class="plain">
   <h1>Seth’s Calendar 2027</h1>
   <div class="pair">
     <figure><img src="site/cover.webp" loading="lazy" width="1024" height="1451" alt="The cover: 2027 above a black-and-white mountain with a figure eight of colored dots"></figure>
-    <figure><img src="site/0715.webp" loading="lazy" width="1024" height="1451" alt="The front of July 15"><figcaption>One leaf for every day.</figcaption></figure>
-    <figure><img src="site/0715-back.webp" loading="lazy" width="768" height="1088" alt="The back of July 15: a question above ruled lines"><figcaption>A diary on the back.</figcaption></figure>
+    <figure><img src="site/0715.webp" loading="lazy" width="1024" height="1451" alt="The front of July 15"><figcaption>A page a day.</figcaption></figure>
+    <figure><img src="site/0715-back.webp" loading="lazy" width="768" height="1088" alt="The back of July 15: a question above ruled lines"><figcaption>Turn it over. Write.</figcaption></figure>
   </div>
-  <figure><img src="site/stand.webp" loading="lazy" width="2000" height="1500" alt="The calendar on its white desk stand"><figcaption>Stands on your desk.</figcaption></figure>
-  <figure><img src="site/rear.webp" loading="lazy" width="2000" height="1500" alt="The back of the stand, with colored dots"><figcaption>The sun’s path, on both sides.</figcaption></figure>
+  <figure><img src="site/stand.webp" loading="lazy" width="2000" height="1500" alt="The calendar on its white desk stand"><figcaption>Today, on your desk.</figcaption></figure>
+  <figure><img src="site/rear.webp" loading="lazy" width="2000" height="1500" alt="The back of the stand, with colored dots"><figcaption>The sun, all year.</figcaption></figure>
   <figure><img src="site/box.webp" loading="lazy" width="2000" height="1500" alt="The closed storage box"><figcaption>A box for the pages you keep.</figcaption></figure>
-  <figure><img src="site/open.webp" loading="lazy" width="2000" height="1500" alt="The open storage box"><figcaption>Four seasons, in order.</figcaption></figure>
+  <figure><img src="site/open.webp" loading="lazy" width="2000" height="1500" alt="The open storage box"><figcaption>Read it back.</figcaption></figure>
 </div>
 </main>
 
@@ -125,6 +133,7 @@ footer p { font-size: clamp(18px, 1.8vw, 26px); text-wrap: balance }
   <strong><button type="button">Happy new year<em>.</em></button></strong>
   <p>Made in Seattle, and timed to its sun and moon.</p>
   <nav><a href="https://seth.fm">seth.fm</a><a href="https://github.com/sethdotfm/seths-calendar">Make your own</a><a href="https://github.com/sethdotfm/seths-calendar/blob/main/CREDITS.md">Credits</a></nav>
+  <button id="again" type="button">Play again</button>
 </footer>
 <script src="site/sound.js"></script>
 <script src="site/party.js"></script>

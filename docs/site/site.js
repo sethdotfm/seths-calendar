@@ -28,9 +28,11 @@ void main() {
 const FS = `#version 300 es
 precision highp float;
 in vec2 p, q; in vec3 nor; out vec4 c;
-uniform sampler2D front, back, art, paper; uniform vec3 wall; uniform vec4 desk; uniform vec3 color; uniform vec4 artRect; uniform vec2 N; uniform float S, R, under, mode, blank;
+uniform sampler2D front, back, art, paper; uniform vec4 desk; uniform float room, wall[7], dim; uniform vec3 color; uniform vec4 artRect; uniform vec2 N; uniform float S, R, under, mode, blank;
 void main() {
-  if (mode > 2.5) { c = vec4(texture(paper, q * desk.xy + desk.zw).rgb, 1.); return; } // the desk
+  if (mode > 2.5) { // the studio backdrop, fitted to the rendered frames so the two meet without a seam
+    vec2 u = clamp(q * desk.xy + desk.zw, 0., 1.); float l = wall[0] + wall[1] * u.x + wall[2] * u.y + wall[3] * u.x * u.x + wall[4] * u.x * u.y + wall[5] * u.y * u.y + wall[6] * pow(u.y, 6.);
+    c = vec4((vec3(l, l - 3.4, l - 11.4) + fract(sin(dot(gl_FragCoord.xy, vec2(12.99, 78.23))) * 43758.5) - .5) / 255., 1.); return; }
   if (mode > 1.5) { // the soft shadow behind the pad
     vec2 e = abs(p - vec2(74., 105.)) - vec2(66., 97.); float d = length(max(e, 0.)) + min(max(e.x, e.y), 0.);
     c = vec4(0., 0., 0., .34 * color.r * pow(1. - smoothstep(-14., 26., d), 2.)); return; }
@@ -48,10 +50,10 @@ void main() {
   float shade = .985 + .42 * (s - L.z) * (s < L.z ? 1. : .25);
   if (!face) shade -= .012;
   float d = dot(p, N) - under; // what the rolling leaf above keeps in shadow
-  shade *= 1. - .42 * exp(-max(d, 0.) / (R * 1.15)) * smoothstep(-90., 10., under);
+  shade *= 1. - .42 * dim * exp(-max(d, 0.) / (R * 1.15)) * smoothstep(-90., 10., under);
   vec3 grain = texture(paper, p / 92. + (face ? 0. : .37)).rgb / vec3(.937, .929, .910); // the tooth of the sheet
   t *= mix(vec3(1.), grain, 1.15) * vec3(.992, .988, .976);
-  c = vec4(t * shade * (blank > .5 ? .93 : 1.), edge);
+  c = vec4(t * shade * mix(vec3(1.), vec3(1., .996, .985), step(room, .999)) * room * (blank > .5 ? .93 : 1.), edge);
 }`;
 const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(o); return o; };
 const P = gl.createProgram(); gl.attachShader(P, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(P, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(P); gl.useProgram(P);
@@ -82,7 +84,7 @@ const blankBack = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, blankBack); 
 
 
 const root = document.documentElement; root.classList.add('live'); history.scrollRestoration = 'manual'; // a reload starts with the opening
-const track = $('#track'), stage = $('#stage'), says = $$('.say').map(el => ({ el, at: +el.dataset.at, side: el.dataset.side, words: $$('span', el) })), year = $('#year'), bar = $('.fill', year), tick = $('b', year), tip = $('output', year), mv = $('#move'), g2 = mv.getContext('2d');
+const track = $('#track'), stage = $('#stage'), says = $$('.say').map(el => ({ el, at: +el.dataset.at, side: el.dataset.side, words: $$('span', el) })), year = $('#year'), bar = $('.fill', year), tick = $('b', year), tip = $('output', year), mv = $('#move'), grain = $('.grain'), g2 = mv.getContext('2d');
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = t => t * t * (3 - 2 * t), mix = (a, b, t) => a + (b - a) * t, ramp = (x, a, b) => ease(clamp((x - a) / (b - a)));
 
 // Stops: 0 mountain, 1 cover, 2 winter, 3 spring, 4 summer, 5 autumn, 6 its back, 7 stand, 8 rear, 9 stand and box, 10 box, 11 open box, 12 the end
@@ -93,24 +95,34 @@ const NAMES = ['Seth’s Calendar', 'The cover', 'Winter', 'Spring', 'Summer', '
 const marks = NAMES.map((n, i) => { const u = document.createElement('u'); u.style.left = i / LAST * 100 + '%'; u.style.setProperty('--c', `rgb(${COL[TINT[i]]})`); year.insertBefore(u, tick); return u; }); let told = -1;
 
 // The rendered camera move: PER frames from each stop to the next
-const PER = 24, COUNT = PER * 5 + 1, SHEET = { l: null, p: null }; let set = '', frames = [], shown = -1;
+const PER = 24, COUNT = PER * 5 + 1, SHEET = { l: { size: [1600, 900], box: [571.7, 126, 456.6, 648] }, p: { size: [900, 1600], box: [108, 314.7, 684, 970.6] } }; 
+let set = '', files = [], frames = [], busy = [], shown = -1, sharp = {}, clear = 0;
 function load(kind) {
-  if (set === kind || !SHEET[kind]) return; set = kind; shown = -1; const mine = frames = Array(COUNT).fill(null), order = [];
+  if (set === kind || !SHEET[kind]) return; frames.forEach(b => b && b.close()); set = kind; shown = -1; sharp = {}; busy = []; frames = Array(COUNT).fill(null); const mine = files = Array(COUNT).fill(null), order = [];
   for (const step of [PER, 6, 2, 1]) for (let i = 0; i < COUNT; i += step) if (!order.includes(i)) order.push(i); // stops first, then finer
-  let at = 0; const next = () => { if (at >= order.length || frames !== mine) return; const i = order[at++], im = new Image(); im.src = `site/move/${kind}${String(i).padStart(3, '0')}.webp`; im.decode().then(() => { mine[i] = im; dirty = true; }, () => {}).then(next); };
+  let at = 0; const next = () => { if (at >= order.length || files !== mine) return; const i = order[at++]; fetch(`site/move/${kind}${String(i).padStart(3, '0')}.webp`).then(q => q.ok ? q.blob() : null).then(b => { if (files !== mine || !b) return; mine[i] = b; dirty = true; }, () => {}).then(next); };
   for (let i = 0; i < 6; i++) next();
 }
+// All 121 files stay in memory packed, about 3 MB. Only the stops and the frames around the current one are unpacked, at 6 MB each.
+let jobs = 0; function unpack(i) { if (frames[i] || busy[i] || !files[i] || jobs > 3) return; busy[i] = true; jobs++; const mine = files; createImageBitmap(files[i]).finally(() => { jobs--; }).then(b => { if (files !== mine) return b.close(); busy[i] = false; frames[i] = b; dirty = true; }, () => {}); }
+function around(f) { for (let i = 0; i < COUNT; i += PER) unpack(i); for (let d = 0; d <= 12; d++) { unpack(f + d); unpack(f - d); } frames.forEach((b, i) => { if (b && i % PER && Math.abs(i - f) > 16) { b.close(); frames[i] = null; } }); }
 function nearest(f) { for (let d = 0; d < COUNT; d++) { if (frames[f - d]) return f - d; if (frames[f + d]) return f + d; } return -1; }
 function movie(f) { // whole frame, with its edges stretched over whatever is left of the screen
-  const n = nearest(f); if (n < 0) return false; if (n === shown) return true; shown = n;
-  const im = frames[n], w = im.naturalWidth, h = im.naturalHeight, cw = mv.width, ch = mv.height, { k, x, y } = place(w, h, cw, ch);
-  if (x > 0) { g2.drawImage(im, 0, 0, 2, h, 0, y, x + 1, h * k); g2.drawImage(im, w - 2, 0, 2, h, x + w * k - 1, y, cw - x - w * k + 1, h * k); }
+  const n = nearest(f); if (n < 0) return false;
+  if (n !== shown) { shown = n; clear = 0; paint(frames[n]); } else if (n && n % PER === 0 && clear < 1) { // at rest on a stop: fade to a still with twice the detail, where the screen can show it
+    const big = sharp[n]; if (big === undefined) { sharp[n] = null; if (mv.width / SHEET[set].size[0] > 1.05 || mv.height / SHEET[set].size[1] > 1.05) { const im = new Image(), mine = sharp; im.src = `site/move/${set}${String(n).padStart(3, '0')}@2x.webp`; im.decode().then(() => { mine[n] = im; dirty = true; }, () => {}); } }
+    else if (big) { clear = Math.min(1, clear + .07); g2.globalAlpha = clear < 1 ? .16 : 1; paint(big); g2.globalAlpha = 1; dirty = true; } }
+  return true;
+}
+function paint(im) {
+  const [w, h] = SHEET[set].size, s = im.width / w, cw = mv.width, ch = mv.height, { k, x, y } = place(w, h, cw, ch);
+  if (x > 0) { g2.drawImage(im, 0, 0, 2 * s, h * s, 0, y, x + 1, h * k); g2.drawImage(im, (w - 2) * s, 0, 2 * s, h * s, x + w * k - 1, y, cw - x - w * k + 1, h * k); }
   g2.drawImage(im, x, y, w * k, h * k);
   if (y > 0) { g2.drawImage(mv, 0, Math.ceil(y), cw, 2, 0, 0, cw, Math.ceil(y)); const b = Math.floor(y + h * k); g2.drawImage(mv, 0, b - 2, cw, 2, 0, b, cw, ch - b); }
-  return true;
 }
 const place = (w, h, cw, ch) => { const k = Math.min(cw / w, ch / h); return { k, x: w * k < cw ? cw - w * k : 0, y: ch - h * k }; }; // the item keeps right and low, the text gets the rest
 
+const WALL = { l: [151.35, -12.53, 10.13, -3.21, -4.36, -25.9, 24.39], p: [146.46, -4.59, 4.21, 0.43, -2.91, -15.03, 23.25] }; // how the backdrop's light falls in each set
 let W, H, dpr, tall, pos = null, mouse = [0, 0], tilt = [0, 0], born = null;
 let low = 0; // how much of the stage a phone's toolbar can cover
 function size() {
@@ -121,21 +133,21 @@ const want = () => clamp(-track.getBoundingClientRect().top / H, 0, LAST + 1);
 
 function draw(t, now) {
   const inFilm = t > 6.52, film = clamp((t - 6.5) / .5) * PER + clamp(t - 7, 0, 4) * PER, over = ramp(t, 6.4, 6.52);
-  const got = over > 0 && movie(Math.round(film)); mv.style.visibility = got ? 'visible' : 'hidden'; mv.style.opacity = over;
-  const box = !(inFilm && got) ? pages3d(t, now, got ? ramp(t, 6.05, 6.4) : 0) : null;
+  if (t > 3.5) around(Math.round(film)); const got = over > 0 && movie(Math.round(film)); mv.style.visibility = got ? 'visible' : 'hidden'; mv.style.opacity = over;
+  const box = !(inFilm && got) ? pages3d(t, now, frames[0] ? ramp(t, 6.05, 6.4) : 0) : null;
   const at = Math.round(clamp(t, 0, LAST)), part = clamp(t / LAST);
   bar.style.transform = `scaleX(${part})`; tick.style.left = part * 100 + '%'; year.style.setProperty('--c', `rgb(${COL[TINT[at]]})`); year.classList.toggle('light', t < .55); hush.classList.toggle('light', t < .55); marks.forEach((m, i) => m.classList.toggle('past', i <= t + .02));
   if (at !== told) { told = at; year.setAttribute('aria-valuenow', at + 1); year.setAttribute('aria-valuetext', NAMES[at]); }
   for (const s of says) words(s, t, box, now);
 }
 
-// Large type beside whatever is on show. The title fades. Every other headline is written on in one stroke through all its lines, at a steady pace whatever the scroll does, and wiped off by the same stroke.
+// Large type beside whatever is on show. The title fades. Every other headline is written on in one stroke through all its lines, gathering speed and slowing again, and wiped off the same way.
 function words(s, t, box, now) {
   const { el, at, side, words: B } = s, d = Math.abs(t - at), hide = () => { s.live = false; if (s.seen) { s.seen = false; el.style.visibility = 'hidden'; } };
   if (!at) { const o = born === null ? 0 : ramp(now - born, 700, 1700) * (1 - ramp(d, .04, .34)); if (o <= 0) return hide(); el.style.opacity = o; }
-  else { if (!s.live) { if (d > .36) return hide(); s.live = true; s.gone = false; s.off = 0; s.last = d; s.now = now; s.t = now - arrive < 50 ? -220 : 0; }
+  else { if (!s.live) { if (d > (at === 10 && t < at ? .24 : .36)) return hide(); s.live = true; s.gone = s.rung = s.far = false; s.off = 0; s.last = d; s.now = now; s.t = now - arrive < 50 ? -220 : 0; }
     const dt = now - s.now; s.now = now; s.t += dt; if (d < .05 || d > s.last + 1e-4) s.gone = true; s.last = d;
-    const goal = s.gone ? ramp(d, .06, .4) : 0; s.off += clamp(goal - s.off, -dt / 240, dt / 240); if (s.off >= 1 || d > .9) return hide(); }
+    const was = s.off; s.off = clamp(s.off + (s.gone && d > .05 ? dt : -dt) / 360); if (s.off !== was) dirty = true; if (s.off >= 1 || d > .9) return hide(); }
   if (!s.seen) { s.seen = true; el.style.visibility = 'visible'; }
   const pad = Math.max(24, W * .04), rows = B.length, measure = () => { if (s.fs !== fs) { s.fs = fs; el.style.fontSize = fs + 'px'; s.wide = B.map(b => b.offsetWidth); } }; let x, y, room, fs;
   if (side === 'hero') { fs = Math.min(H * .175, (W - 2 * pad) / 4.1); x = pad; y = H - low - Math.max(pad, 64) - rows * fs * 1.08; }
@@ -144,9 +156,11 @@ function words(s, t, box, now) {
     room = e - l; fs = Math.min(H * .185, room / (rows > 1 ? 4.5 : 3.95)); measure(); x = side === 'left' ? Math.max(pad, e - Math.max(...s.wide)) : l; y = H * .5 - rows * fs * 1.08 / 2; }
   measure(); el.style.transform = `translate(${x}px,${y}px)`;
   if (!at) return;
-  const soft = fs * .5, all = s.wide.reduce((a, b) => a + b, 0) + soft, u = clamp(s.t / clamp(250 + 75 * all / fs, 450, 950)), head = u * (1.6 - .6 * u) * all, tail = s.off * all; let a = 0;
+  const S = v => v * v * v * (v * (6 * v - 15) + 10), px = v => Math.round(v * 10) / 10, soft = fs * .9, all = s.wide.reduce((a, b) => a + b, 0) + soft, u = clamp(s.t / clamp(420 + 95 * all / fs, 750, 1350)), head = S(u) * all, tail = S(s.off) * all; let a = 0;
   if (u < 1) dirty = true;
-  B.forEach((b, i) => { const w = s.wide[i], h = Math.round(head - a), k = Math.round(tail - a); a += w; // only the line under the pen is touched
+  // the stop's note lands as the first letter shows; coming back before the words have left rings it again on settling
+  if (!s.rung) { if (head > fs * .3 && !(s.gone && d > .05)) { s.rung = true; Marble.stop(at); } } else if (d > .2 && s.gone) s.far = true; else if (s.far && d < .06) { s.far = false; Marble.stop(at); }
+  B.forEach((b, i) => { const w = s.wide[i], h = u < 1 ? px(head - a) : 1e5, k = px(tail - a); a += w; // only the line under the pen is touched
     const m = h <= 0 || k >= w + soft ? 'linear-gradient(transparent,transparent)' : h >= w + soft && k <= 0 ? 'none' : `linear-gradient(90deg,transparent ${k - soft}px,#000 ${k}px,#000 ${Math.max(k, h - soft)}px,transparent ${Math.max(k, h)}px)`;
     if (b.mask !== m) { b.mask = m; b.style.webkitMaskImage = b.style.maskImage = m; } });
 }
@@ -174,15 +188,16 @@ function pages3d(t, now, join) {
   gl.uniform2f(U.view, W, H); gl.uniform1f(U.S, S); gl.uniform2f(U.N, ...Nn); gl.uniform1f(U.R, Rn);
   const rect = (x, y, w, h) => gl.uniform4f(U.rect, x, y, w, h), base = (C, z, sx, sy, lift) => { gl.uniform1f(U.C, C); gl.uniform1f(U.z0, z); gl.uniform2f(U.shift, sx, sy); gl.uniform1f(U.lift, lift); };
   gl.uniform4f(U.artRect, 0, 0, 0, 0); gl.disable(gl.DEPTH_TEST);
-  // the desk slides with the pad
-  gl.uniform2f(U.tilt, 0, 0); gl.uniform2f(U.centre, 0, 0); gl.uniform1f(U.mode, 3); gl.uniform4f(U.desk, W / 420, H / 420, (cx * pw) / 420, 0); rect(-W / S / 2, -H / S / 2, W / S, H / S); base(1e4, 0, 0, 0, 0); if (hz > 0) flat();
+  const film = SHEET[tall ? 'p' : 'l'], fit = film ? place(...film.size, W, H) : null, fw = fit && film.size[0] * fit.k, fh = fit && film.size[1] * fit.k;
+  gl.uniform1fv(U['wall[0]'], WALL[tall ? 'p' : 'l']); gl.uniform1f(U.room, mix(1, .939, hz)); grain.style.opacity = hz; // the light in the rendered room
+  gl.uniform2f(U.tilt, 0, 0); gl.uniform2f(U.centre, 0, 0); gl.uniform1f(U.mode, 3); gl.uniform4f(U.desk, ...(fit ? [W / fw, H / fh, -fit.x / fw, -fit.y / fh] : [1, 1, 0, 0])); rect(-W / S / 2, -H / S / 2, W / S, H / S); base(1e4, 0, 0, 0, 0); if (hz > 0) flat();
   gl.uniform2f(U.centre, cx, cy); gl.uniform2f(U.tilt, tilt[0] * live, tilt[1] * live);
   const flatC = (turn ? PW : FAR) + 1, off = -px / S * .64 - 24; // just past the edge of the screen
   const roll = turn ? (f < .5 ? mix(flatC, -45, ramp(f, .02, .47)) : mix(-45, -90 - W / S * .75, Math.pow(clamp((f - .5) / .48), 1.7))) : f > 0 ? mix(flatC, off, Math.pow(clamp((f - .03) / .95), 1.7)) : flatC;
   gl.uniform1f(U.mode, 2); gl.uniform3f(U.color, live, 0, 0); rect(-30, -30, PW + 60, PH + 60); base(1e4, -8, 5, 9, 0); flat();
   if (held > 0) { gl.uniform3f(U.color, held * .8, 0, 0); base(1e4, -8, 2 * roll + Math.PI * Rn - PW + 5, 9, 0); flat(); } // and behind the turned leaf
   gl.enable(gl.DEPTH_TEST); gl.uniform1f(U.mode, 0); gl.uniform1f(U.under, -1e4); rect(0, 0, PW, PH);
-  gl.uniform1f(U.blank, 1); for (let j = Math.round((8 - 1.4 * (i + f)) * (1 - join)); j > 0; j--) { base(1e4, -j * .8, j * .32, j * .32, 0); flat(); }
+  gl.uniform1f(U.blank, 1); const thick = (1 - .175 * (i + f)) * (1 - join); for (let j = 8; j > 0; j--) { base(1e4, -j * (.02 + .8 * thick), j * .32 * thick, j * .32 * thick, 0); flat(); } // the stack thins evenly as leaves go
   gl.uniform1f(U.blank, 0);
   const grow = mix(Math.min(1, H * .74 / (.66 * ART[2] * full), W * .8 / (.48 * ART[2] * full)), 1, hz); // on wide screens the whole figure still fits
   const dots = (C, z) => { gl.uniform1f(U.mode, 1); base(C, z, 0, 0, .25); gl.depthMask(false);
@@ -193,8 +208,8 @@ const head = pulse(now - born), round = head % 52, gap = head < 48 ? Math.abs(j 
   const leaf = (n, C, z, under) => { gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, pages[n].back || blankBack); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, art); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, pages[n].front);
     gl.uniform1f(U.mode, 0); gl.uniform1f(U.under, under); rect(0, 0, PW, PH); base(C, z, 0, 0, 0);
     if (!n) gl.uniform4f(U.artRect, ART[0], ART[1], ART[2], ART[2]); sheet(); gl.uniform4f(U.artRect, 0, 0, 0, 0); if (!n) dots(C, z); };
-  if (f > 0) leaf(i + 1, 1e4, 0, roll);
-  leaf(i, f > 0 ? roll : 1e4, f > 0 ? .4 : 0, -1e4);
+  gl.uniform1f(U.dim, ramp(f, .03, .14)); if (i < LEAVES.length - 1) leaf(i + 1, 1e4, .4 * f, roll); // the shadow below grows as the leaf lifts
+  leaf(i, f > 0 ? roll : 1e4, .4, -1e4);
   return { x: px - PW * S / 2, y: py - PH * S / 2, w: PW * S, h: PH * S };
 }
 
@@ -205,7 +220,7 @@ function frame(now) {
   if (pos > 2) replay = true; else if (replay && pos < .01) { replay = false; born = now; } // back at the start: the dots come in again
   if (w > .01 || glide || drag) still = now; hint.classList.toggle('on', now - Math.max(born, still) > 5000);
   // sounds follow what is on screen
-  const near = Math.round(pos); if (stopped < 0) stopped = near; else if (Math.abs(pos - near) > .2) moved = true; else if ((moved || near !== stopped) && Math.abs(pos - near) < .06) { stopped = near; moved = false; Marble.stop(near); }
+  const near = Math.round(pos); if (stopped < 0) stopped = near; else if (Math.abs(pos - near) > .2) moved = true; else if ((moved || near !== stopped) && Math.abs(pos - near) < .06) { stopped = near; moved = false; if (near < 1 || near > LAST) Marble.stop(near); } // the other stops ring with their words
   Marble.roll(pos > .9 && pos < LAST ? Math.abs(pos - before) / Math.max(8, now - was) * 1000 : 0); was = now;
   // four slow notes over the opening. If sound was still locked, they come with the first click or tap instead
   const age = now - born; if (age < 500) rung = 0;
@@ -220,7 +235,7 @@ let glide = null, lastWheel = 0, lastSize = 0, settle = 0;
 const top = i => track.offsetTop + i * H, here = () => (scrollY - track.offsetTop) / H;
 const snap = on => { root.style.scrollSnapType = on ? '' : 'none'; }; // the browser's own snapping must not fight ours
 let later = 0; const foot = document.querySelector('footer'), reading = dir => foot.offsetHeight > innerHeight + 1 && scrollY >= top(LAST + 1) - 1 && (dir > 0 || scrollY > top(LAST + 1) + 1); // a footer taller than the window scrolls as usual
-function go(i) { if (dead) return; clearTimeout(later); later = 0; i = clamp(i, 0, LAST + 1); const from = scrollY, to = Math.min(top(i), root.scrollHeight - innerHeight); if (Math.abs(to - from) < 1) return snap(true); snap(false); if (!glide || glide.i !== i) Marble.go(i); glide = { from, to, i, t0: performance.now(), ms: (from < H * .9 && i > 0 ? 2300 : 1100) + 350 * Math.min(2, Math.abs(to - from) / H) }; }
+function go(i) { if (dead) return; clearTimeout(later); later = 0; i = clamp(i, 0, LAST + 1); const from = scrollY, to = Math.min(top(i), root.scrollHeight - innerHeight); if (Math.abs(to - from) < 1) return snap(true); snap(false); glide = { from, to, i, t0: performance.now(), ms: (from < H * .9 && i > 0 ? 2300 : 1100) + 350 * Math.min(2, Math.abs(to - from) / H) }; }
 function step(now) { if (!glide) return; const u = clamp((now - glide.t0) / glide.ms), e = u < .5 ? 4 * u * u * u : 1 - Math.pow(2 - 2 * u, 3) / 2; scrollTo(0, mix(glide.from, glide.to, e)); if (u === 1) { glide = null; snap(true); } }
 // A far jump skips what lies between: the old view dissolves into the new one
 const veil = document.createElement('canvas'); veil.className = 'veil'; stage.insertBefore(veil, says[0].el); const gv = veil.getContext('2d');
@@ -228,7 +243,7 @@ function jump(i) {
   if (dead) return; clearTimeout(later); later = 0;
   const far = Math.abs(i - here()); if (far < 1.3 || born === null) return go(i);
   const stop = Math.min(i, LAST), now = performance.now(), away = here() > LAST + .5; glide = null; snap(false); veil.width = cv.width; veil.height = cv.height;
-  if (away) { gv.fillStyle = '#efede8'; gv.fillRect(0, 0, veil.width, veil.height); }
+  if (away) { gv.fillStyle = '#97938b'; gv.fillRect(0, 0, veil.width, veil.height); }
   else { draw(pos, now); gv.drawImage(cv, 0, 0); if (mv.style.visibility === 'visible') { gv.globalAlpha = +mv.style.opacity; gv.drawImage(mv, 0, 0); gv.globalAlpha = 1; }
     for (const { el } of says) if (el.style.visibility === 'visible') { const g = el.cloneNode(true); g.setAttribute('aria-hidden', 'true'); stage.append(g); g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'ease-out', fill: 'forwards' }).onfinish = () => g.remove(); } }
   veil.getAnimations().forEach(a => a.cancel()); veil.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 650, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' });
