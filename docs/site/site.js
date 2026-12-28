@@ -82,7 +82,8 @@ function texture(src) {
 }
 const art = texture('cover-photo'), pages = LEAVES.map((n, i) => ({ front: texture(n), back: i && i < 5 ? texture(n + '-back') : null }));
 const paper = texture('paper'); paper.ready.then(() => { gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, paper); for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.REPEAT); gl.activeTexture(gl.TEXTURE0); });
-const PRESS = '74658857990689659504692966225626939500095799026403662264594659098699594094378002546607467253059556720068703539422522772074556293264622950024587756032474543762596995049687423859200766497353086394574422497208406555460007469074044567454992005745796609324962247992253322999454954992006630867675959255876024444622778226750027899440275345755928422647243565479994002549224975504926424499559296243804477500284477647964495042889577469296685655644200774506744493'; // the pencil's pressure as it writes, 0 when lifted, evenly spaced over the note
+const PRESS = '87888999887889987666678876555667877511167887654445555566777777789999887666665114456656666554567776541156655556554445555555666666565555541135688875444566666666789987667887666766511567887655566777765555666655555666541115677655455677777765114678888766566665567886544456899877788865114555678888887777776544555556677666541157898654455666777776555556555667899986113556666776655666556789888776655555666511456777888887765556789988788888887776654311566656666665'; // the pencil's pressure as it writes, 0 when lifted, evenly spaced over the note
+const TOOTH = '58425317820495144105820684008503885200048852028404951069513531049613530038841000696202872083058325200057103896300710771048851072178402820017841541071288413812861441039525301884100188414531038851254215974007504832520005961055039614414951002873254106417840069720178400695145317841002830288512542038852028525301784018710017723420179622453118610683028723523961001883016974103873144217951082068304984100179621453149841061697314531039623531784100287206841441'; // the paper's grain, one to three short strokes for each word
 let note = null, noted = false, pen = 0, rest = 0; // the handwriting on the diary side, and how much of it is written
 const blankBack = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, blankBack); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([255, 255, 255, 255])); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
 
@@ -244,9 +245,9 @@ function frame(now) {
   // four slow notes over the opening. If sound was still locked, they come with the first click or tap instead
   const age = now - born; if (age < 500) rung = 0;
   if (pos > .5) rung = 4; else if (rung < 4 && Marble.live()) { if (!rung && age > 1500) { for (let k = 0; k < 4; k++) Marble.chime(k, k * .85); rung = 4; } else if (age > 600 + rung * 850) Marble.chime(rung++); }
-  // the diary page is written once the headline is on, and is blank again for the next visit
+  // the diary page is written once, after the headline; from then on it stays written
   if (pos > 1 && !note) { note = texture('1030-note'); note.ready.then(() => { noted = true; }); }
-  let press = 0; if (pos < 5.02 || pos > 6.5) pen = rest = 0; else if (noted && Math.abs(pos - 6) < .05 && pen < 1) { const dt = Math.min(250, took); rest += dt; if (rest > 900) { pen = Math.min(1, pen + dt / 11300); dirty = true; press = pen < 1 ? PRESS[Math.floor(pen * PRESS.length)] / 9 : 0; } } Marble.write(press);
+  let press = 0, tooth = 0; if (pos < 5.02 || pos > 6.5) { if (pen) pen = 1; rest = 0; } else if (noted && Math.abs(pos - 6) < .05 && pen < 1) { const dt = Math.min(250, took); rest += dt; if (rest > 900) { pen = Math.min(1, pen + dt / 15000); dirty = true; if (pen < 1) { const k = Math.floor(pen * PRESS.length); press = PRESS[k] / 9; tooth = TOOTH[k] / 9; } } } Marble.write(press, tooth);
   let moving = pos !== before; for (const i of [0, 1]) { const d = mouse[i] - tilt[i]; if (Math.abs(d) > 1e-4) { tilt[i] += d * .07; if (pos < 6.5) moving = true; } }
   if (moving || dirty || now - arrive < 1300 || now - born < 3500 || pos < 1) { dirty = false; draw(pos, now); }
 }
