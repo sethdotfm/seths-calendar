@@ -1,0 +1,7 @@
+# Credits written by hand: id|title|maker|how. These win over everything build-credits.pl works out.
+moonrise1941|The Moon as it rose that evening|Drawn from NASA’s map of the Moon, LRO|Custom renderer, Python
+phasesLapse_810653|Nine phases in one night sky|Drawn from NASA’s map of the Moon, LRO|Custom renderer, Python and GLSL
+photo_masters_trinity|Trinity fireball after 0.006 seconds|US Government, July 16, 1945
+photo_masters_matterhorn|The Matterhorn|Photographer unknown, 1860–90|Albumen print
+photo_space_everest-summit|Mount Everest from orbit|NASA, Space Shuttle crew, 1993
+photo_space_pale-blue-dot|Pale Blue Dot, Voyager 1|NASA/JPL-Caltech, 1990, reprocessed 2020

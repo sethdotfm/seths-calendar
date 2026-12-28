@@ -57,7 +57,7 @@ The Moons on April 20 and November 1 are drawn by `moons.py` and `moonrise.py` f
 
 ## Type
 
-[Saira](https://fonts.google.com/specimen/Saira), by Omnibus-Type, under the SIL Open Font License. Loaded from Google Fonts, not stored here.
+[Saira](https://fonts.google.com/specimen/Saira), by Omnibus-Type, under the SIL Open Font License. The calendar loads it from Google Fonts. The website has its own copy in `docs/site/`, with the [license](docs/site/OFL.txt).
 
 ## Quotations
 

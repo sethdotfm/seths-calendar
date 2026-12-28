@@ -82,11 +82,11 @@ Quotations were checked for US copyright only. A few translations are our own.
 
 ## Look through the year
 
-Open `year.html` in a browser to turn the pages, front and back. `words.html` lists every line of text, and `letter.html` is the opening letter. Notes and edits are saved only when `serve.py` is running.
+Open `app/year.html` in a browser to turn the pages, front and back. `app/words.html` lists every line of text, and `app/letter.html` is the opening letter. Notes and edits are saved only when `python app/serve.py` is running.
 
 ## Review the pictures
 
-Open `index.html` in a browser. Choices, crops and notes are saved in the browser; Export writes them to `picks.json`.
+Open `app/index.html` in a browser. Choices, crops and notes are saved in the browser; Export writes them to `picks.json`.
 
 | Key | What it does |
 |---|---|
@@ -101,29 +101,31 @@ Open `index.html` in a browser. Choices, crops and notes are saved in the browse
 
 You need Windows, [Git Bash](https://gitforwindows.org), Google Chrome in its default location, Python with Pillow and NumPy, and a GPU that supports WebGL 2 with float textures. It was developed on an RTX 2080 Ti.
 
+Run everything from the project folder:
+
 ```bash
-perl pool.pl                                  # list every candidate: id, scene, seed, color
-bash pool.sh 1000 .8 < pool.txt               # render them at review size into pool/
-bash render.sh plates 2646 4 "peaks,1,1259D6" # one picture at 600 dpi: scene, seed, color
-bash photos/fetch.sh                          # download the Ansel Adams photographs, slowly
-bash photo.sh                                 # crop the photographs for review
-bash select.sh                                # drop look-alikes and write pool.js, the review list
-bash cover.sh plates/cover.png                # the cover picture
-python build-accents.py                       # add the season's color to each computed picture
-python build-year.py                          # put pictures and words on their dates: year.js
+perl art/pool.pl                                  # list every candidate: id, scene, seed, color
+bash art/pool.sh 1000 .8 < data/pool.txt          # render them at review size into pool/
+bash art/render.sh plates 2646 4 "peaks,1,1259D6" # one picture at 600 dpi: scene, seed, color
+bash photos/fetch.sh                              # download the Ansel Adams photographs, slowly
+bash art/photo.sh                                 # crop the photographs for review
+bash art/select.sh                                # drop look-alikes and write data/pool.js, the review list
+bash art/cover.sh plates/cover.png                # the cover picture
+python build/build-accents.py                     # add the season's color to each computed picture
+python build/build-year.py                        # put pictures and words on their dates: data/year.js
 ```
 
-| File | What it does |
+| Folder | What's in it |
 |---|---|
-| `art.js`, `art2.js`, `art3.js`, `sets/` | The scenes and the GPU renderer |
-| `pool2.txt`, `pool2.sh`, `build-pool.pl` | The second, larger round of pictures and its review list |
-| `testsheets.html` | The printer test sheets |
-| `photo.js` | Black-and-white printing and cropping for photographs |
-| `calendar.json`, `accents.json` | Which picture goes on which date, and the color shape on it |
-| `year.js` | The finished year: picture, words and question for every date |
-| `pages.html`, `closing.html`, `letter.html` | Page layouts: the days, the last page and the opening letter |
-| `build-print.py`, `print.sh`, `pdfjoin.py` | Print-size photographs, the PDF for each month, and one joined file |
-| `sky.js`, `notes.js` | Sun times, moon phases, holidays and clock changes |
+| `art/` | The scenes and the GPU renderer that draws them, and the black-and-white printing for photographs |
+| `build/` | Scripts that turn pictures and words into finished pages and print files |
+| `data/` | Which picture goes on which date, every line of text, credits, holidays and the picture lists |
+| `layout/` | Page designs: the days, the last page, the printer test sheets, and sun and moon times |
+| `app/` | The review pages: choose pictures, turn through the year, edit words and the letter |
+| `docs/` | The website, and the pictures in this README |
+| `models/` | The stand and the box, ready to print |
+| `photos/`, `pool/`, `plates/`, `year/` | Photographs, computed pictures, the cover, and the final picture for each date |
+| `words/` | The quotes and questions, with their sources |
 
 ## Made with
 

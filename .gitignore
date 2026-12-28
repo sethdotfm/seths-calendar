@@ -9,6 +9,5 @@ photos/*-originals/
 __pycache__/
 /words/*.md
 /previews/
-/fable.*
-/repeats.*
+picks-live*
 *.part

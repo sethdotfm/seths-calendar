@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><base href="../"><title>Edit the words</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@300;400;600;700&display=swap">
+<style>
+:root { --ink: #161616; --grey: #666; --line: #d8d8d8; --own: #1259D6 }
+* { box-sizing: border-box } [hidden] { display: none !important }
+body { margin: 0; background: #fff; color: var(--ink); font: 400 16px/1.35 Saira, "Segoe UI", system-ui, sans-serif; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent }
+button, textarea, input, select { font: inherit; color: inherit; border-radius: 0 } button { background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation }
+:focus-visible { outline: 3px solid var(--own); outline-offset: 1px }
+header { position: sticky; top: 0; z-index: 2; background: #fff; border-bottom: 2px solid var(--ink); padding: calc(8px + env(safe-area-inset-top)) 16px 10px }
+header > div { max-width: 860px; margin: 0 auto; display: flex; gap: 8px; align-items: center } h1 { font-size: 20px; margin: 0; flex: 1; line-height: 1.2 } #saved { font-size: 14px; color: var(--grey) } #saved.bad { color: #b00020 }
+header select, header input { height: 44px; border: 1.5px solid var(--ink); background: #fff; padding: 0 10px; min-width: 0 } header select { font-weight: 600; flex: 1 1 0 } header input { flex: 1 1 0 } .tools { margin-top: 8px !important } header a { color: inherit; font-weight: 600; min-height: 44px; display: grid; place-items: center }
+main { max-width: 860px; margin: 0 auto; padding: 0 16px 60vh } h2 { font-size: 28px; font-weight: 700; margin: 36px 0 4px } #none { color: var(--grey); padding: 40px 0 }
+.day { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 4px 20px; padding: 20px 0; border-top: 1px solid var(--line); content-visibility: auto; contain-intrinsic-size: auto 260px; scroll-margin-top: 130px }
+.side a { color: inherit; text-decoration: none; display: block } .side img { width: 96px; height: 96px; display: block } .side b { font-size: 18px; line-height: 1.2; display: block; margin-top: 6px } .side span { font-size: 13px; color: var(--grey) }
+.quote { font-size: 17px; margin: 0 0 6px; white-space: pre-line } .field { margin-bottom: 8px }
+.field label { font-size: 13px; color: var(--grey); display: block } textarea { display: block; width: 100%; resize: none; overflow: hidden; border: 0; border-bottom: 1.5px solid var(--line); background: none; padding: 3px 0 5px; line-height: 1.35 } textarea:hover { border-color: var(--grey) } textarea:focus { outline: 0; border-color: var(--own); box-shadow: 0 1.5px var(--own) }
+.front textarea { font-size: 19px } .source textarea { color: #444 } .ask textarea { font-size: 19px; font-weight: 700 }
+.mine label::after { content: " · edited by you"; color: var(--own); font-weight: 600 } .was { display: flex; gap: 12px; align-items: baseline; font-size: 15px; font-weight: 300; margin-top: 4px } .was span { flex: 1; white-space: pre-line } .was button { font-weight: 600; font-size: 14px; min-height: 36px; padding: 0 2px; border-bottom: 1.5px solid; flex: none } .was button { min-height: 0; padding: 4px 0 1px }
+.long { color: #b00020; font-size: 13px } .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px } .acts button { min-height: 44px; padding: 0 16px; border: 1.5px solid var(--line); font-weight: 600; font-size: 15px } .acts [aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: #fff }
+.tip { font-size: 14px; color: var(--grey); margin: 6px 0 0 } .ok .side b::after { content: " ✓" }
+@media (max-width: 560px) { .day { grid-template-columns: minmax(0, 1fr) } .side a { display: grid; grid-template-columns: 56px 1fr; column-gap: 12px; align-items: center } .side img { width: 56px; height: 56px; grid-row: 1 / 3 } .side b { margin: 0; align-self: end } .side span { align-self: start } .side { margin-bottom: 8px } #find { display: none } .acts button { flex: 1 1 auto; padding: 0 10px } }
+</style></head><body>
+<header><div><h1><span id="count"></span><br><span id="saved" role="status"></span></h1><a href="year">See pages</a></div>
+<div class="tools"><select id="show" aria-label="Which days to list"></select><select id="month" aria-label="Month"></select><input id="find" type="search" placeholder="Find a word" aria-label="Find a word"></div></header>
+<main id="list"></main>
+<script src="data/year.js"></script><script src="data/words.js"></script><script src="data/notes.js"></script><script src="data/credits.js"></script>
+<script>
+'use strict';
+// Every day's words in one list. Typing saves by itself through serve.py, into the same file as the picks. Quotes themselves are not editable.
+const $ = id => document.getElementById(id), KEY = 'seths-calendar-words', NOTES = notesFor(2027), PAGE = Object.fromEntries(YEAR.map(y => [y.date, y]));
+const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+const FIELDS = { front: ['Front', 125], source: ['Small line', 88], ask: ['Question on the back', 90], note: ['Holiday note (title | smaller second line)', 70], gloss: ['Old words explained on the back (word: meaning)', 0], credit: ['Picture credit on the back', 0] };
+const DAYS = WORDS.map(w => ({ ...w, base: { front: w.now[0], source: w.now[1], ask: w.now[2], note: (NOTES[w.date] || []).join('\n'), gloss: w.gloss, credit: creditFor(PAGE[w.date].id).join('\n') }, old: { front: w.was[0], source: w.was[1], ask: w.was[2] } }));
+let text = {}, wait = {}, timer, sending = false; try { wait = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { /* nothing kept */ }
+const mine = d => text[d.date] || {}, val = (d, f) => mine(d)[f] ?? d.base[f], changed = d => ['front', 'source', 'ask'].some(f => d.old[f] !== d.base[f]), edited = d => Object.keys(FIELDS).some(f => f in mine(d)) || mine(d).swap;
+const SHOW = { facts: ['Facts', d => d.fact], changed: ['Changed by Fable', changed], left: ['Not checked yet', d => !mine(d).ok], edited: ['Edited by me', edited], gloss: ['Old words', d => val(d, 'gloss')], notes: ['Holidays', d => val(d, 'note')], all: ['All 365 days', () => true] };
+const say = (t, bad) => { $('saved').textContent = t; $('saved').className = bad ? 'bad' : ''; };
+const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(wait)); } catch { /* the server has it */ } };
+async function send() {
+  if (sending) return; sending = true; const now = { ...wait };
+  try {
+    const r = await fetch('picks', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: now }), signal: AbortSignal.timeout(8000) }); if (!r.ok) throw r.status;
+    const s = await r.json(); for (const d in now) if (wait[d] === now[d]) delete wait[d]; text = { ...s.text, ...wait }; for (const d in text) if (!text[d]) delete text[d]; keep(); say(Object.keys(wait).length ? 'Saving' : 'All changes saved');
+  } catch (e) { say(e === 400 ? 'One text is too long to save. Shorten it.' : 'Not saved yet: no connection to the computer. Trying again.', true); }
+  sending = false; if (Object.keys(wait).length) { clearTimeout(timer); timer = setTimeout(send, $('saved').className ? 4000 : 300); }
+}
+// Straight quotes become curly ones, as in print.
+const smart = t => t.replace(/(^|[\s(\[“‘])"/g, '$1“').replace(/"/g, '”').replace(/(^|[\s(\[“])'(?=\S)/g, '$1‘').replace(/'/g, '’').replace(/\.\.\./g, '…');
+function set(d, f, v) {
+  const m = { ...mine(d) }; if (v === undefined || v === false || v === d.base[f]) delete m[f]; else m[f] = v;
+  if (Object.keys(m).length) text[d.date] = wait[d.date] = m; else { delete text[d.date]; wait[d.date] = null; } keep(); say('Saving'); clearTimeout(timer); timer = setTimeout(send, 600); count();
+}
+const grow = t => { t.style.height = 0; t.style.height = t.scrollHeight + 2 + 'px'; };
+function field(d, f) {
+  const [name, max] = FIELDS[f], box = make('div', 'field ' + f), label = make('label', '', name), t = make('textarea'), long = make('div', 'long'), was = make('div', 'was'), old = make('span'), back = make('button', '', 'Use this'); label.htmlFor = t.id = d.date + f; t.rows = 1; t.spellcheck = true; back.type = 'button'; was.append(old, back); box.append(label, t, long, was);
+  // The line below offers the version you are not using: the first one, or the one before your edit.
+  const other = () => f in mine(d) ? d.base[f] : d.old[f] ?? d.base[f];
+  const fresh = () => { box.classList.toggle('mine', f in mine(d)); const o = other(); was.hidden = o === t.value || !(o || f in mine(d)); old.textContent = (f in mine(d) ? 'Before your edit: ' : 'Old: ') + (o || 'empty'); long.hidden = !max || t.value.length <= max; long.textContent = `${t.value.length} characters. Over ${max} may not fit well.`; };
+  t.value = val(d, f); t.oninput = () => { set(d, f, smart(t.value)); grow(t); fresh(); };
+  t.onblur = () => { const v = smart(t.value).trim(); if (v !== t.value) { t.value = v; set(d, f, v); grow(t); } fresh(); };
+  back.onclick = () => { t.value = other(); set(d, f, t.value); grow(t); fresh(); };
+  box.ready = () => grow(t); fresh(); return box;
+}
+function row(d) {
+  const y = PAGE[d.date], t = new Date(d.date), e = make('section', 'day'), side = make('div', 'side'), a = make('a'), img = new Image(), main = make('div'), acts = make('div', 'acts'); e.id = 'd' + d.date;
+  img.loading = 'lazy'; img.alt = ''; img.src = y.thumb; a.href = 'year#' + d.date; a.title = 'See this page'; a.append(img, make('b', '', t.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })), make('span', '', t.toLocaleDateString('en-US', { weekday: 'long', timeZone: 'UTC' }))); side.append(a);
+  if (d.fact) main.append(field(d, 'front')); else main.append(make('p', 'quote', d.base.front));
+  main.append(field(d, 'source'), field(d, 'ask')); for (const f of ['note', 'gloss']) if (val(d, f)) main.append(field(d, f));
+  if (d.drop) main.append(make('p', 'tip', 'Fable thinks a real quote would serve this day better.'));
+  const press = (name, f, click) => { const b = make('button', '', name); b.type = 'button'; b.setAttribute('aria-pressed', !!mine(d)[f]); b.onclick = () => { set(d, f, !mine(d)[f]); b.setAttribute('aria-pressed', !!mine(d)[f]); e.classList.toggle('ok', !!mine(d).ok); }; acts.append(b); };
+  press('Good', 'ok'); if (d.fact) press('Use a quote instead', 'swap');
+  const more = make('button', '', 'More'); more.type = 'button'; more.title = 'Picture credit and definitions'; more.onclick = () => { for (const f of ['note', 'gloss', 'credit']) if (!main.querySelector('.' + f)) { const b = field(d, f); acts.before(b); b.ready(); } more.remove(); }; acts.append(more);
+  main.append(acts); e.append(side, main); e.classList.toggle('ok', !!mine(d).ok); return e;
+}
+const size = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { size.unobserve(e.target); for (const b of e.target.querySelectorAll('.field')) b.ready?.(); } }, { rootMargin: '1200px' });
+const count = () => { $('count').textContent = `${DAYS.filter(d => mine(d).ok).length} of 365 checked`; };
+function list() {
+  const key = $('show').value, q = $('find').value.trim().toLowerCase(), m = $('month').value, L = DAYS.filter(d => SHOW[key][1](d) && (!m || d.date.slice(5, 7) === m) && (!q || Object.keys(FIELDS).some(f => (val(d, f) || '').toLowerCase().includes(q)))); let last; const out = [];
+  for (const d of L) { const n = d.date.slice(5, 7); if (n !== last) { last = n; out.push(make('h2', '', new Date(d.date).toLocaleDateString('en-US', { month: 'long', timeZone: 'UTC' }))); } const r = row(d); out.push(r); size.observe(r); }
+  $('list').replaceChildren(...(out.length ? out : [make('p', '', 'No days here.')])); try { localStorage.setItem(KEY + '-show', key); } catch { /* not kept */ } count();
+}
+function options() { const now = $('show').value; $('show').replaceChildren(...Object.entries(SHOW).map(([k, [n, f]]) => new Option(k === 'all' ? n : `${n} (${DAYS.filter(f).length})`, k))); if (now) $('show').value = now; }
+$('month').append(new Option('Whole year', ''), ...Array.from({ length: 12 }, (_, i) => new Option(new Date(Date.UTC(2027, i, 1)).toLocaleDateString('en-US', { month: 'long', timeZone: 'UTC' }), String(i + 1).padStart(2, '0'))));
+$('show').onfocus = options; $('show').onchange = $('month').onchange = () => { list(); scrollTo(0, 0); }; let typing; $('find').oninput = () => { clearTimeout(typing); typing = setTimeout(list, 250); };
+addEventListener('online', send); addEventListener('resize', () => { for (const t of document.querySelectorAll('textarea')) if (t.offsetParent) grow(t); });
+text = { ...wait }; for (const d in text) if (!text[d]) delete text[d]; say('Loading');
+send().then(async () => { options(); let k; try { k = localStorage.getItem(KEY + '-show'); } catch { /* first visit */ } $('show').value = SHOW[k] ? k : 'facts'; await document.fonts.ready; list(); });
+</script></body></html>
