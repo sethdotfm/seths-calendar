@@ -85,6 +85,8 @@ footer canvas { pointer-events: none } footer .night { opacity: 0; background: l
 footer strong { transition: transform 1.4s cubic-bezier(.6, 0, .2, 1) } footer p, footer nav { transition: opacity .6s, visibility .6s } footer.show p, footer.show nav { opacity: 0; visibility: hidden }
 footer > #again { position: absolute; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 4vh); padding: 12px 16px; font-size: 18px; font-weight: 600; cursor: pointer; opacity: 0; visibility: hidden; transform: translate(-50%, 16px) }
 footer.again > #again { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: opacity .8s 1.2s, transform .8s 1.2s cubic-bezier(.2, .8, .2, 1), visibility 0s 1.2s }
+.sign { visibility: hidden } footer > .sign { position: absolute; left: 0; right: 0; display: grid; justify-items: center; gap: .35em; pointer-events: none; font-size: clamp(17px, 1.9vw, 34px); line-height: 1.2 } footer.show .sign { visibility: visible }
+.sign b { font-size: clamp(36px, 5vw, 88px); font-weight: 700; font-stretch: 75%; line-height: 1.08; letter-spacing: -.01em; padding: 0 .1em }
 footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 32px; font-size: 20px }
 footer nav a { padding: 10px 0 }
 footer p { font-size: clamp(18px, 1.8vw, 26px); text-wrap: balance }
@@ -133,6 +135,7 @@ footer p { font-size: clamp(18px, 1.8vw, 26px); text-wrap: balance }
   <strong><button type="button">Happy new year<em>.</em></button></strong>
   <p>Made in Seattle, and timed to its sun and moon.</p>
   <nav><a href="https://seth.fm">seth.fm</a><a href="https://github.com/sethdotfm/seths-calendar">Make your own</a><a href="https://github.com/sethdotfm/seths-calendar/blob/main/CREDITS.md">Credits</a></nav>
+  <div class="sign"><b>Here’s to you in 2027.</b><span>-Seth Williams</span></div>
   <button id="again" type="button">Play again</button>
 </footer>
 <script src="site/sound.js"></script>

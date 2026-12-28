@@ -34,7 +34,7 @@ const Marble = (() => {
     toggle() { on = !on; try { localStorage.setItem('sound', on ? 'on' : 'off'); } catch {} if (on) wake(); else if (ctx) ctx.suspend(); return on; },
     stop(i) { play(() => { if (i < END) b.knock(note(i), .2, .45); else CHORD.forEach((f, k) => b.bell(f, .034, ctx.currentTime + .02 + k * .07)); }); }, // settling on a stop
     song(notes, wait, ready) { const asked = performance.now(); play(() => { const s = b.tape(), t = ctx.currentTime + Math.max(.02, wait - (performance.now() - asked) / 1000); for (const [f, at, v] of notes) b.bell(f, v, t + at, s); ready(() => { s.gain.setTargetAtTime(0, ctx.currentTime, .25); setTimeout(() => s.disconnect(), 2000); }); }); },
-    wink() { if (live()) [1174.66, 1567.98].forEach((f, k) => b.bell(f, .015 - k * .004, ctx.currentTime + .03 + k * .13)); }, // the wiggle on the last page
+    wink() { if (live()) [587.33, 783.99].forEach((f, k) => b.bell(f, .008 - k * .002, ctx.currentTime + .03 + k * .13)); }, // the wiggle on the last page
     tick(i) { play(() => b.knock(note(i) * 2, .035, .12)); }, // passing a mark on the bar
     chime(k, wait = 0) { if (live()) { b.bell(CHIME[k], .06, ctx.currentTime + .02 + wait); if (k === 3) b.bell(CHIME[0] / 2, .05, ctx.currentTime + .02 + wait); } }, // one note a season
     roll(v) { if (!live()) return; v = Math.min(.055, v * .028); if (Math.abs(v - last) > .001 || !v && last) { last = v; b.roll.gain.setTargetAtTime(v, ctx.currentTime, v ? .06 : .1); } } };
