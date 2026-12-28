@@ -127,8 +127,8 @@ const place = (w, h, cw, ch) => { const k = Math.min(cw / w, ch / h); return { k
 const WALL = { l: [151.35, -12.53, 10.13, -3.21, -4.36, -25.9, 24.39], p: [146.46, -4.59, 4.21, 0.43, -2.91, -15.03, 23.25] }; // how the backdrop's light falls in each set
 let W, H, dpr, tall, pos = null, mouse = [0, 0], tilt = [0, 0], born = null;
 let low = 0; // how much of the stage a phone's toolbar can cover
-function size() {
-  dpr = Math.min(devicePixelRatio || 1, 2); W = stage.clientWidth; H = stage.clientHeight; tall = W / H < .85; low = Math.max(0, H - innerHeight); for (const c of [cv, mv]) { c.width = W * dpr; c.height = H * dpr; } gl.viewport(0, 0, cv.width, cv.height); shown = -1;
+function size() { // the exact height, not rounded: over twelve stops a rounding error adds up
+  dpr = Math.min(devicePixelRatio || 1, 2); { const q = stage.getBoundingClientRect(); W = q.width; H = q.height; } tall = W / H < .85; low = Math.max(0, H - innerHeight); for (const c of [cv, mv]) { c.width = W * dpr; c.height = H * dpr; } gl.viewport(0, 0, cv.width, cv.height); shown = -1;
   if (pos > 2 || set) load(tall ? 'p' : 'l'); dirty = true;
 }
 const want = () => clamp(-track.getBoundingClientRect().top / H, 0, LAST + 1);
@@ -270,7 +270,7 @@ year.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1
 let down = false; addEventListener('pointerdown', () => { down = true; }); for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => { down = false; dispatchEvent(new Event('scroll')); });
 addEventListener('touchstart', () => { if (glide) { glide = null; snap(true); } }, { passive: true }); // a finger always wins
 addEventListener('keydown', e => { if (dead || e.altKey || e.ctrlKey || e.metaKey || e.target.closest('a, button') && e.key === ' ') return; const d = { ArrowDown: 1, PageDown: 1, ' ': e.shiftKey ? -1 : 1, ArrowUp: -1, PageUp: -1 }[e.key]; if (e.key === 'Home') { e.preventDefault(); jump(0); } else if (e.key === 'End') { e.preventDefault(); jump(LAST + 1); } else if (d && !reading(d)) { e.preventDefault(); if (!e.repeat || !glide) next(d); } });
-addEventListener('resize', () => { if (dead || stage.clientWidth === W && stage.clientHeight === H && Math.min(devicePixelRatio || 1, 2) === dpr) return; const at = Math.round(here()); size(); if (!glide) scrollTo(0, top(at)); }); size();
+addEventListener('resize', () => { if (dead || Math.abs(stage.getBoundingClientRect().width - W) < .05 && Math.abs(stage.getBoundingClientRect().height - H) < .05 && Math.min(devicePixelRatio || 1, 2) === dpr) return; const at = Math.round(here()); size(); if (!glide) scrollTo(0, top(at)); }); size();
 cv.addEventListener('webglcontextlost', e => { e.preventDefault(); dead = true; glide = null; clearTimeout(settle); clearTimeout(later); later = 0; snap(true); Marble.roll(0); root.classList.remove('live'); scrollTo(0, 0); }); // the plain pictures take over
 Promise.race([Promise.all([art.ready, pages[0].front.ready, document.fonts.load('700 40px Saira').catch(() => {})]), new Promise(r => setTimeout(r, 4000))]).then(() => { const now = performance.now(); size(); for (const t of [1.5, 5.4, 5.8, 0]) pages3d(t, now, 0); gl.finish(); ready = true; }); // draws every kind of turn once, unseen, so the first scroll doesn't stutter
 requestAnimationFrame(frame); party(DOTS, COL);
