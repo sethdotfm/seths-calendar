@@ -20,10 +20,31 @@ const Marble = (() => {
       o.frequency.setValueAtTime(f * k * 1.05, t); o.frequency.exponentialRampToValueAtTime(f * k, t + .03); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol * v, t + .004); g.gain.exponentialRampToValueAtTime(vol * v * .001, end); o.connect(g); g.connect(soft); o.start(t); o.stop(end + .02); } };
     const bell = (f, vol, t = ctx.currentTime + .02, to = null) => { for (const [k, v, l] of [[1, 1, 3.4], [2, .22, 2.2], [3.01, .06, 1.2]]) { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = f * k;
       g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol * v, t + .03); g.gain.setTargetAtTime(0, t + .03, l / 5); o.connect(g); if (to) g.connect(to); else { g.connect(soft); g.connect(hall); } o.start(t); o.stop(t + l + .5); } };
+    // The stand and box: hollow plastic on a wooden desk. Each touch is a few short rings plus a breath of noise, a little brighter than the notes.
+    const hard = ctx.createBiquadFilter(); hard.type = 'lowpass'; hard.frequency.value = 5200; hard.connect(out); const near = ctx.createGain(); near.gain.value = .5; hard.connect(near); near.connect(room);
+    const slide = ctx.createGain(), mid = ctx.createBiquadFilter(), hiss = ctx.createBufferSource(); slide.gain.value = 0; mid.type = 'bandpass'; mid.frequency.value = 620; mid.Q.value = .8; hiss.loop = true;
+    hiss.buffer = noise(ctx, 2, (d, r) => { for (let i = 0; i < d.length; i++) d[i] = (rnd() * 2 - 1) * (.75 + .25 * Math.sin(i / r * 6.283 * 11)); }); hiss.connect(mid); mid.connect(slide); slide.connect(hard); hiss.start();
+    // the whole stand gliding off on felt feet: low and round, moving left and falling as it goes
+    const glide = ctx.createGain(), felt = ctx.createBiquadFilter(), felt2 = ctx.createBiquadFilter(), side = ctx.createStereoPanner ? ctx.createStereoPanner() : ctx.createGain(); glide.gain.value = 0; for (const q of [felt, felt2]) { q.type = 'lowpass'; q.frequency.value = 420; q.Q.value = .9; }
+    hiss.connect(felt); felt.connect(felt2); felt2.connect(glide); glide.connect(side); side.connect(out); side.connect(near);
+    const ring = (t, f, vol, len) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.setValueAtTime(f * 1.12, t); o.frequency.exponentialRampToValueAtTime(f, t + .012); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .0015); g.gain.exponentialRampToValueAtTime(vol * .001, t + len); o.connect(g); g.connect(hard); o.start(t); o.stop(t + len + .02); };
+    const puff = (t, f, vol, len, q = .9, rise = .001) => { const s = ctx.createBufferSource(), p = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = hiss.buffer; p.type = 'bandpass'; p.frequency.value = f; p.Q.value = q; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + rise); g.gain.exponentialRampToValueAtTime(vol * .001, t + rise + len); s.connect(p); p.connect(g); g.connect(hard); s.start(t); s.stop(t + rise + len + .02); };
+    const swell = (t, f, vol, rise, len, type = 'sine') => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + rise); g.gain.exponentialRampToValueAtTime(vol * .001, t + rise + len); o.connect(g); g.connect(hard); o.start(t); o.stop(t + rise + len + .02); };
+    const pat = (t, f, vol, len) => { swell(t, f, vol, .014, len); swell(t, f / 2, vol * .8, .018, len * 1.2); puff(t, 340, vol * .9, .05, .7, .012); };
+    const drop = (t, f, vol, len) => { swell(t, f, vol, .028, len); swell(t, f * 2.01, vol * .16, .02, len * .4); };
+    const TOUCH = {
+      page(t) { puff(t, 1500, .07, .07, .7, .012); ring(t + .02, 410, .03, .07); }, // the page drops onto the pins
+      // the two turns, five slow padded touches each, all within a fifth. To the back: felt on wood, stepping down. To the front: rounder and hollow, stepping back up.
+      a0(t) { pat(t, 262, .05, .15); }, a1(t) { pat(t, 247, .05, .15); }, a2(t) { pat(t, 220, .052, .16); }, a3(t) { pat(t, 220, .052, .17); }, a4(t) { pat(t, 196, .068, .25); },
+      b0(t) { drop(t, 220, .036, .26); }, b1(t) { drop(t, 247, .034, .26); }, b2(t) { drop(t, 262, .034, .28); }, b3(t) { drop(t, 262, .034, .3); }, b4(t) { drop(t, 294, .038, .5); },
+      off(t) { puff(t, 2900, .2, .014); ring(t, 1680, .05, .03); ring(t + .034, 890, .07, .05); ring(t + .034, 215, .09, .13); puff(t + .034, 2100, .16, .022); puff(t + .06, 900, .05, .2, .8, .05); }, // the lid lets go: tick, pop, and a slide
+      on(t) { puff(t, 1900, .1, .02); ring(t, 620, .04, .05); puff(t + .045, 2700, .24, .014); ring(t + .045, 1390, .06, .03); ring(t + .045, 172, .13, .15); ring(t + .045, 480, .05, .07); }, // and clicks home, lower
+      down(t) { ring(t, 138, .13, .14); ring(t, 365, .05, .08); puff(t, 1000, .09, .03); ring(t + .075, 150, .045, .1); ring(t + .075, 420, .016, .05); }, // set down on the desk, with a small second touch
+      lift(t) { puff(t, 780, .06, .12, .8, .03); ring(t, 300, .02, .06); } };
     const tape = () => { const g = ctx.createGain(); g.connect(soft); g.connect(hall); return g; }; // so that a whole tune can be faded out
-    return { knock, roll, bell, tape, out };
+    return { knock, roll, bell, tape, out, slide, TOUCH, glide, felt, felt2, side };
   }
-  let ctx = null, b = null, on = true, last = 0; try { on = localStorage.getItem('sound') !== 'off'; } catch {}
+  let ctx = null, b = null, on = true, last = 0, slid = 0, gone = 0; const recent = {}; try { on = localStorage.getItem('sound') !== 'off'; } catch {}
   const live = () => on && ctx && ctx.state === 'running';
   function wake() { if (!on) return; if (!ctx) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return; ctx = new A(); b = bench(ctx); ctx.onstatechange = () => api.changed(); } if (ctx.state !== 'running') ctx.resume().catch(() => {}); }
   // The first click both unlocks the sound and asks for one, so a sound waits a moment for the unlocking.
@@ -37,6 +58,9 @@ const Marble = (() => {
     wink() { if (live()) [587.33, 783.99].forEach((f, k) => b.bell(f, .008 - k * .002, ctx.currentTime + .03 + k * .13)); }, // the wiggle on the last page
     tick(i) { play(() => b.knock(note(i) * 2, .035, .12)); }, // passing a mark on the bar
     chime(k, wait = 0) { if (live()) { b.bell(CHIME[k], .06, ctx.currentTime + .02 + wait); if (k === 3) b.bell(CHIME[0] / 2, .05, ctx.currentTime + .02 + wait); } }, // one note a season
+    touch(k) { if (!live() || ctx.currentTime - (recent[k] ?? -9) < .16) return; recent[k] = ctx.currentTime; b.TOUCH[k](ctx.currentTime + .012); }, // the stand and box
+    glide(v, x) { if (!live()) return; v = Math.min(.32, v); if (!v && !gone) return; gone = v; const t = ctx.currentTime; b.glide.gain.setTargetAtTime(v, t, v ? .05 : .12); if (v) { for (const q of [b.felt, b.felt2]) q.frequency.setTargetAtTime(460 - 230 * x, t, .05); if (b.side.pan) b.side.pan.setTargetAtTime(-.85 * x, t, .05); } }, // x: how far it has gone, 0 to 1
+    slide(v) { if (!live()) return; v = Math.min(.05, v); if (Math.abs(v - slid) > .0008 || !v && slid) { slid = v; b.slide.gain.setTargetAtTime(v, ctx.currentTime, v ? .04 : .07); } },
     roll(v) { if (!live()) return; v = Math.min(.055, v * .028); if (Math.abs(v - last) > .001 || !v && last) { last = v; b.roll.gain.setTargetAtTime(v, ctx.currentTime, v ? .06 : .1); } } };
   return api;
 })();

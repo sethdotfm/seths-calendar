@@ -125,6 +125,7 @@ function paint(im) {
 const place = (w, h, cw, ch) => { const k = Math.min(cw / w, ch / h); return { k, x: w * k < cw ? cw - w * k : 0, y: ch - h * k }; }; // the item keeps right and low, the text gets the rest
 
 const WALL = { l: [151.35, -12.53, 10.13, -3.21, -4.36, -25.9, 24.39], p: [146.46, -4.59, 4.21, 0.43, -2.91, -15.03, 23.25] }; // how the backdrop's light falls in each set
+const reel = t => clamp((t - 6.5) / .5) * PER + clamp(t - 7, 0, 4) * PER, TOUCHES = [[.5, 'page', 'page'], [25.5, '', 'a0'], [27, 'a0', ''], [28.5, '', 'a1'], [31.5, 'a1', ''], [34, '', 'a2'], [38, 'a2', ''], [40.5, '', 'a3'], [43.5, 'a3', ''], [45, '', 'a4'], [46.5, 'a4', ''], [49.5, '', 'b0'], [51, 'b0', ''], [53, '', 'b1'], [55.5, 'b1', ''], [58, '', 'b2'], [61, 'b2', ''], [64.5, '', 'b3'], [66, 'b3', ''], [69, '', 'b4'], [69.5, 'b4', ''], [97.7, 'off', 'on'], [119.2, 'down', 'lift']]; // frame, sound going forward, sound going back
 let W, H, dpr, tall, pos = null, mouse = [0, 0], tilt = [0, 0], born = null;
 let low = 0; // how much of the stage a phone's toolbar can cover
 function size() { // the exact height, not rounded: over twelve stops a rounding error adds up
@@ -134,7 +135,7 @@ function size() { // the exact height, not rounded: over twelve stops a rounding
 const want = () => clamp(-track.getBoundingClientRect().top / H, 0, LAST + 1);
 
 function draw(t, now) {
-  const inFilm = t > 6.52, film = clamp((t - 6.5) / .5) * PER + clamp(t - 7, 0, 4) * PER, over = ramp(t, 6.4, 6.52);
+  const inFilm = t > 6.52, film = reel(t), over = ramp(t, 6.4, 6.52);
   if (t > 3.5) around(Math.round(film)); const got = over > 0 && movie(Math.round(film)); mv.style.visibility = got ? 'visible' : 'hidden'; mv.style.opacity = over;
   const box = !(inFilm && got) ? pages3d(t, now, frames[0] ? ramp(t, 6.05, 6.4) : 0) : null;
   const at = Math.round(clamp(t, 0, LAST)), part = clamp(t / LAST);
@@ -223,7 +224,11 @@ function frame(now) {
   if (w > .01 || glide || drag) still = now; hint.classList.toggle('on', now - Math.max(born, still) > 5000);
   // sounds follow what is on screen
   const near = Math.round(pos); if (stopped < 0) stopped = near; else if (Math.abs(pos - near) > .2) moved = true; else if ((moved || near !== stopped) && Math.abs(pos - near) < .06) { stopped = near; moved = false; if (near < 1 || near > LAST) Marble.stop(near); } // the other stops ring with their words
-  Marble.roll(pos > .9 && pos < LAST ? Math.abs(pos - before) / Math.max(8, now - was) * 1000 : 0); was = now;
+  const pace = Math.abs(pos - before) / Math.max(8, now - was) * 1000, solid = pos > 6.5 && frames[0]; was = now;
+  Marble.roll(pos > .9 && pos < LAST && !solid ? pace : 0); // pages roll
+  const f0 = reel(before), f1 = reel(pos); Marble.slide(solid && pos < LAST && f1 > 97.7 && f1 < 103 ? pace * .02 : 0); // the lid slides off
+  Marble.glide(solid ? pace * .16 * ramp(f1, 72, 76) * (1 - ramp(f1, 81, 90)) : 0, clamp((f1 - 73) / 12)); // the stand leaves to the left, or comes back
+  if (frames[0]) for (const [f, ahead, back] of TOUCHES) { const k = f0 < f && f1 >= f ? ahead : f0 > f && f1 <= f ? back : ''; if (k) Marble.touch(k); }
   // four slow notes over the opening. If sound was still locked, they come with the first click or tap instead
   const age = now - born; if (age < 500) rung = 0;
   if (pos > .5) rung = 4; else if (rung < 4 && Marble.live()) { if (!rung && age > 1500) { for (let k = 0; k < 4; k++) Marble.chime(k, k * .85); rung = 4; } else if (age > 600 + rung * 850) Marble.chime(rung++); }
