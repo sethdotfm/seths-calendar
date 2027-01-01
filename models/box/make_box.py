@@ -13,10 +13,10 @@ import math, os, sys, json
 from datetime import date
 
 # ------------------------------------------------------------------ MEASURE THIS
-STACK      = 51.4      # all 367 leaves, pressed lightly by hand: 7.34 x a stack of 50 (estimate: 45 to 57)
+STACK      = 54.9      # all 367 leaves: 7.34 x a stack of 50, measured at 7.481 mm on 2026-12-28
 # ------------------------------------------------------------------ paper
-ALLOWANCE  = 1.6       # room for ink and handling, and to lift leaves out
-PAGE_W, PAGE_H = 148.0, 210.0
+ALLOWANCE  = 2.1       # room for ink and handling, and to lift leaves out
+PAGE_W, PAGE_H = 141.4, 209.0   # six-hole "A5" runs narrow: measured, see make_stand.py
 PLAY_SPINE, PLAY_FORE = 1.0, 1.4   # beside the paper; the fore edge wall is a bridge and may sag
 OUT        = 20.0      # paper above the color bars of the rim
 HEADROOM   = 1.5       # paper to the inside of the lid

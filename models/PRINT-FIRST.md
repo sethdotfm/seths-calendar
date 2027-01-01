@@ -4,33 +4,39 @@ Printer: Bambu Lab P2S, 0.4 mm nozzle, textured plate. Everything is PETG HF, 0.
 
 ## 1. Measure the paper
 
+**These files fit six-hole paper 141 x 209 mm, with the hole centers 7.8 mm from the edge.** "A5" on the label is not enough: real A5 is 148 x 210 mm, and planner paper is often narrower. Measure the width, the height and the hole position first. For other paper, change `PAGE_W`, `PAGE_H` and `HOLE_EDGE` in `stand/make_stand.py`, and `PAGE_W` and `PAGE_H` in `box/make_box.py`.
+
 Stack 50 of the punched sheets, press lightly, and measure the height. The whole calendar (367 sheets) is 7.34 times that.
 
 | 50 sheets measure | What to do |
 |---|---|
-| up to 7.2 mm | Print everything as it is. About 7.0 mm is expected, so the box is a close fit. |
-| 7.2 to 7.7 mm | Print the stand. Don't print the box yet: it needs to be deeper. |
+| up to 7.6 mm | Print everything as it is. |
+| 7.6 to 7.7 mm | Print the stand. Don't print the box yet: it needs to be deeper. |
 | over 7.7 mm | Print neither yet: the stand's pins and ledge need to grow too. |
+
+These files are made for 7.48 mm, measured on 2026-12-28. That makes the whole calendar 54.9 mm thick, and the box is 57.0 mm deep inside. 152 printed sheets took up 22.75 mm of the pins, which is the same thickness a sheet.
 
 If a part has to grow, change `STACK` in `box/make_box.py`, or `D_PEG_LEN` and `D_LEDGE` in `stand/make_stand.py`. Run the script with FreeCAD's Python and slice again.
 
 ## 2. Print in this order
 
+The stand and its gauge are solid (100% infill). Wash the plate with dish soap and hot water first: the pins are narrow and need a clean plate.
+
 | | File | Filament and AMS slot | Time | Weight |
 |---|---|---|---|---|
-| 1 | `stand/stand-fit-gauge.3mf` | 1 bone white | 34 min | 15 g |
-| 2 | `box/box-fit-test.3mf` | 1 bone white | 1 h 12 min | 24 g |
-| 3 | `stand/stand-body.3mf` | 1 bone white | 5 h 14 min | 231 g |
-| 4 | `stand/stand-color-plates.3mf` | 1 blue, 2 green, 3 yellow, 4 red | 1 h 12 min | 34 g |
-| 5 | `box/box-body.3mf` | 1 bone white, 2 blue **then green**, 3 yellow, 4 red | 5 h 39 min | 283 g |
+| 1 | `stand/stand-fit-gauge.3mf` | 1 bone white | 46 min | 23 g |
+| 2 | `box/box-fit-test.3mf` | 1 bone white | 1 h 13 min | 25 g |
+| 3 | `stand/stand-body.3mf` | 1 bone white | 8 h 39 min | 361 g |
+| 4 | `stand/stand-color-plates.3mf` | 1 blue, 2 green, 3 yellow, 4 red | 1 h 7 min | 32 g |
+| 5 | `box/box-body.3mf` | 1 bone white, 2 blue **then green**, 3 yellow, 4 red | 5 h 25 min | 277 g |
 | 6 | `box/box-rim.3mf` | 1 bone white **then blue**, 2 green, 3 yellow, 4 red | 53 min | 23 g |
-| 7 | `box/box-lid.3mf` | 1 bone white | 2 h 44 min | 67 g |
+| 7 | `box/box-lid.3mf` | 1 bone white | 2 h 40 min | 67 g |
 
-Total: about 17 h 30 min and 680 g, of which about 635 g is bone white and 23 g is waste.
+Total: about 21 h and 810 g, of which about 765 g is bone white.
 
 ## 3. Check the two test prints
 
-- **Stand gauge:** real sheets must drop onto both pins and lift off freely.
+- **Stand gauge:** skip it if its pins have already printed well and fit your paper; the pins have not changed. It is the first 6.5 mm of the stand, sliced the same way. Both pins must stay flat on the plate. Trim the brim off the pins, then check that real sheets drop onto both and lift off freely.
 - **Box fit test**, four pieces:
   - The U-shaped piece is as wide inside as the box. Multiply your measured height by 7.34 and check that this much paper slips in.
   - Press the thin loop into the box loop, hooks down, until it clicks. It should stay.

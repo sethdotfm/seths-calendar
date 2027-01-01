@@ -16,12 +16,12 @@ import math, os, sys, json
 
 # ------------------------------------------------------------------ MEASURE THESE
 HOLES     = [32, 51, 70, 140, 159, 178]   # hole centres from the page BOTTOM
-HOLE_EDGE = 5.5        # hole centre to the LEFT edge of the paper
+HOLE_EDGE = 7.8        # hole centre to the LEFT edge of the paper: on the first stand (pins for 5.5) it hung 5.6 mm over, not 3.3
 HOLE_D    = 5.5        # smallest hole the pegs must pass
 PEG_HOLES = [0, 5]     # which holes get a peg, 0 = lowest
 STACK     = 53.0       # whole pad, loosely stacked
 # ------------------------------------------------------------------ paper
-PAGE_W, PAGE_H = 148.0, 210.0
+PAGE_W, PAGE_H = 141.4, 209.0   # six-hole "A5" runs narrow. Measured 141 x 209; 141.4 is what the first stand, 141.4 wide, showed
 SHEETS, GSM    = 366, 120.0
 # ------------------------------------------------------------------ design
 LEAN      = 15.0       # degrees back from vertical
@@ -37,7 +37,7 @@ R_FRONT, R_TOP, R_HEEL, R_ROOT, R_TOE = 2.0, 1.5, 1.5, 12.0, 4.0
 EDGE      = 0.5        # chamfer round both side faces
 # ------------------------------------------------------------------ the mark (b, b2)
 DOT       = 3.0        # dot diameter; the whole mark scales with it
-MARK_X, MARK_U = 74.0, 105.0   # its centre: the middle of the page
+MARK_X, MARK_U = PAGE_W / 2, PAGE_H / 2   # its centre: the middle of the page
 INLAY     = 0.8        # b: how deep the color goes
 WEB       = 0.84       # b2: plastic in front of the card (two 0.42 mm lines)
 SLOT, CARD = 1.3, 1.0  # b2: slot width and card thickness
@@ -71,7 +71,7 @@ D_T       = 4.5        # ledge and foot
 D_BACK    = 9.0        # back, same thickness all the way
 D_PEG_LEN = 60.0       # pin length: through every sheet, with 3 mm to spare on the thickest likely pad
 D_SHEETS  = 367        # cover, 365 days, and the last sheet, dated 2028-01-01
-D_PAD     = 45.0, 51.4, 57.0   # all of them, 120 gsm: thinnest, expected, thickest (0.122, 0.14, 0.155 mm a sheet)
+D_PAD     = 45.0, 54.9, 57.0   # all of them: thinnest, measured, thickest. 50 sheets are 7.481 mm; 152 printed ones took 22.75 mm of the pins
 D_LEDGE   = 59.0       # ledge depth: the thickest pad and the front radius
 D_PEG_D   = 4.8, 4.2   # round pin: diameter where it leaves the back, and at its round tip
 D_FLARE   = 2.5        # radius that eases the pin into the back
@@ -218,7 +218,8 @@ def prism(u, st):
 
 def peg_round(u):
     """Version d: a slim cone with an eased root and a rounded tip. It leans 0.3 degrees to the
-    left so that its underside stays on the print bed; build() cuts a 2 mm flat along it there."""
+    left so that its underside stays on the print bed; build() cuts a flat along it there,
+    and a keel turns the steep underside into 45 degree flanks that print without curling."""
     r0, r1 = (d / 2 for d in D_PEG_D); F, L = D_FLARE, D_PEG_LEN
     k = math.atan((r0 - r1) / L)                                    # half angle of the cone
     a = math.radians(72); arc = lambda b: (r0 + F * (1 - math.cos(b)), -F * math.sin(b))
@@ -233,7 +234,18 @@ def peg_round(u):
     if s_.Volume < 0: s_.reverse()
     axis = (Q(0, 1) - Q(0, 0)) + V(-math.tan(k), 0, 0)
     s_.Placement = FreeCAD.Placement(Q(u, 0, HOLE_EDGE), FreeCAD.Rotation(V(0, 0, 1), axis))
-    return s_
+    return s_.fuse(keel(u, k))
+
+def keel(u, k):
+    """Under a round pin: 45 degree flanks, tangent to it, down to the print bed."""
+    def ring(v):
+        r = (D_PEG_D[0] - (D_PEG_D[0] - D_PEG_D[1]) * v / D_PEG_LEN) / 2; c = HOLE_EDGE - v * math.tan(k); h = c - X0; q = r / math.sqrt(2)
+        return [Q(u + a, v, x) for a, x in ((-(2 * q - h), X0), (2 * q - h, X0), (q, c - q), (0, c), (-q, c - q))]
+    a, b = ring(-0.8), ring(D_PEG_LEN - D_PEG_D[1] / 2)
+    face = lambda p: Part.Face(Part.makePolygon(p + [p[0]]))
+    sol = Part.Solid(Part.Shell([face(a), face(b)] + [face([a[j], a[(j + 1) % 5], b[(j + 1) % 5], b[j]]) for j in range(5)]))
+    if sol.Volume < 0: sol.reverse()
+    return sol
 
 def groove_round(u):
     a = math.radians(72); v, r = -D_FLARE * math.sin(a), D_PEG_D[0] / 2 + D_FLARE * (1 - math.cos(a))
